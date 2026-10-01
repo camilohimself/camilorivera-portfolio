@@ -1,5 +1,18 @@
 # Décisions du portfolio
 
+## 1er octobre 2026 — Le portfolio devient un espace intérieur
+
+- **Contexte** : après deux essais locaux, Camilo valide le monogramme « cr. », les caractères passant du noir au blanc, les couleurs liquides et les changements d’échelle. Il demande d’appliquer cette approche à tout le site sur la branche de travail, avant de remplacer lui-même sa version principale.
+- **Décision** : porter l’accueil exploratoire à la racine, créer une véritable page de collection `/oeuvres/`, et transformer les six pages du journal avec une même navigation et des compositions distinctes. Les carnets, la matière, les caves, les traces et la réserve restent de vrais documents avec leurs propres adresses.
+- **Expérience** : contours emboîtés, flux colorés calculés en WebGL, grandes ouvertures organiques, accrochage horizontal lié au défilement natif sur l’accueil, déplacements différenciés des fragments et transitions elliptiques entre pages. Les palettes et les motifs varient par chapitre ; les caves privilégient des fonds noirs traversés de bleus.
+- **Conservation** : catalogue de 115 entrées, 114 archives dont 73 en réserve, identifiants et liens directs, textes français et anglais, biographie, crédits David Zuber, hommage à Alban Reynard, affiche de 2017 et trois films historiques. Le film supplémentaire fourni par Camilo reste une création distincte. Les originaux et inventaires ne sont pas retouchés.
+- **Repères** : le « cr. » ramène à l’entrée. « Voyage », « Œuvres » et un index global relient toutes les pages ; les chapitres gardent leurs chemins voisins. La visionneuse montre les images intégrales, avec zoom, navigation et partage.
+- **Mouvement** : aucun détournement de la molette ; les surfaces décoratives n’interceptent aucun clic. Résolution de rendu plafonnée, calcul suspendu hors écran et derrière les dialogues, aucune boucle d’animation permanente au repos. Réglage système de mouvement réduit prioritaire et fonds CSS de repli.
+- **Pourquoi** : donner au site la logique d’un autoportrait traversé par associations, en gardant l’accès direct aux œuvres et l’importance des souvenirs personnels.
+- **Écarté** : textures de kraft et ciel décoratif, déformation des fichiers d’œuvres, duplication des données, dépendance supplémentaire, remplacement de contenu personnel par des textes inventés.
+- **Livraison** : travail sur `version-astra`. Aucune fusion, aucun envoi distant et aucune publication ne sont autorisés par cette demande ; Camilo prévoit de gérer le passage vers `main`.
+
+
 ## 10 septembre 2026 — Conserver le texte brut
 
 - **Contexte** : Camilo précise qu’il veut conserver son texte brut, pourvu que le français et la prose soient corrects. Cette instruction remplace le choix de resserrement décrit dans l’entrée précédente.

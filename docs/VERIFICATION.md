@@ -1,5 +1,35 @@
 # Vérification de la refonte
 
+## 1er octobre 2026 — Site complet, espace intérieur
+
+Contrôles exécutés localement sur `version-astra`, dans le navigateur intégré, à `http://127.0.0.1:8000/`. Cette passe concerne les huit pages du site complet. Les comptes rendus plus bas décrivent les versions antérieures.
+
+- Les huit pages ont été chargées en français et en anglais à 320 × 568 et 1440 × 1000, soit 32 combinaisons. Aucun débordement horizontal du document, aucune boîte de titre hors écran et aucune image déjà chargée en erreur dans ces contrôles. Les premières vues et plusieurs scènes intérieures ont également été examinées à 390 × 844 et dans la fenêtre normale de l’aperçu.
+- Contrastes et superposition des textes/photos corrigés dans les chambres du journal et l’ouverture de la collection. Les photos de couverture, carnets, matières, traces, réserve et les œuvres agrandies ont été relues visuellement.
+- Collection : filtres peintures et souvenirs, lot suivant de 18 à 36, visionneuse, image suivante, zoom, fermeture Échap, retour du focus à la carte et lien direct vers `#fragment/la-main` exécutés. L’ancien lien d’accueil `?collection=paintings#gallery` ouvre bien 18 peintures sur 29 ; les deux fermetures successives rendent la page puis le focus au logo.
+- Réserve : filtre atelier (15 sur 15), retour à tout (16 sur 73), progression (32 sur 73), ouverture d’une archive, zoom, image suivante et fermeture exécutés.
+- Index partagé : ouverture sur mobile, huit liens présents, fermeture et navigation réelle vers l’accueil. Langue et mouvement réduit conservés entre journal et accueil ; le réglage réduit désactive la rivière horizontale liée au scroll.
+- Les quatre films ont été chargés et leur lecture observée : progression du temps, fichiers valides, silence initial. Les deux films des carnets ont été lus sur grand écran ; les deux films de l’accueil ont été contrôlés à 390 pixels. Le film des carnets se met en pause à l’ouverture de l’index.
+- Les cartes du catalogue utilisent maintenant les variantes 480/800/1200 pixels ; les visionneuses gardent le fichier entier. Les sources responsive ont été constatées dans le document chargé.
+- Aucune erreur ou alerte JavaScript dans les journaux consultés pendant ces parcours. Syntaxe des onze scripts actifs et des deux validateurs contrôlée avec `node --check`. `git diff --check` sans erreur.
+
+Sorties des validateurs :
+
+```text
+OK — 115 entrées, 230 variantes, aucun lien local manquant sur 8 pages.
+OK — 29 peintures, 26 encres, 60 photographies.
+OK — navigation complète, ancres historiques, identifiants, polices, dimensions et références des œuvres.
+OK — 400 sources responsive, couverture et catalogue accessibles sans script.
+OK — 8 pages reliées sans script, 1095 références locales, aucune ancre manquante.
+OK — 114 archives utilisées, 333 images et variantes, descriptions FR et EN, 73 fragments et filtres déclarés.
+OK — crédits des caves, hommage, affiche de 2017, deux films des carnets et vidéos configurées à la demande.
+OK — ressources du voyage, références photo/souvenir/œuvre et absence des anciennes feuilles de présentation.
+```
+
+Limites : tailles de fenêtre simulées, sans téléphone physique ni validation Safari/Firefox séparée. Pas de mesure de performance sur réseau mobile réel, pas de test de partage vers une application externe. Le glissement tactile de la nouvelle collection reste à essayer sur appareil physique. La navigation sans JavaScript est contrôlée statiquement par les liens HTML, pas par une session de navigateur dédiée. Ce site statique ne dispose pas de compilation, TypeScript ou scripts npm. Aucun paquet installé, aucune fusion, aucun envoi et aucun déploiement.
+
+## Historique — 10 septembre 2026
+
 Contrôles exécutés le 10 septembre 2026 sur la branche `version-astra`, dans un navigateur Chromium local. Les formats mobiles ont été émulés avec événements tactiles.
 
 ## Texte brut de Camilo
