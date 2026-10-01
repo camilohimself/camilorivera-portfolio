@@ -9,7 +9,9 @@
   const stage = document.querySelector('.river-stage');
   const video = document.querySelector('#inner-film');
   const filmToggle = document.querySelector('#film-toggle');
+  const filmSurfaceToggle = document.querySelector('#film-surface-toggle');
   const soundToggle = document.querySelector('#sound-toggle');
+  const filmError = document.querySelector('#film-error');
   const wayfinder = document.querySelector('.wayfinder');
   const entrance = document.querySelector('.entrance');
   const heroPool = document.querySelector('.hero-pool');
@@ -21,6 +23,7 @@
   const labels = [...document.querySelectorAll('[data-label-en]')].map(el => [el, el.getAttribute('aria-label')]);
   const alts = [...document.querySelectorAll('[data-alt-en]')].map(el => [el, el.alt]);
   let reduced = false, chosenReduced = false, lang = 'fr', pending = false, distance = 0;
+  let filmVisible = false, filmUserPaused = false, filmUserStarted = false, filmPending = false, filmBlocked = false;
   const read = key => { try { return localStorage.getItem(key) || localStorage.getItem(key.replace('cr-', 'v01-')); } catch { return null; } };
   const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
   const choose = (fr, en) => lang === 'fr' ? fr : en;
@@ -48,10 +51,12 @@
     motion.querySelector('span').textContent = reduced ? '▷' : 'Ⅱ';
   }
   function applyMotion() {
+    const wasReduced = reduced;
     reduced = chosenReduced || systemMotion.matches;
     save('cr-motion', chosenReduced ? 'reduced' : 'full');
     html.classList.toggle('motion-reduced', reduced);
-    if (reduced) video.pause();
+    if (reduced && !wasReduced) filmUserStarted = false;
+    updatePlayback();
     syncMotionLabel(); measure();
   }
   motion.addEventListener('click', () => { chosenReduced = !chosenReduced; save('cr-motion', chosenReduced ? 'reduced' : 'full'); applyMotion(); });
@@ -127,10 +132,6 @@
         memorySection.style.setProperty('--well-turn', `${-12 + t * 36}deg`);
         memoryCards.forEach((card, index) => card.style.setProperty('--drift-y', `${(t - .5) * (index % 2 ? -105 : 85)}px`));
       }
-      const f = filmSection.getBoundingClientRect();
-      if (f.bottom > 0 && f.top < innerHeight) {
-        filmSection.style.setProperty('--film-turn', `${-9 + clamp((innerHeight - f.top) / (f.height + innerHeight)) * 18}deg`);
-      }
       if (rect.top > -220 && rect.top < window.innerHeight + 220) {
         const t = clamp(1 - rect.top / window.innerHeight);
         document.querySelector('#wave-enter-path').setAttribute('d', `M0 ${170 - t * 90} C240 ${260 - t * 110} 430 ${t * 120} 730 ${80 - t * 50} C1020 ${165 + t * 40} 1150 ${t * 80} 1440 ${100 - t * 60} L1440 230 L0 230Z`);
@@ -138,7 +139,6 @@
     } else {
       heroPool.style.transform = '';
       contours.style.transform = '';
-      filmSection.style.setProperty('--film-turn', '0deg');
     }
   }
   function schedule() { if (!pending) { pending = true; requestAnimationFrame(paint); } }
@@ -155,19 +155,60 @@
   });
 
   function syncFilm() {
-    filmToggle.querySelector('span').textContent = video.paused ? choose('Lire le film', 'Play the film') : choose('Mettre en pause', 'Pause the film');
+    const label = video.paused ? choose('Lire le film', 'Play the film') : choose('Mettre en pause', 'Pause the film');
+    filmToggle.querySelector('span').textContent = label;
+    filmSurfaceToggle.setAttribute('aria-label', label);
+    filmSection.classList.toggle('film-is-playing', !video.paused);
     soundToggle.textContent = video.muted ? choose('Son coupé', 'Sound off') : choose('Son activé', 'Sound on');
     soundToggle.setAttribute('aria-pressed', String(!video.muted));
   }
-  filmToggle.addEventListener('click', async () => {
-    if (!video.paused) { video.pause(); return; }
-    try { await video.play(); document.querySelector('#film-error').textContent = ''; }
-    catch { document.querySelector('#film-error').textContent = choose('Le film n’a pas pu démarrer. Réessayez.', 'The film could not start. Please try again.'); }
-  });
+  function shouldPlayFilm() {
+    const economy = navigator.connection?.saveData || /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '');
+    return filmVisible && !document.hidden && !document.querySelector('dialog[open]') &&
+      !filmUserPaused && !filmBlocked && (filmUserStarted || (!reduced && !economy));
+  }
+  function updatePlayback() {
+    if (!shouldPlayFilm()) { video.pause(); syncFilm(); return; }
+    if (filmPending || !video.paused) return;
+    filmPending = true;
+    Promise.resolve(video.play()).then(() => { filmError.textContent = ''; }).catch(error => {
+      if (error.name !== 'AbortError') {
+        filmBlocked = true;
+        filmError.textContent = choose('Appuyez pour lancer le film.', 'Press to play the film.');
+      }
+    }).finally(() => {
+      filmPending = false;
+      if (!shouldPlayFilm()) video.pause();
+      else if (video.paused) updatePlayback();
+      syncFilm();
+    });
+  }
+  function toggleFilm() {
+    if (!video.paused || filmPending) {
+      filmUserPaused = true;
+      video.pause();
+    } else {
+      filmUserPaused = false;
+      filmUserStarted = true;
+      filmBlocked = false;
+      filmError.textContent = '';
+      if (video.error) video.load();
+      updatePlayback();
+    }
+    syncFilm();
+  }
+  filmToggle.addEventListener('click', toggleFilm);
+  filmSurfaceToggle.addEventListener('click', toggleFilm);
   soundToggle.addEventListener('click', () => { video.muted = !video.muted; syncFilm(); });
   video.addEventListener('play', syncFilm); video.addEventListener('pause', syncFilm);
-  new IntersectionObserver(entries => { if (!entries[0].isIntersecting) video.pause(); }, { threshold: .1 }).observe(video);
-  new MutationObserver(() => { if (document.querySelector('dialog[open]')) video.pause(); }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) video.pause(); });
+  new IntersectionObserver(entries => {
+    filmVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= .2;
+    updatePlayback();
+  }, { threshold: [0, .2] }).observe(filmSection);
+  new MutationObserver(updatePlayback).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });
+  document.addEventListener('visibilitychange', updatePlayback);
+  navigator.connection?.addEventListener?.('change', updatePlayback);
+  window.addEventListener('pagehide', () => video.pause());
+  window.addEventListener('pageshow', updatePlayback);
   applyMotion(); applyLanguage();
 })();

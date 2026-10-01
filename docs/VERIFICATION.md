@@ -1,5 +1,11 @@
 # Vérification de la refonte
 
+## 1er octobre 2026 — Vidéo de fond de la section 03
+
+Le film remplit la section sur toute sa largeur et au moins une hauteur d’écran. Lecture automatique silencieuse à partir de 20 % de section visible ; arrêt hors écran, onglet masqué ou fenêtre ouverte. La surface du film et le bouton visible partagent la commande pause/reprise. Une pause volontaire reste mémorisée pendant la visite. Mouvement réduit et économie de données attendent une lecture volontaire.
+
+Contrôles exécutés dans le navigateur intégré : démarrage sans clic, silence initial, pause sur la vidéo, reprise au clavier et via le bouton, maintien de la pause après sortie/retour, arrêt hors écran et reprise automatique lorsque le visiteur n’avait pas mis en pause. Rendu examiné à 390 × 844, 763 × 998 et 1440 × 1000 ; la vidéo remplit le cadre et aucun débordement horizontal observé. Aucune erreur dans les journaux consultés. Les conditions système de réduction des animations et d’économie de données n’ont pas été simulées pour cette passe ; aucun appareil physique testé.
+
 ## 1er octobre 2026 — Site complet, espace intérieur
 
 Contrôles exécutés localement sur `version-astra`, dans le navigateur intégré, à `http://127.0.0.1:8000/`. Cette passe concerne les huit pages du site complet. Les comptes rendus plus bas décrivent les versions antérieures.
