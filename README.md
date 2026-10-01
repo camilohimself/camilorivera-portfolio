@@ -28,7 +28,7 @@ Les valeurs inconnues du catalogue restent vides. Les œuvres ouvertes sont mont
 
 L’accueil alterne six temps, dans un défilement vertical natif :
 
-1. `#entree` : le film d’espace intérieur remplit le premier écran, derrière le nom de Camilo en contraste inversé. Le bouton « Voir les œuvres » conduit à la sélection.
+1. `#entree` : le film d’espace intérieur remplit l’écran sans voile dégradé. Le nom se compose en noir et blanc au-dessus de l’image ; des ouvertures fines dans les lettres laissent le film les traverser. Au défilement, le « o » de Camilo s’agrandit jusqu’à devenir un passage, puis une coulure blanche ouvre sur les œuvres. Le bouton « Voir les œuvres » conduit directement à la sélection.
 2. `#oeuvres` : cinq œuvres dans une composition plus calme, avec « Abstrait 996 » en premier, puis quatre peintures et encres.
 3. `#geste` : le film original du geste à l’encre et la parole de Camilo relient les œuvres à leur fabrication.
 4. `#memoire` : six fragments de mémoire, accompagnés des liens vers les chapitres correspondants. Les portes du journal sont intégrées à ce passage, sans seconde galerie des mêmes images.
@@ -43,10 +43,12 @@ L’en-tête fixe conserve le monogramme `cr.`, l’accès direct à la collecti
 - `oeuvres/index.html` : collection complète, navigation et visionneuse.
 - `journal/` : six pages reliées, avec leurs textes, images et films.
 - `css/journey.css`, `journey-space.css`, `journey-site.css` : langage visuel commun et accueil.
-- `css/journey-homepage.css` : nouvelle séquence de l’accueil, vidéo d’entrée, œuvres posées et souvenirs reliés aux chapitres.
+- `css/journey-homepage.css` : séquence de l’accueil, scène d’entrée immersive, œuvres posées et souvenirs reliés aux chapitres.
+- `css/hero-immersion.css` : scène du nom, passage au défilement, coulure blanche et présentation adaptée au mouvement réduit.
 - `css/journey-journal.css`, `journey-catalogue.css` : compositions des chapitres, collection et visionneuses.
 - `js/chromatic.js` : champs de couleur WebGL, palettes et variations entre chapitres ; fond CSS de repli.
 - `js/journey-home.js`, `journey-scroll.js` : transformations liées au défilement natif.
+- `js/hero-immersion.js` : composition du nom sur un calque transparent, passage par le « o » et liaison du premier écran au défilement.
 - `js/journey-nav.js` : index partagé des huit pages.
 - `js/collection.js` : filtres, progression, visionneuse, zoom, glissement, historique et liens directs.
 - `js/journey-preferences.js` : langue et mouvement de la collection ; l’accueil et le journal partagent les mêmes préférences.
@@ -62,6 +64,8 @@ L’index, les liens entre chapitres et les retours vers la collection permetten
 
 Les préférences FR/EN et de mouvement sont mémorisées localement. Le réglage système de réduction des animations est prioritaire. Les champs liquides se stabilisent au repos et s’arrêtent hors écran, dans un onglet masqué ou derrière une fenêtre. Le défilement reste natif.
 
+L’entrée reste temporairement ancrée à l’écran pendant le passage à travers le nom ; avancer ou remonter dans la page fait évoluer la même composition. Le monogramme `cr.`, les commandes du film et l’accès aux œuvres restent disponibles. Le nom dessiné sur canvas complète un véritable titre `h1`, conservé pour l’accessibilité et comme repli si le rendu n’est pas disponible. Le calque transparent révèle la vidéo existante sans second lecteur ni second décodage. En mouvement réduit, l’entrée occupe un seul écran et la transformation liée au défilement disparaît. Ce travail concerne uniquement l’entrée de l’accueil : ordre des sections, catalogue et photographies de souvenirs restent inchangés.
+
 Les films se lancent sans son lorsqu’ils entrent dans l’écran. Le film d’espace intérieur occupe tout le fond du premier écran et démarre à l’arrivée : un clic sur la vidéo ou sa commande permet de le mettre en pause et de le relancer. Une pause volontaire est conservée pendant la visite, même après un aller-retour dans la page. En mouvement réduit ou économie de données, la lecture attend un geste volontaire.
 
 La vidéo d’entrée dispose de deux fichiers adaptés à l’écran : `videos/espace-interieur-desktop.mp4` (740 × 1000 pixels, 3 800 047 octets) et `videos/espace-interieur-mobile.mp4` (540 × 730 pixels, 1 848 689 octets). La source est affectée à la première lecture. Ces versions conservent les 313 images à 24 images par seconde, les 13,041667 secondes et la piste audio du fichier fourni ; le lecteur impose le silence. Les originaux restent inchangés.
@@ -76,6 +80,7 @@ node tools/validate-journal.mjs
 node --check js/chromatic.js
 node --check js/collection.js
 node --check js/journey-home.js
+node --check js/hero-immersion.js
 node --check js/journey-nav.js
 node --check js/journey-scroll.js
 node --check js/journey-preferences.js

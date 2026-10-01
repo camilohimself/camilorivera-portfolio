@@ -13,6 +13,7 @@
   const memorySection = document.querySelector('.memory');
   const memoryCards = [...document.querySelectorAll('.memory-card')];
   const filmSection = document.querySelector('.moving-image');
+  const filmViewport = filmSection?.querySelector('.hero-scene') || filmSection;
   const texts = [...document.querySelectorAll('[data-en]')].map(el => [el, el.innerHTML]);
   const labels = [...document.querySelectorAll('[data-label-en]')].map(el => [el, el.getAttribute('aria-label')]);
   const alts = [...document.querySelectorAll('[data-alt-en]')].map(el => [el, el.alt]);
@@ -69,7 +70,7 @@
     if (document.hidden || hasOpenDialog()) return;
     const total = document.documentElement.scrollHeight - window.innerHeight;
     html.style.setProperty('--depth', `${clamp(scrollY / Math.max(1, total)) * 82}%`);
-    if (wayfinder) wayfinder.hidden = scrollY < window.innerHeight * .6;
+    if (wayfinder) wayfinder.hidden = filmSection ? filmSection.getBoundingClientRect().bottom > innerHeight * .45 : scrollY < innerHeight * .6;
     if (!memorySection) return;
     if (reduced) {
       memorySection.style.setProperty('--well-y', '0px');
@@ -167,7 +168,7 @@
     new IntersectionObserver(entries => {
       filmVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= .2;
       updatePlayback();
-    }, { threshold: [0, .2] }).observe(filmSection);
+    }, { threshold: [0, .2] }).observe(filmViewport);
   }
   function syncActivity() { updatePlayback(); schedule(); }
   new MutationObserver(syncActivity).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['open'] });

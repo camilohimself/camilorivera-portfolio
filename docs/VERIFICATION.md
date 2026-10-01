@@ -1,5 +1,31 @@
 # Vérification de la refonte
 
+## 1er octobre 2026 — Le nom devient le passage
+
+Cette passe remplace le voile du héros par une composition noire et blanche du nom devant le film, puis par une traversée du « o » au défilement. Le reste du parcours et les fichiers médias sont inchangés.
+
+- Entrée relue dans le navigateur intégré à 320 × 568, 390 × 844, 763 × 998, 844 × 390 et 1440 × 1000. Un contrôle supplémentaire à 1024 × 768 confirme que le nom et les commandes tiennent aussi dans la hauteur disponible. Les boîtes des trois parties du nom restent dans la largeur de l’écran et aucun débordement horizontal n’a été observé. Les commandes restent dans l’écran, y compris en paysage. Français relu sur téléphone et anglais sur petit écran et ordinateur.
+- Passage natif observé à plusieurs positions : nom entier à l’entrée, autres lettres écartées, « o » agrandi à environ 41 % de progression, puis film traversé par la coulure blanche lors de la sortie. Le défilement au clavier a aussi été exécuté. Les rubans s’effacent tôt et ne coupent pas le « o » pendant son agrandissement.
+- Le lien « Voir les œuvres » rejoint la sélection sous l’en-tête. Une correction réserve la hauteur du passage dès le début du document : après rechargement à `#oeuvres`, la mesure reste identique avant/après (`scrollY: 1576`, sommet de section à environ 70 pixels sur une fenêtre de 390 × 844).
+- Lecture silencieuse observée avec le fichier ordinateur et sur téléphone ; pause volontaire par la commande et sur la surface du film, reprise, arrêt hors écran et arrêt à l’ouverture de l’index vérifiés. Le canvas utilise le film déjà présent, sans nouveau lecteur ni nouveau fichier vidéo.
+- Mouvement réduit choisi dans le site puis rechargement : entrée de 844 pixels dans une fenêtre de 844 pixels de haut, scène en position relative, vidéo arrêtée sans source affectée, nom composé fixe. Lecture volontaire ensuite possible. Le réglage normal et le français sont rétablis après les essais.
+- Aucun avertissement ni erreur dans les journaux consultés. `node --check js/hero-immersion.js`, `node --check js/journey-home.js` et `git diff --check` terminent avec le code de sortie 0.
+
+Sorties des deux validateurs :
+
+```text
+OK — 115 entrées, 230 variantes, aucun lien local manquant sur 8 pages.
+OK — 29 peintures, 26 encres, 60 photographies.
+OK — navigation complète, ancres historiques, identifiants, polices, dimensions et références des œuvres.
+OK — 403 sources responsive, couverture et catalogue accessibles sans script.
+OK — 8 pages reliées sans script, 1101 références locales, aucune ancre manquante.
+OK — 114 archives utilisées, 333 images et variantes, descriptions FR et EN, 73 fragments et filtres déclarés.
+OK — crédits des caves, hommage, affiche de 2017, deux films des carnets et vidéos configurées à la demande.
+OK — ressources du voyage, références photo/souvenir/œuvre et absence des anciennes feuilles de présentation.
+```
+
+Limites : fenêtres simulées, aucun téléphone physique ni mesure de fluidité sur appareil peu puissant. Pas d’essai séparé Safari/Firefox, de panne canvas forcée, de navigation sans script ni de nouvel audit d’accessibilité automatique dans cette passe. La préférence système et l’économie de données n’ont pas été simulées ; le réglage de mouvement du site a été utilisé. Aucune compilation ni commande de lint n’est déclarée dans ce site statique sans `package.json`. Aucun envoi distant, fusion ou déploiement.
+
 ## 1er octobre 2026 — Nouveau rythme de la page d’accueil
 
 L’accueil suit désormais six sections : film d’entrée, œuvres, geste, mémoire et chemins du journal, présentation, contact. Les essais ci-dessous concernent cette nouvelle organisation ; les comptes rendus suivants restent l’historique des versions antérieures.

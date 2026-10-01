@@ -1,5 +1,17 @@
 # Décisions du portfolio
 
+## 1er octobre 2026 — Traverser le nom pour entrer dans l’image
+
+- **Contexte** : Camilo trouve le voile dégradé du premier écran trop simple et demande une interaction plus immersive entre son nom et le film. Après présentation de trois directions, il valide le nom traversé par l’image, prolongé par un passage à travers le « o » de Camilo.
+- **Décision** : retirer le voile blanc du film et composer le nom en noir et blanc sur un calque transparent. Des ouvertures fines dans les lettres laissent apparaître le film, pour qu’il semble traverser le nom. Le défilement natif écarte progressivement les autres lettres et agrandit le « o » jusqu’à en faire une ouverture. Une coulure blanche termine le passage et rejoint la première œuvre.
+- **Repères** : conserver le monogramme « cr. » dans l’en-tête fixe, les commandes de pause et de son ainsi que l’accès direct aux œuvres. Les calques décoratifs ne capturent pas les actions du visiteur. Le parcours se lit dans les deux sens, sans interception de la molette ni du geste tactile.
+- **Rendu** : ajouter progressivement une composition canvas au titre sémantique `h1`, qui reste disponible pour l’accessibilité et sert de repli. Le calque découpe le nom devant la vidéo déjà présente ; aucun second lecteur vidéo ni second décodage n’est nécessaire.
+- **Préférences** : en mouvement réduit, limiter l’entrée à un écran, conserver le nom fixe et supprimer la traversée liée au défilement. Les règles de lecture volontaire, de pause, de visibilité et d’économie de données du film restent applicables.
+- **Portée** : seule l’entrée de l’accueil change. L’ordre des six sections, les œuvres, le catalogue, les photographies de souvenirs, les pages du journal et les fichiers sources sont conservés.
+- **Pourquoi** : faire du nom une partie de l’expérience visuelle et un passage vers l’univers de Camilo, tout en gardant les accès pratiques à la collection et aux commandes.
+- **Écarté** : grand dégradé destiné à isoler le titre du film, déformation permanente de toutes les lettres, seconde vidéo superposée et défilement forcé.
+- **Branche** : `version-astra`. Cette passe ne comprend ni envoi distant, ni fusion vers `main`, ni publication.
+
 ## 1er octobre 2026 — Une entrée animée, puis le temps de regarder
 
 - **Contexte** : Camilo apprécie le film d’espace intérieur en fond de la section 03 et propose d’en faire l’entrée du site. Il demande une meilleure alternance entre les passages statiques et dynamiques, puis valide l’exécution du nouvel ordre de la page d’accueil.

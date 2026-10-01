@@ -3,6 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    if ('IntersectionObserver' in window && 'ResizeObserver' in window && 'Path2D' in window) document.documentElement.classList.add('hero-immersion-enabled');
+    try { if ((localStorage.getItem('cr-motion') || localStorage.getItem('v01-motion')) === 'reduced') document.documentElement.classList.add('motion-reduced'); } catch {}
+  </script>
   <meta name="theme-color" content="#f7f7f2">
   <title data-en="Camilo Rivera — Inner space">Camilo Rivera — Espace intérieur</title>
   <meta name="description" content="Peintures, encres et souvenirs. Une traversée de l’univers de Camilo Rivera.">
@@ -25,6 +29,7 @@
   <link rel="stylesheet" href="css/journey-site.css">
   <link rel="stylesheet" href="css/journey-catalogue.css">
   <link rel="stylesheet" href="css/journey-homepage.css">
+  <link rel="stylesheet" href="css/hero-immersion.css">
   <link rel="stylesheet" href="css/motion.css">
   <script src="js/motion.js" defer></script>
   <script src="js/journey-nav.js" defer></script>
@@ -32,6 +37,7 @@
   <script src="js/dims.generated.js" defer></script>
   <script src="js/collection.js" defer></script>
   <script src="js/journey-home.js" defer></script>
+  <script src="js/hero-immersion.js" defer></script>
   <script src="js/chromatic.js" defer></script>
 </head>
 <body class="journey-home">
@@ -52,18 +58,23 @@
     <span id="top" class="route-anchor" aria-hidden="true"></span>
     <section id="entree" class="entrance moving-image home-film" aria-labelledby="name">
       <span id="mouvement" class="route-anchor" aria-hidden="true"></span>
+      <div class="hero-scene">
       <div class="film-portal">
         <video id="inner-film" playsinline muted loop preload="none" poster="images/journal/espace-interieur-poster.webp" width="740" height="1000" aria-label="Figures dessinées et oiseau violet en mouvement" data-label-en="Drawn figures and a purple bird in motion" data-mobile-src="videos/espace-interieur-mobile.mp4" data-desktop-src="videos/espace-interieur-desktop.mp4"></video>
         <button id="film-surface-toggle" class="film-surface-toggle" type="button" aria-controls="inner-film" aria-label="Lire le film"></button>
         <span class="film-mark" aria-hidden="true">↙ 00:13</span>
       </div>
+      <canvas id="hero-name-canvas" aria-hidden="true"></canvas>
       <div class="entrance-meta"><span data-en="Painting · Ink · Fragments of life">Peinture · Encre · Fragments de vie</span><span data-en="Bramois, Switzerland">Bramois, Suisse</span></div>
-      <div class="hero-copy hero-film-name"><p class="small-label" data-en="An ongoing self-portrait">Un autoportrait en cours</p><h1 id="name">Camilo<br><em>Rivera</em></h1><p class="hero-thought" data-en="Painting. Keeping traces.">Peindre. Garder des traces.</p></div>
+      <div class="hero-copy hero-film-name"><p class="small-label" data-en="An ongoing self-portrait">Un autoportrait en cours</p><h1 id="name" aria-label="Camilo Rivera"><span class="hero-first-name"><span id="hero-camil">Camil</span><span id="hero-o">o</span></span><em id="hero-rivera">Rivera</em></h1><p class="hero-thought" data-en="Painting. Keeping traces.">Peindre. Garder des traces.</p></div>
+      <svg class="hero-wash" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C120 170 96 335 218 318C352 298 314 76 472 92C620 109 567 239 717 218C887 194 831 18 992 38C1151 55 1087 260 1253 230C1356 212 1370 82 1440 70V1000H0Z"/></svg>
       <div class="hero-film-bottom">
         <div class="hero-film-controls"><button id="film-toggle" class="underlined-link" type="button" aria-controls="inner-film"><span data-en="Pause the film">Mettre en pause</span><span aria-hidden="true">Ⅱ</span></button><button id="sound-toggle" type="button" aria-pressed="false" data-en="Sound off">Son coupé</button><p id="film-error" role="status"></p></div>
+        <span class="hero-scroll-cue" data-en="Scroll to enter">Défiler pour entrer</span>
         <a class="flow-link" href="#oeuvres"><span data-en="See the works">Voir les œuvres</span><span aria-hidden="true">↓</span></a>
       </div>
       <noscript><a class="hero-film-fallback" href="videos/espace-interieur.mp4" data-en="Watch the film">Voir le film</a></noscript>
+      </div>
     </section>
 
     <section id="oeuvres" class="home-works" aria-labelledby="works-heading">
