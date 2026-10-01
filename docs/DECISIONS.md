@@ -1,5 +1,17 @@
 # Décisions du portfolio
 
+## 1er octobre 2026 — Une entrée animée, puis le temps de regarder
+
+- **Contexte** : Camilo apprécie le film d’espace intérieur en fond de la section 03 et propose d’en faire l’entrée du site. Il demande une meilleure alternance entre les passages statiques et dynamiques, puis valide l’exécution du nouvel ordre de la page d’accueil.
+- **Décision** : organiser l’accueil en six sections : entrée vidéo (`#entree`), cinq œuvres (`#oeuvres`), geste à l’encre (`#geste`), mémoire (`#memoire`), présentation (`#about`) et contact (`#contact`). « Abstrait 996 » ouvre le passage des œuvres, suivi de quatre peintures et encres. Le film du geste et la parole de Camilo suivent cette respiration.
+- **Mémoire** : réunir les six fragments de mémoire et les liens vers les chapitres dans un même passage. Les liens sont placés auprès des images auxquelles ils se rapportent ; la seconde série de portes illustrées disparaît pour éviter de présenter plusieurs fois les mêmes souvenirs.
+- **Repères** : conserver le « cr. », le nom aux contrastes inversés, un en-tête fixe, le bouton « Voir les œuvres », l’accès direct à la collection et l’index. Les anciennes adresses restent utiles : `#mouvement` conduit à l’entrée vidéo, `#gallery` aux œuvres et `#journal` à la mémoire.
+- **Mouvement et média** : remplacer l’accrochage horizontal lié au défilement par une lecture verticale native et plus posée des œuvres. La vidéo d’entrée démarre sans son à l’arrivée, avec pause et reprise volontaires ; mouvement réduit et économie de données gardent la priorité. Une seule source adaptée à l’écran est affectée à la première lecture : 740 × 1000 pixels pour 3 800 047 octets sur ordinateur, 540 × 730 pixels pour 1 848 689 octets sur mobile. Les deux dérivés gardent 313 images à 24 images par seconde, la durée de 13,041667 secondes et l’audio source ; le lecteur reste silencieux.
+- **Conservation** : les 115 entrées du catalogue, les 114 archives, les textes français et anglais, les photographies de souvenirs, les films historiques et les fichiers originaux sont conservés. Les nouvelles vidéos sont des dérivés de diffusion distincts.
+- **Pourquoi** : entrer immédiatement dans l’univers de Camilo, laisser ensuite les œuvres être regardées, puis approfondir progressivement le geste, les souvenirs et la personne. Un accès permanent à la collection garde le parcours pratique pour les visiteurs qui viennent voir une œuvre précise.
+- **Écarté** : deux films successifs, répétition des mêmes photographies dans des portes séparées, défilement horizontal imposé pour parcourir les œuvres, téléchargement du fichier vidéo source complet dans le premier écran et suppression de souvenirs pour raccourcir la page.
+- **Branche** : `version-astra`. Cette passe ne comprend ni envoi distant, ni fusion vers `main`, ni publication.
+
 ## 1er octobre 2026 — Le portfolio devient un espace intérieur
 
 - **Contexte** : après deux essais locaux, Camilo valide le monogramme « cr. », les caractères passant du noir au blanc, les couleurs liquides et les changements d’échelle. Il demande d’appliquer cette approche à tout le site sur la branche de travail, avant de remplacer lui-même sa version principale.

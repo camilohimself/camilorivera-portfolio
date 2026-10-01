@@ -1,5 +1,34 @@
 # Vérification de la refonte
 
+## 1er octobre 2026 — Nouveau rythme de la page d’accueil
+
+L’accueil suit désormais six sections : film d’entrée, œuvres, geste, mémoire et chemins du journal, présentation, contact. Les essais ci-dessous concernent cette nouvelle organisation ; les comptes rendus suivants restent l’historique des versions antérieures.
+
+- Rendu examiné dans le navigateur intégré à 320 × 568, 390 × 844, 763 × 998 et 1440 × 1000. Les largeurs du document et des titres ont aussi été contrôlées à 844 × 390. Aucun débordement horizontal détecté. Français et anglais contrôlés à 320, 844 et 1440 pixels.
+- Le lien « Voir les œuvres » rejoint la première sélection sous l’en-tête fixe. « Abstrait 996 » ouvre sa visionneuse et retrouve le focus après fermeture. La photographie « La main » s’agrandit toujours ; son lien adjacent ouvre réellement le chapitre des traces.
+- Les six fragments de mémoire ont chacun leur lien de chapitre. Les cinq identifiants de souvenirs et les six identifiants d’œuvres déjà présents dans l’accueil sont conservés ; le fragment « Le rouge revient » est ajouté à la composition.
+- Lecture réelle du film d’entrée observée avec la version mobile à 390 pixels et la version ordinateur à 1440 pixels, sans son. Pause explicite, retour à l’entrée sans reprise intempestive, reprise volontaire et arrêt hors écran vérifiés. Le film du geste est ensuite observé en lecture tandis que celui du héros reste arrêté.
+- Réduction des mouvements par le bouton du site, puis rechargement : héros arrêté et aucune source vidéo affectée. Lecture volontaire ensuite possible. Retour au mouvement normal et au français effectué à la fin des essais.
+- Voile de contraste ajouté derrière le nom après inspection : les détails du film rendaient initialement les caractères inversés difficiles à lire. Nom et commandes relus sur petit écran et ordinateur. Les commandes du film mesurent au moins 44 pixels de haut à 320 pixels.
+- Aucun message d’erreur ou avertissement dans les journaux consultés. `node --check js/journey-home.js` et `git diff --check` terminent avec le code de sortie 0.
+
+Les deux nouveaux fichiers du héros ont été inspectés : 313 images, 24 images par seconde, 13,041667 secondes, H.264 yuv420p et index de lecture en tête. La piste AAC est identique à celle du fichier fourni. La version ordinateur pèse 3 800 047 octets (740 × 1000), la version mobile 1 848 689 octets (540 × 730). Le fichier source reste inchangé. Comparaison visuelle réalisée sur un photogramme à six secondes.
+
+Sorties des validateurs après les modifications :
+
+```text
+OK — 115 entrées, 230 variantes, aucun lien local manquant sur 8 pages.
+OK — 29 peintures, 26 encres, 60 photographies.
+OK — navigation complète, ancres historiques, identifiants, polices, dimensions et références des œuvres.
+OK — 403 sources responsive, couverture et catalogue accessibles sans script.
+OK — 8 pages reliées sans script, 1099 références locales, aucune ancre manquante.
+OK — 114 archives utilisées, 333 images et variantes, descriptions FR et EN, 73 fragments et filtres déclarés.
+OK — crédits des caves, hommage, affiche de 2017, deux films des carnets et vidéos configurées à la demande.
+OK — ressources du voyage, références photo/souvenir/œuvre et absence des anciennes feuilles de présentation.
+```
+
+Limites : dimensions simulées, sans appareil physique ni essai séparé dans Safari ou Firefox. Le mouvement réduit a été testé avec le réglage du site ; les préférences système, l’économie de données et les refus réseau n’ont pas été simulés pour cette passe. Aucun nouvel audit automatique d’accessibilité ni mesure de performance en réseau réel. Site statique sans `package.json` : aucune compilation, suite TypeScript ou commande de lint à exécuter. Aucun envoi distant, fusion ou déploiement.
+
 ## 1er octobre 2026 — Vidéo de fond de la section 03
 
 Le film remplit la section sur toute sa largeur et au moins une hauteur d’écran. Lecture automatique silencieuse à partir de 20 % de section visible ; arrêt hors écran, onglet masqué ou fenêtre ouverte. La surface du film et le bouton visible partagent la commande pause/reprise. Une pause volontaire reste mémorisée pendant la visite. Mouvement réduit et économie de données attendent une lecture volontaire.

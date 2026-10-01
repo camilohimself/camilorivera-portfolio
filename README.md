@@ -24,12 +24,26 @@ Ouvrir `http://127.0.0.1:8000/`. Un serveur HTTP est nécessaire au chargement d
 
 Les valeurs inconnues du catalogue restent vides. Les œuvres ouvertes sont montrées dans leurs proportions complètes, avec accès au fichier original web. La collection propose les œuvres, peintures, encres, photos d’atelier et souvenirs par lots de dix-huit.
 
+## Parcours de l’accueil
+
+L’accueil alterne six temps, dans un défilement vertical natif :
+
+1. `#entree` : le film d’espace intérieur remplit le premier écran, derrière le nom de Camilo en contraste inversé. Le bouton « Voir les œuvres » conduit à la sélection.
+2. `#oeuvres` : cinq œuvres dans une composition plus calme, avec « Abstrait 996 » en premier, puis quatre peintures et encres.
+3. `#geste` : le film original du geste à l’encre et la parole de Camilo relient les œuvres à leur fabrication.
+4. `#memoire` : six fragments de mémoire, accompagnés des liens vers les chapitres correspondants. Les portes du journal sont intégrées à ce passage, sans seconde galerie des mêmes images.
+5. `#about` : le portrait et la présentation de Camilo.
+6. `#contact` : la conversation et les chemins pour poursuivre la visite.
+
+L’en-tête fixe conserve le monogramme `cr.`, l’accès direct à la collection et l’index. Les visiteurs peuvent suivre le voyage ou rejoindre les œuvres à tout moment. L’ancien déplacement horizontal de la rivière d’œuvres est supprimé ; les œuvres se regardent dans le fil vertical de la page.
+
 ## Architecture
 
-- `index.html` : entrée, rivière d’œuvres, souvenirs, passages vers les chapitres, films, présentation et contact.
+- `index.html` : entrée vidéo, œuvres, geste, mémoire et passages vers les chapitres, présentation et contact.
 - `oeuvres/index.html` : collection complète, navigation et visionneuse.
 - `journal/` : six pages reliées, avec leurs textes, images et films.
 - `css/journey.css`, `journey-space.css`, `journey-site.css` : langage visuel commun et accueil.
+- `css/journey-homepage.css` : nouvelle séquence de l’accueil, vidéo d’entrée, œuvres posées et souvenirs reliés aux chapitres.
 - `css/journey-journal.css`, `journey-catalogue.css` : compositions des chapitres, collection et visionneuses.
 - `js/chromatic.js` : champs de couleur WebGL, palettes et variations entre chapitres ; fond CSS de repli.
 - `js/journey-home.js`, `journey-scroll.js` : transformations liées au défilement natif.
@@ -44,11 +58,15 @@ Les anciennes feuilles de composition restent dans le dépôt pour l’historiqu
 
 ## Navigation et mouvement
 
-L’index, les liens entre chapitres et les retours vers la collection permettent une lecture libre. Les adresses `?collection=paintings#gallery`, `?collection=encres#gallery`, `?collection=shooting#gallery` et `?collection=memories#gallery` sélectionnent la collection. Les œuvres et souvenirs ont des liens directs ; les anciens liens de l’accueil restent pris en charge. La réserve conserve `?regard=atelier#inventaire`.
+L’index, les liens entre chapitres et les retours vers la collection permettent une lecture libre. Les adresses `?collection=paintings#gallery`, `?collection=encres#gallery`, `?collection=shooting#gallery` et `?collection=memories#gallery` sélectionnent la collection. Les œuvres et souvenirs ont des liens directs. Les anciens liens de l’accueil restent pris en charge : `#mouvement` rejoint désormais l’entrée vidéo, `#gallery` les œuvres et `#journal` la mémoire. La réserve conserve `?regard=atelier#inventaire`.
 
 Les préférences FR/EN et de mouvement sont mémorisées localement. Le réglage système de réduction des animations est prioritaire. Les champs liquides se stabilisent au repos et s’arrêtent hors écran, dans un onglet masqué ou derrière une fenêtre. Le défilement reste natif.
 
-Les films se lancent sans son lorsqu’ils entrent dans l’écran. Le film d’espace intérieur occupe tout le fond de la section 03 : un clic sur la vidéo ou sa commande permet de le mettre en pause et de le relancer. Une pause volontaire est conservée pendant la visite, même après un aller-retour dans la page. En mouvement réduit ou économie de données, la lecture attend un geste volontaire. Les commandes de contact ouvrent un courrier avec la référence sans l’envoyer. Les liens des images et des chapitres restent utilisables sans JavaScript ; les fonds CSS remplacent WebGL si nécessaire.
+Les films se lancent sans son lorsqu’ils entrent dans l’écran. Le film d’espace intérieur occupe tout le fond du premier écran et démarre à l’arrivée : un clic sur la vidéo ou sa commande permet de le mettre en pause et de le relancer. Une pause volontaire est conservée pendant la visite, même après un aller-retour dans la page. En mouvement réduit ou économie de données, la lecture attend un geste volontaire.
+
+La vidéo d’entrée dispose de deux fichiers adaptés à l’écran : `videos/espace-interieur-desktop.mp4` (740 × 1000 pixels, 3 800 047 octets) et `videos/espace-interieur-mobile.mp4` (540 × 730 pixels, 1 848 689 octets). La source est affectée à la première lecture. Ces versions conservent les 313 images à 24 images par seconde, les 13,041667 secondes et la piste audio du fichier fourni ; le lecteur impose le silence. Les originaux restent inchangés.
+
+Les commandes de contact ouvrent un courrier avec la référence sans l’envoyer. Les liens des images et des chapitres restent utilisables sans JavaScript ; les fonds CSS remplacent WebGL si nécessaire.
 
 ## Contrôles locaux
 
