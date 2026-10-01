@@ -215,14 +215,16 @@
     try {
       if (dirty && !measure()) return;
       const bounds = section.getBoundingClientRect();
-      const rawProgress = reduced ? 0 : -bounds.top / Math.max(1, bounds.height - height);
+      // One screen of native scroll sets the timing; the scene can release
+      // before the aperture finishes so the works immediately take over.
+      const rawProgress = reduced ? 0 : -bounds.top / Math.max(1, height);
       const progress = clamp(rawProgress);
       const duration = Number.isFinite(video.duration) && video.duration > 0 ? video.duration : 13;
       const phase = reduced ? 0 : video.currentTime / duration * Math.PI * 2;
       section.style.setProperty('--hero-progress', progress.toFixed(4));
       section.style.setProperty('--hero-copy-opacity', (1 - between(progress, .06, .25)).toFixed(4));
       section.style.setProperty('--hero-film-scale', (1 + .15 * between(progress, .08, .7)).toFixed(4));
-      section.style.setProperty('--hero-wash', between(rawProgress, .96, 1.95).toFixed(4));
+      section.style.setProperty('--hero-wash', between(rawProgress, .5, 1.15).toFixed(4));
       context.setTransform(resolution, 0, 0, resolution, 0, 0);
       context.clearRect(0, 0, width, height);
       const split = splitPath(phase);

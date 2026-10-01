@@ -1,5 +1,18 @@
 # Vérification de la refonte
 
+## 1er octobre 2026 — Raccord plus court après le O
+
+Le passage immobilisé occupe désormais 160svh sur ordinateur et 155svh sur mobile, au lieu de 210svh et 195svh. L’ouverture du O suit la hauteur réelle de la scène ; la section peut donc commencer à sortir pendant la fin de son agrandissement. La coulure est déclenchée plus tôt et limitée à 40 % de la scène, pour ne pas couvrir tout l’écran avant l’arrivée des œuvres. L’espace avant le titre et la première peinture est resserré.
+
+Contrôles exécutés dans le navigateur intégré :
+
+- À 1219 × 998, après environ 0,68 écran de défilement, le sommet des œuvres est à 918 pixels et son titre à 982 pixels : la section entre déjà à la fin du passage. À 0,90 écran, le titre et le début de la peinture sont visibles, tandis que le film reste présent au-dessus de la coulure. Aller-retour dans la transition relu visuellement.
+- À 390 × 844, après environ 0,72 écran, les œuvres commencent à 701 pixels et leur titre à 801 pixels. Aucun débordement horizontal. L’accès direct aux œuvres les place à 70 pixels sous le haut de la fenêtre ; le film est alors arrêté hors écran.
+- Le réglage réduit conserve une entrée et une scène de 844 pixels, sans longueur supplémentaire. Le mouvement normal est rétabli et l’aperçu laissé à l’entrée.
+- `node --check js/hero-immersion.js` et `git diff --check` passent. Les deux validateurs passent également : 115 entrées, 114 archives, 8 pages, 1101 références locales et aucune ancre manquante.
+
+Limites : contrôles sur fenêtres simulées, sans appareil physique ni nouvelle vérification séparée Safari/Firefox. Aucun envoi distant, fusion ou déploiement.
+
 ## 1er octobre 2026 — Le nom devient le passage
 
 Cette passe remplace le voile du héros par une composition noire et blanche du nom devant le film, puis par une traversée du « o » au défilement. Le reste du parcours et les fichiers médias sont inchangés.
