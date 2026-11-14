@@ -1,3 +1,10 @@
+## Paroles de Camilo — Intention, recherche et regard
+
+- Répartir la réflexion donnée par Camilo en six fragments éditoriaux : rencontre du cœur et de l’intellect et premier tube d’huile à l’accueil ; vérité, recherche et critique de l’ambiance d’exposition dans Matières ; rencontres avec les peintres dans Traces. Les formulations sont resserrées à partir de son témoignage, avec une traduction anglaise, sans les présenter comme des citations verbatim.
+- Remplacer les deux occurrences de la formule « la peinture ne ment jamais » et le paragraphe qui l’expliquait auparavant. Conserver le caractère personnel du jugement : ce que Camilo ressent face à une toile, sans transformer son propos en règle universelle.
+- Actualiser la biographie : une bonne quinzaine d’années depuis le premier tube d’huile, selon sa précision. Conserver uniquement les noms clairement identifiés dans son témoignage ; ne pas deviner l’identité du nom transcrit « Zawrouki ».
+- Isoler la réflexion critique dans une pause textuelle en fin de Matières, loin des affiches d’expositions identifiables. Les rencontres évoquées dans Traces restent positives. La galerie, les sources des œuvres et les Caves ne changent pas.
+
 ## 15 novembre 2026 — Finition technique et préparation publique
 
 - **Portée** : poursuivre la finition technique et préparer la publication sur `portfolio-valide-2026-11-15`, sans déployer. Les compositions validées, œuvres, fichiers sources et traitement particulier des Caves sont conservés. Le pied d’accueil remplace la mention de version par le copyright ; le nom accessible du logo suit la langue.

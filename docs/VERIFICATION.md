@@ -1,3 +1,10 @@
+## Paroles de Camilo — Vérification des fragments
+
+- Accueil, Matières et Traces parcourus en français et en anglais à 390 et 1440 pixels dans Chromium, avec mouvement réduit : aucune erreur JavaScript, aucun débordement horizontal et aucun texte ajouté hors écran. Le retour au français restaure les textes. Captures de l’ouverture de Matières et de la pause critique inspectées sur les deux formats.
+- Relecture éditoriale : fidélité au témoignage, critique formulée comme un regard personnel, chronologie actualisée et absence d’association avec une exposition nommée. Les deux anciennes formules et l’ancien paragraphe introductif sont retirés des pages actives.
+- `node tools/prepare-public-site.mjs`, `node tools/validate-journal.mjs` et `git diff --check` passent. Dix pages, 1382 références locales, 205 ressources d’en-tête et 758 fichiers dans le paquet ; la nouvelle feuille `artist-words.css` est incluse automatiquement. Les compositions d’œuvres et les données du catalogue restent inchangées.
+- Limite : formats simulés dans Chromium ; aucun déploiement public effectué.
+
 ## 15 novembre 2026 — Finition technique et préparation publique
 
 - Source : `node tools/validate-portfolio.mjs`, `node tools/validate-journal.mjs`, `node tools/validate-publication.mjs` et les contrôles de syntaxe de `js/journey-home.js` et `js/films.js` passent. Dix pages, 1381 références locales, 501 sources responsive et neuf URL dans le sitemap. Le contrôle de publication vérifie titres et descriptions FR/EN, canoniques, règles d’indexation, données structurées, dimensions des images de partage dans les fichiers et 204 ressources locales d’en-tête.
