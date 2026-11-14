@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 
+# Le carnet et la planche de sélection portent leur directive noindex dans le HTML.
 Sitemap: https://www.camilorivera.ch/sitemap.xml

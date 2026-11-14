@@ -1,3 +1,12 @@
+## 15 novembre 2026 — Finition technique et préparation publique
+
+- **Portée** : poursuivre la finition technique et préparer la publication sur `portfolio-valide-2026-11-15`, sans déployer. Les compositions validées, œuvres, fichiers sources et traitement particulier des Caves sont conservés. Le pied d’accueil remplace la mention de version par le copyright ; le nom accessible du logo suit la langue.
+- **Présentation publique** : donner aux dix pages des titres et descriptions FR/EN propres, des canoniques cohérentes et des cartes Open Graph/Twitter utilisant les images existantes. L’accueil partage Abstrait 682 ; les Caves gardent leur photographie et le crédit de David Zuber, aussi dans les données structurées. Ces données reprennent uniquement les faits déjà présents dans le site. La bascule de langue actualise les métadonnées de l’accueil sans remplacer son titre déclaré par un titre générique.
+- **Indexation** : neuf pages dans le sitemap. Le carnet du visiteur reste accessible, avec `noindex,follow` dans le HTML et la configuration HTTP ; la planche de sélection reste hors du paquet public. Le site conserve ses URL communes aux deux langues et le français dans le HTML initial.
+- **Films** : précharger l’affiche du premier écran, conserver les vidéos à la demande et la version mobile adaptée. Le contrôleur des films observe aussi l’index créé après son initialisation : ouverture et fermeture mettent à jour la lecture, tout en respectant visibilité, pause volontaire, mouvement réduit et économie de données.
+- **Paquet public** : préparer `dist/` avec Node 24 et une liste explicite de pages, code d’exécution, inventaires et médias autorisés. Ne pas exposer le checkout entier : sélection, outils, documents, prototype et données de travail locales restent hors du paquet. Recréer le dossier à chaque préparation évite qu’un ancien fichier exclu y subsiste.
+- **Hébergement préparé** : Netlify doit servir `dist`, avec revalidation du HTML, des styles, scripts et catalogues aux URL stables, et cache long pour les médias. Les motifs de cache couvrent également les chapitres imbriqués. La préparation et ses contrôles locaux n’effectuent aucun envoi distant.
+
 ## 14 novembre 2026 — Un carnet composé par le visiteur
 
 - **Usage** : retenir les peintures et encres rencontrées dans la visionneuse ou les traversées, puis les retrouver dans « Votre carnet ». Le nom distingue cet accrochage personnel des carnets de dessin de Camilo. L’index commun donne accès à la nouvelle page.

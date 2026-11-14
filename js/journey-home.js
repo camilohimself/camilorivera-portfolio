@@ -17,6 +17,7 @@
   const texts = [...document.querySelectorAll('[data-en]')].map(el => [el, el.innerHTML]);
   const labels = [...document.querySelectorAll('[data-label-en]')].map(el => [el, el.getAttribute('aria-label')]);
   const alts = [...document.querySelectorAll('[data-alt-en]')].map(el => [el, el.alt]);
+  const metadata = [...document.querySelectorAll('[data-content-en]')].map(el => [el, el.getAttribute('content')]);
   let reduced = false, chosenReduced = false, lang = 'fr', pending = false;
   let filmVisible = false, filmUserPaused = false, filmUserStarted = false, filmPending = false, filmBlocked = false;
   const read = key => { try { return localStorage.getItem(key) || localStorage.getItem(key.replace('cr-', 'v01-')); } catch { return null; } };
@@ -33,11 +34,11 @@
     texts.forEach(([el, fr]) => { el.innerHTML = lang === 'en' ? el.dataset.en : fr; });
     labels.forEach(([el, fr]) => el.setAttribute('aria-label', lang === 'en' ? el.dataset.labelEn : fr));
     alts.forEach(([el, fr]) => { el.alt = lang === 'en' ? el.dataset.altEn : fr; });
+    metadata.forEach(([el, fr]) => el.setAttribute('content', lang === 'en' ? el.dataset.contentEn : fr));
     if (language) {
       language.textContent = lang === 'fr' ? 'EN' : 'FR';
       language.setAttribute('aria-label', choose('Switch to English', 'Passer en français'));
     }
-    document.title = choose('Camilo Rivera — Espace intérieur', 'Camilo Rivera — Inner space');
     syncMotionLabel(); syncFilm();
     document.dispatchEvent(new CustomEvent('crlanguage'));
     schedule();

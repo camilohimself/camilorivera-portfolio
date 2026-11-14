@@ -1,3 +1,4 @@
 .curation/
 __pycache__/
 *.pyc
+dist/

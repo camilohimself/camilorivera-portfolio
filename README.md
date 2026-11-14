@@ -1,6 +1,6 @@
 # Camilo Rivera — Espace intérieur
 
-Site personnel bilingue de Camilo Rivera, artiste peintre à Bramois, Valais. La branche `version-astra` transpose l’ensemble du portfolio dans l’univers V01 : contrastes blanc/noir, couleurs liquides, grandes images et parcours entre œuvres et souvenirs.
+Site personnel bilingue de Camilo Rivera, artiste peintre à Bramois, Valais. La version validée est préparée sur la branche `portfolio-valide-2026-11-15` : contrastes blanc/noir, couleurs liquides, grandes images et parcours entre œuvres et souvenirs.
 
 Dix pages composent le voyage : l’accueil, la collection, les traversées, le carnet du visiteur, le journal, les carnets, la matière, les caves, les traces et la réserve. Un index commun permet de changer de chemin. Le logo `cr.` et la typographie inversée accompagnent tout le site.
 
@@ -16,7 +16,7 @@ Sans serveur, ouvrir directement `selection/index.html` : les choix sont mémori
 
 Après un changement de catalogue, lancer `node tools/prepare-selection.mjs` pour actualiser la copie utilisée par l’ouverture directe. `node tools/package-selection.mjs /chemin/absolu/camilo-selection.html` crée une version autonome, avec les polices et les images intégrées sans modifier leurs octets. Cette page de travail n’est pas liée dans la navigation publique et porte `noindex` ; cela ne constitue pas une restriction d’accès si elle est déployée.
 
-Le site est statique, sans dépendance ni compilation. Depuis la racine du dépôt :
+Le site est statique, sans dépendance d’exécution ni compilation. Depuis la racine du dépôt :
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
@@ -122,6 +122,8 @@ L’entrée reste temporairement ancrée à l’écran pendant le passage à tra
 
 Les films se lancent sans son lorsqu’ils entrent dans l’écran. Le film d’espace intérieur occupe tout le fond du premier écran et démarre à l’arrivée : un clic sur la vidéo ou sa commande permet de le mettre en pause et de le relancer. Une pause volontaire est conservée pendant la visite, même après un aller-retour dans la page. En mouvement réduit ou économie de données, la lecture attend un geste volontaire.
 
+L’ouverture de l’index met les films en pause, y compris ceux des carnets ; sa fermeture reprend seulement une lecture qui reste autorisée par la visibilité et les préférences du visiteur. Une pause volontaire reste respectée. L’affiche du film d’accueil est préchargée pour le premier écran ; les fichiers vidéo sont affectés à la demande.
+
 La vidéo d’entrée dispose de deux fichiers adaptés à l’écran : `videos/espace-interieur-desktop.mp4` (740 × 1000 pixels, 3 800 047 octets) et `videos/espace-interieur-mobile.mp4` (540 × 730 pixels, 1 848 689 octets). La source est affectée à la première lecture. Ces versions conservent les 313 images à 24 images par seconde, les 13,041667 secondes et la piste audio du fichier fourni ; le lecteur impose le silence. Les originaux restent inchangés.
 
 Les commandes de contact ouvrent un courrier avec la référence sans l’envoyer. Les liens des images et des chapitres restent utilisables sans JavaScript ; les fonds CSS remplacent WebGL si nécessaire.
@@ -131,6 +133,7 @@ Les commandes de contact ouvrent un courrier avec la référence sans l’envoye
 ```sh
 node tools/validate-portfolio.mjs
 node tools/validate-journal.mjs
+node tools/validate-publication.mjs
 node --check js/chromatic.js
 node --check js/collection.js
 node --check js/journey-home.js
@@ -141,6 +144,7 @@ node --check js/journey-preferences.js
 node --check js/traversees.js
 node --check js/carnet.js
 node --check js/carnet-page.js
+node --check js/films.js
 git diff --check
 ```
 
@@ -148,6 +152,19 @@ Les validateurs contrôlent les inventaires, ressources, identifiants et liens l
 
 Consulter `works.README.md` pour enrichir le catalogue. `RAPPORT-PORTFOLIO-2026.md` documente une version antérieure.
 
-## Publication
+## Préparation de la publication
 
-Travail local sur `version-astra`. Aucun envoi, fusion vers Main ou déploiement n’est effectué par cette refonte.
+Les dix pages disposent de titres et descriptions propres en français et en anglais, d’une URL canonique, de métadonnées Open Graph et Twitter et de données structurées fondées sur les informations existantes. Les images de partage proviennent des sources du site : Abstrait 682 pour l’accueil, photographie créditée à David Zuber pour les Caves. Le français reste la langue du HTML initial ; la bascule de langue actualise aussi le titre et les métadonnées dans le navigateur. Le sitemap contient neuf pages ; le carnet personnel porte `noindex,follow` et n’y figure pas, pas plus que l’outil de sélection.
+
+Le paquet public se prépare avec Node 24, sans publier le site :
+
+```sh
+node tools/prepare-public-site.mjs
+node tools/validate-publication.mjs dist
+```
+
+`tools/prepare-public-site.mjs` reconstruit `dist/` à partir des dix pages actives, de leurs feuilles et scripts, des inventaires et des médias. Les originaux sont copiés sans transformation. Une liste explicite de fichiers autorisés écarte notamment `selection/`, les outils, la documentation, `v01/`, `.curation/` et Git. Le dossier généré est ignoré par Git ; les modifications se font dans les sources, puis le paquet est recréé.
+
+`netlify.toml` déclare Node 24, cette commande de préparation et `dist` comme dossier public. `_headers` prévoit la revalidation des pages, scripts, styles et inventaires, y compris les routes imbriquées du journal, et un cache long pour les médias et polices. Le carnet reçoit aussi une directive HTTP `noindex`.
+
+Les sources et la configuration sont conservées sur `portfolio-valide-2026-11-15`. La construction du paquet n’effectue ni fusion ni déploiement. Les aperçus des plateformes de partage, l’indexation et les en-têtes servis par l’hébergeur restent à vérifier après une publication autorisée.

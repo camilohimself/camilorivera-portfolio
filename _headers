@@ -3,26 +3,54 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-/*.webp
+# Les originaux et leurs variantes gardent leur nom et leurs octets.
+/images/*
   Cache-Control: public, max-age=31536000
 
-/*.mp4
+/videos/*
   Cache-Control: public, max-age=31536000
 
-# CSS/JS : URLs stables entre déploiements → revalidation à chaque visite
-# (ETag Netlify, 304 quasi gratuit sur ~45 KB). Un cache long ici servirait
-# du vieux code pendant un an aux visiteurs récurrents.
-/*.css
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Les URLs de code, de pages et de catalogues sont stables : revalidation.
+/css/*
   Cache-Control: public, max-age=0, must-revalidate
 
-/*.js
+/js/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/oeuvres/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/traversees/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/carnet/*
+  Cache-Control: public, max-age=0, must-revalidate
+  X-Robots-Tag: noindex, follow
+
+# Ce motif couvre les pages du journal et journal/archives.json.
+/journal/*
   Cache-Control: public, max-age=0, must-revalidate
 
 /works.json
   Cache-Control: public, max-age=0, must-revalidate
 
-/fonts/*
-  Cache-Control: public, max-age=31536000, immutable
+/sitemap.xml
+  Cache-Control: public, max-age=0, must-revalidate
 
-/index.html
+/robots.txt
+  Cache-Control: public, max-age=0, must-revalidate
+
+/favicon.svg
+  Cache-Control: public, max-age=0, must-revalidate
+
+/apple-touch-icon.png
   Cache-Control: public, max-age=0, must-revalidate
