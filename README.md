@@ -2,9 +2,19 @@
 
 Site personnel bilingue de Camilo Rivera, artiste peintre à Bramois, Valais. La branche `version-astra` transpose l’ensemble du portfolio dans l’univers V01 : contrastes blanc/noir, couleurs liquides, grandes images et parcours entre œuvres et souvenirs.
 
-Huit pages composent le voyage : l’accueil, la collection, le journal, les carnets, la matière, les caves, les traces et la réserve. Un index commun permet de changer de chemin. Le logo `cr.` et la typographie inversée accompagnent tout le site.
+Dix pages composent le voyage : l’accueil, la collection, les traversées, le carnet du visiteur, le journal, les carnets, la matière, les caves, les traces et la réserve. Un index commun permet de changer de chemin. Le logo `cr.` et la typographie inversée accompagnent tout le site.
 
 ## Aperçu local
+
+### Planche de sélection des œuvres
+
+`selection/index.html` permet de choisir parmi les 29 peintures et 26 encres : cocher **Retirer**, ou marquer **En avant**. Les deux choix s’excluent. La planche propose des filtres, une recherche, deux tailles d’affichage, un agrandissement au clavier ou par balayage, une annulation et un récapitulatif. Aucune action de cette page ne modifie le catalogue public ni les originaux.
+
+Pour enregistrer les choix directement dans ce checkout, lancer `python3 tools/preview-selection.py --port 8011 --open`, ou ouvrir `http://127.0.0.1:8011/selection/`. Les brouillons et la sélection confirmée sont conservés dans `.curation/selection.json`, hors Git. Pour la refonte suivante, lire ce fichier et vérifier `confirmedAt` avant d’appliquer les retraits.
+
+Sans serveur, ouvrir directement `selection/index.html` : les choix sont mémorisés dans le navigateur ; **Valider ma sélection** confirme les choix dans le navigateur ; **Copier ma sélection** prépare un texte à coller dans la conversation. Si le presse-papiers est indisponible, le texte apparaît dans une zone sélectionnable. **Exporter mes choix** permet aussi de télécharger `camilo-rivera-selection.json`. La persistance dépend du navigateur et de son mode de confidentialité.
+
+Après un changement de catalogue, lancer `node tools/prepare-selection.mjs` pour actualiser la copie utilisée par l’ouverture directe. `node tools/package-selection.mjs /chemin/absolu/camilo-selection.html` crée une version autonome, avec les polices et les images intégrées sans modifier leurs octets. Cette page de travail n’est pas liée dans la navigation publique et porte `noindex` ; cela ne constitue pas une restriction d’accès si elle est déployée.
 
 Le site est statique, sans dépendance ni compilation. Depuis la racine du dépôt :
 
@@ -13,6 +23,44 @@ python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
 Ouvrir `http://127.0.0.1:8000/`. Un serveur HTTP est nécessaire au chargement des inventaires JSON. Le dossier `v01/` conserve la première exploration ; l’expérience complète est maintenant à la racine.
+
+## Galeries Peintures et Encres
+
+La sélection confirmée du 14 novembre 2026 conserve 24 peintures et 26 encres. Abstrait 200, 667, 706, 265 et 243 portent `published:false` dans `works.json` et ne sont plus proposés dans les galeries ni les liens directs de la visionneuse. Leurs entrées et images sont conservées. L’outil de sélection continue de montrer les 55 œuvres pour permettre de revenir sur les choix.
+
+`/oeuvres/` propose **Accrochage** (formats entiers, panoramiques pleine largeur, une œuvre par rangée sur téléphone) et **Vue d’ensemble** (planche comparative). Le mode choisi est mémorisé. Les filtres principaux affichent leurs effectifs ; atelier et souvenirs restent accessibles dans un menu. `data-opening-works` et `data-lead-works` sur la section collection déclarent l’ordre d’ouverture et l’emphase, sans changer les identifiants.
+
+La visionneuse, partagée avec l’accueil, conserve les transitions d’ouverture et de glissement. Elle gère le chargement, les erreurs et la nouvelle tentative, le zoom, le retour du focus, le partage et les actions secondaires dans un menu compact. Les essais réalisés sont consignés dans `docs/VERIFICATION.md`.
+
+## Fragments dans le voyage
+
+Seize détails et présences monumentales des œuvres retenues accompagnent six pages du parcours. Les Caves conservent leur traitement original, sans fragments ajoutés. Trois peintures occupent désormais toute la largeur : Abstrait 682 dans l’accueil, Abstrait 532 dans Matières et Abstrait 914 à la fin du journal. Les recadrages sont faits en CSS ; les images sources restent intactes. Chaque fragment est un lien vers l’œuvre entière dans la collection. Les compositions et les tailles sont adaptées au téléphone, avec un déplacement discret au défilement qui respecte le mouvement réduit.
+
+`css/art-fragments.css` et `js/art-fragments.js` portent les comportements communs. Les trois feuilles `fragments-home-cover.css`, `fragments-carnets-matieres.css` et `fragments-memory.css` définissent les placements propres aux pages. `data-source-work` rattache chaque découpe à son entrée du catalogue ; le validateur du journal vérifie publication, image fidèle, destination et nom accessible.
+
+## Trois traversées
+
+`/traversees/` propose trois chemins de quatre étapes, composés à partir des œuvres et archives déjà présentes. Les liens ouvrent chaque œuvre, photographie ou film dans son contexte d’origine.
+
+| Chemin | Les quatre étapes |
+| --- | --- |
+| Le corps | Encre 356 → Pages ouvertes → Crier sur tous les toits. → Encre 723 |
+| La matière | Abstrait 682 → Sur la palette → Abstrait 914 → Abstrait 532 |
+| La mémoire | La main → À l’atelier → Une affiche, 2017 → Autour des œuvres |
+
+Les compositions alternent texte et grandes images sur ordinateur, puis suivent une seule colonne sur téléphone. La peinture panoramique 532 termine La matière sur fond noir. Chaque étape conserve les proportions de son image. Le repère de lecture indique la position et permet de passer à l’étape précédente ou suivante ; en fin de chemin, d’autres traversées sont proposées.
+
+L’index commun et le journal donnent accès aux trois chemins. « Suivre la matière » rejoint l’étape correspondante depuis les grandes peintures : Abstrait 682 dans l’accueil (`#matiere-1`), Abstrait 914 dans le journal (`#matiere-3`) et Abstrait 532 dans Matières (`#matiere-4`). Les liens directs, le retour du navigateur, les préférences FR/EN et le mouvement réduit sont pris en charge. Sans JavaScript, les trois chemins et leurs liens restent visibles dans le document.
+
+## Le carnet du visiteur
+
+`/carnet/` rassemble les peintures et encres que le visiteur choisit avec **Retenir l’œuvre**, depuis la visionneuse de l’accueil ou de la collection, les traversées et les propositions du carnet vide. **Votre carnet** figure dans l’index commun ; cette page est distincte des carnets de dessin de Camilo dans `/journal/carnets/`.
+
+Le visiteur peut placer une œuvre en ouverture, inverser l’ordre, retirer une œuvre puis annuler le dernier retrait, ouvrir chaque image dans la collection et imprimer son carnet. L’accrochage tient compte des proportions, donne toute la largeur aux paysages et suit une colonne sur téléphone. Les commandes sont disponibles en FR/EN et respectent le mouvement réduit. L’impression conserve les images, titres et techniques, en retirant les commandes de navigation.
+
+Seuls les identifiants des œuvres choisies et leur ordre sont enregistrés dans ce navigateur, sans compte ni envoi de la sélection au serveur. Le carnet accepte jusqu’à 50 œuvres et n’affiche que les peintures et encres publiées. Il n’est pas synchronisé entre appareils ; effacer les données du navigateur efface aussi la sélection. Si le stockage est refusé, un message précise que les choix restent disponibles sur la page en cours seulement. Une erreur de chargement du catalogue propose **Réessayer** sans effacer les choix.
+
+La page porte `noindex,follow` pour éviter d’indexer cet espace personnel ; ce réglage ne constitue pas un contrôle d’accès. Sans JavaScript, les trois images de départ et leurs liens restent accessibles, avec une explication de la fonction de mémorisation.
 
 ## Contenus conservés
 
@@ -41,22 +89,28 @@ L’en-tête fixe conserve le monogramme `cr.`, l’accès direct à la collecti
 
 - `index.html` : entrée vidéo, œuvres, geste, mémoire et passages vers les chapitres, présentation et contact.
 - `oeuvres/index.html` : collection complète, navigation et visionneuse.
+- `traversees/index.html` : trois chemins de quatre étapes entre œuvres, carnets, film et souvenirs.
+- `carnet/index.html` : accrochage personnel des peintures et encres retenues par le visiteur.
 - `journal/` : six pages reliées, avec leurs textes, images et films.
 - `css/journey.css`, `journey-space.css`, `journey-site.css` : langage visuel commun et accueil.
 - `css/journey-homepage.css` : séquence de l’accueil, scène d’entrée immersive, œuvres posées et souvenirs reliés aux chapitres.
 - `css/hero-immersion.css` : scène du nom, passage au défilement, coulure blanche et présentation adaptée au mouvement réduit.
 - `css/journey-journal.css`, `journey-catalogue.css` : compositions des chapitres, collection et visionneuses.
+- `css/traversees.css`, `css/traverse-links.css` : compositions des traversées et passages depuis les grandes peintures et le journal.
+- `css/carnet.css`, `css/carnet-controls.css` : carnet du visiteur, impression et commandes de mémorisation partagées.
 - `js/chromatic.js` : champs de couleur WebGL, palettes et variations entre chapitres ; fond CSS de repli.
 - `js/journey-home.js`, `journey-scroll.js` : transformations liées au défilement natif.
 - `js/hero-immersion.js` : composition du nom sur un calque transparent, passage par le « o » et liaison du premier écran au défilement.
-- `js/journey-nav.js` : index partagé des huit pages.
+- `js/journey-nav.js` : index partagé des dix pages.
+- `js/traversees.js` : choix du chemin, repère de lecture, étapes et historique des traversées.
+- `js/carnet.js`, `js/carnet-page.js` : choix locaux, ordre, accrochage, retrait réversible et impression du carnet.
 - `js/collection.js` : filtres, progression, visionneuse, zoom, glissement, historique et liens directs.
 - `js/journey-preferences.js` : langue et mouvement de la collection ; l’accueil et le journal partagent les mêmes préférences.
 - `js/journal.js`, `reserve.js`, `viewer-motion.js` : interactions des souvenirs et de la réserve.
 - `js/films.js` : lecture silencieuse des films du geste, mise en pause hors écran et derrière une fenêtre ouverte.
 - `css/motion.css`, `js/motion.js` : transitions entre pages et réponses tactiles.
 
-Les anciennes feuilles de composition restent dans le dépôt pour l’historique. Les huit pages actives utilisent les nouvelles compositions ; elles n’affichent plus les décors kraft/ciel.
+Les anciennes feuilles de composition restent dans le dépôt pour l’historique. Les dix pages actives utilisent les nouvelles compositions ; elles n’affichent plus les décors kraft/ciel.
 
 ## Navigation et mouvement
 
@@ -84,6 +138,9 @@ node --check js/hero-immersion.js
 node --check js/journey-nav.js
 node --check js/journey-scroll.js
 node --check js/journey-preferences.js
+node --check js/traversees.js
+node --check js/carnet.js
+node --check js/carnet-page.js
 git diff --check
 ```
 

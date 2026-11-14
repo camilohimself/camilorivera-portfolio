@@ -1,0 +1,152 @@
+/* Three sequences, assembled from the works and the actual studio archives. */
+.traverses-page main { overflow: clip; }
+.traverses-opening {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: end;
+  gap: 8vw;
+  padding: clamp(65px, 8vw, 125px) var(--gutter) 65px;
+}
+.traverses-page .traverses-opening h1 {
+  font-size: clamp(88px, 11.5vw, 190px);
+  line-height: .83;
+  letter-spacing: -.075em;
+}
+.traverses-opening > div { padding-bottom: 8px; max-width: 330px; }
+.traverses-opening p:first-child { font: italic 300 36px/1.1 Cormorant, Georgia, serif; }
+.traverses-intro { font-size: 12px; line-height: 1.8; color: var(--muted); margin-top: 24px; max-width: 280px; }
+.trail-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3vw;
+  margin: 0 var(--gutter) 100px;
+}
+.trail-picker > a {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 14px;
+  align-items: baseline;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.trail-picker > a[aria-current] { border-bottom: 3px solid var(--black); padding-bottom: 10px; }
+.trail-preview { grid-column: 1 / -1; display: block; height: clamp(105px, 13vw, 205px); overflow: hidden; }
+.trail-preview img { width: 100%; height: 100%; object-fit: cover; }
+.trail-picker a:first-child .trail-preview img { object-position: 50% 42%; }
+.trail-picker a[data-trail-link="memoire"] .trail-preview img { object-position: 50% 0%; }
+.trail-picker a > span:nth-child(2) { font-size: clamp(25px, 3.1vw, 48px); line-height: 1; letter-spacing: -.05em; }
+.trail-picker-arrow { font-size: 23px; }
+.trail-picker a:hover .trail-picker-arrow { translate: 3px -3px; }
+.trail-picker-arrow { transition: translate .2s; }
+[data-trail][hidden], [data-trail-progress][hidden] { display: none !important; }
+.trail { border-top: 1px solid var(--line); scroll-margin-top: 24px; }
+.trail-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  padding: 65px var(--gutter) 35px;
+}
+.traverses-page .trail-heading h2 { font-size: clamp(65px, 8vw, 130px); line-height: .94; }
+.trail-heading p { font-size: 13px; max-width: 270px; line-height: 1.8; padding-bottom: 5px; }
+.trail-stop {
+  display: grid;
+  grid-template-columns: minmax(230px, .65fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 8%;
+  min-height: min(950px, 98svh);
+  padding: 80px var(--gutter) 95px;
+  scroll-margin-top: 18px;
+}
+.trail-stop-copy { min-width: 0; max-width: 380px; }
+.trail-stop-number { display: block; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; margin-bottom: 35px; }
+.traverses-page .trail-stop h3 { font-size: clamp(34px, 3.8vw, 65px); line-height: 1; letter-spacing: -.05em; font-weight: 400; }
+.trail-connection { font-size: 14px; line-height: 1.85; max-width: 300px; margin: 28px 0 22px; }
+.trail-stop-copy .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+.trail-visual { margin: 0; min-width: 0; }
+.traverses-page .trail-image-link { display: block; position: relative; width: 100%; background: transparent; overflow: visible; }
+.traverses-page .trail-image-link > img { width: 100%; height: auto; max-height: 79svh; object-fit: contain; }
+.trail-visual figcaption { font-size: 10px; color: var(--muted); text-align: right; margin-top: 17px; }
+.trail-stop:nth-of-type(even) { grid-template-columns: minmax(0, 1.3fr) minmax(230px, .7fr); }
+.trail-stop:nth-of-type(even) .trail-visual { grid-column: 1; grid-row: 1; }
+.trail-stop:nth-of-type(even) .trail-stop-copy { grid-column: 2; grid-row: 1; }
+.trail-memoire .trail-stop:nth-of-type(odd) .trail-visual { width: 78%; justify-self: end; }
+.trail-stop-wide { background: var(--black); color: var(--white); }
+.trail-stop-wide .trail-stop-number, .trail-stop-wide figcaption { color: var(--dark-muted); }
+.traverses-page .trail-stop-wide { display: flex; flex-direction: column; align-items: stretch; gap: 55px; padding-top: 65px; }
+.trail-stop-wide .trail-stop-copy { display: grid; grid-template-columns: .15fr .8fr 1fr auto; max-width: none; gap: 25px; align-items: baseline; }
+.trail-stop-wide .trail-stop-number { margin: 0; }
+.trail-stop-wide .trail-connection { margin: 0; }
+.trail-stop-wide .trail-visual { width: 100%; }
+.traverses-page .trail-stop-wide .trail-image-link > img { max-height: none; }
+.trail-film-play { position: absolute; top: 50%; left: 50%; translate: -50% -50%; width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center; background: var(--white); color: var(--black); font: 35px/1 Arial,sans-serif; }
+.trail-end { padding: 80px var(--gutter) 120px; display: flex; align-items: center; justify-content: space-between; gap: 45px; }
+.trail-end > p { font: italic 300 clamp(40px, 4.5vw, 72px)/1 Cormorant, Georgia, serif; }
+.trail-end > div { display: flex; gap: 50px; }
+.trail-end .text-link { display: inline-flex; align-items: center; min-height: 48px; }
+.trail-progress {
+  position: fixed;
+  z-index: 25;
+  right: var(--gutter);
+  bottom: max(20px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: stretch;
+  width: min(520px, calc(100% - 2 * var(--gutter)));
+  border: 1px solid var(--line);
+  background: var(--white);
+  color: var(--black);
+}
+.trail-progress a { display: flex; align-items: center; justify-content: center; min-height: 64px; }
+.trail-prev { width: 52px; flex-shrink: 0; border-right: 1px solid var(--line); font-size: 21px; }
+.trail-progress-copy { display: flex; flex: 1; min-width: 0; flex-direction: column; justify-content: center; gap: 3px; padding: 10px 17px; font-size: 11px; }
+[data-trail-position] { color: var(--muted); font-size: 9px; font-variant-numeric: tabular-nums; }
+[data-trail-progress-name] { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.trail-next { gap: 16px; font-size: 11px; padding: 0 20px; border-left: 1px solid var(--line); }
+.trail-next > span:last-child { font-size: 20px; }
+.traverses-page .site-footer { padding-bottom: 105px; }
+@media (max-width: 1000px) and (min-width: 701px) {
+  .trail-stop { gap: 5%; grid-template-columns: .8fr 1.2fr; }
+  .trail-stop:nth-of-type(even) { grid-template-columns: 1.2fr .8fr; }
+  .trail-stop-wide .trail-stop-copy { grid-template-columns: .15fr 1fr 1fr; }
+  .trail-stop-wide .trail-stop-copy .text-link { grid-column: 3; }
+}
+@media (max-width: 700px) {
+  .traverses-opening { display: block; padding-block: 58px 35px; }
+  .traverses-page .traverses-opening h1 { font-size: clamp(61px, 17vw, 110px); line-height: .91; }
+  .traverses-opening > div { margin-top: 33px; max-width: 290px; }
+  .traverses-opening p:first-child { font-size: 29px; max-width: 260px; }
+  .traverses-intro { margin-top: 15px; font-size: 11px; }
+  .trail-picker { gap: 14px; margin-bottom: 65px; }
+  .trail-preview { height: 26vw; min-height: 80px; }
+  .trail-picker a[data-trail-link="memoire"] .trail-preview img { transform: scale(1.35); transform-origin: top right; }
+  .trail-picker > a { gap: 12px 3px; }
+  .trail-picker a > span:nth-child(2) { font-size: clamp(19px, 5.5vw, 30px); line-height: 1.1; }
+  .trail-picker-arrow { font-size: 17px; }
+  .trail { scroll-margin-top: 15px; }
+  .trail-heading { display: block; padding-block: 40px 20px; }
+  .traverses-page .trail-heading h2 { font-size: 14vw; }
+  .trail-heading p { margin-top: 20px; font-size: 12px; max-width: 260px; }
+  .trail-stop, .trail-stop:nth-of-type(even) { display: flex; flex-direction: column; align-items: stretch; gap: 36px; min-height: 0; padding-block: 45px 70px; scroll-margin-top: 20px; }
+  .trail-stop-copy { max-width: 100%; }
+  .trail-stop-number { margin-bottom: 22px; font-size: 10px; }
+  .traverses-page .trail-stop h3 { font-size: 11vw; }
+  .trail-connection { margin-block: 20px 13px; font-size: 13px; max-width: 300px; }
+  .traverses-page .trail-image-link > img { max-height: 75svh; }
+  .trail-memoire .trail-stop:nth-of-type(odd) .trail-visual { width: 90%; align-self: center; }
+  .trail-visual figcaption { font-size: 9px; margin-top: 12px; }
+  .trail-film-play { width: 65px; height: 65px; font-size: 28px; }
+  .trail-stop-wide .trail-stop-copy { display: block; }
+  .traverses-page .trail-stop-wide { padding-top: 45px; gap: 35px; }
+  .trail-stop-wide .trail-connection { margin-block: 20px 13px; }
+  .trail-end { display: block; padding-block: 65px 100px; }
+  .trail-end > div { gap: 30px; margin-top: 28px; flex-wrap: wrap; }
+  .trail-end .text-link { gap: 22px; }
+  .trail-progress { bottom: max(13px, env(safe-area-inset-bottom)); }
+  .trail-progress a { min-height: 58px; }
+  .trail-prev { width: 40px; }
+  .trail-progress-copy { padding-inline: 12px; font-size: 10px; }
+  .trail-next { padding-inline: 12px; gap: 9px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .trail-picker-arrow { transition: none; } }
+.motion-reduced .trail-picker-arrow { transition: none; }

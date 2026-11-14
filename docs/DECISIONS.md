@@ -1,4 +1,58 @@
+## 14 novembre 2026 — Un carnet composé par le visiteur
+
+- **Usage** : retenir les peintures et encres rencontrées dans la visionneuse ou les traversées, puis les retrouver dans « Votre carnet ». Le nom distingue cet accrochage personnel des carnets de dessin de Camilo. L’index commun donne accès à la nouvelle page.
+- **Composition** : images entières, une œuvre d’ouverture choisie par le visiteur, paysages sur toute la largeur et lecture verticale sur téléphone. « Placer en ouverture », « Inverser le regard », retrait avec annulation du dernier choix et impression permettent de composer une suite. Les liens des images reviennent à la collection.
+- **Mémoire locale** : enregistrer uniquement les identifiants et leur ordre dans le navigateur, avec une limite de 50 œuvres. Aucun compte ni transmission de cette sélection au serveur. Une impossibilité de stockage est annoncée explicitement ; la page garde alors les choix en mémoire pour la consultation en cours. Les œuvres non publiées ne sont pas affichées.
+- **Accès** : commandes et messages FR/EN, focus conservé après réorganisation ou retrait, mouvement réduit et mise en page d’impression. Le carnet vide propose trois vraies œuvres. Sans script, ces images et leurs liens restent lisibles ; la mémorisation demande JavaScript. `noindex,follow` évite de présenter cette page personnelle comme une nouvelle collection publique dans les moteurs.
+- **Portée** : ajouter la mémorisation à la visionneuse existante et aux traversées, en conservant l’accrochage de la galerie, les originaux et le traitement particulier des Caves. Aucun changement au catalogue d’œuvres ni publication distante.
+
+## 14 novembre 2026 — Trois traversées entre les œuvres et les souvenirs
+
+- **Direction** : Camilo valide l’ajout de chemins courts à travers les contenus existants. « Le corps » relie Encre 356, un carnet ouvert, le film Crier sur tous les toits. et Encre 723. « La matière » rapproche Abstrait 682, une palette, Abstrait 914 et Abstrait 532. « La mémoire » suit La main, À l’atelier, l’affiche de 2017 et une photographie de deux guitaristes parmi les œuvres. Les rapprochements sont visuels ; ils n’attribuent pas de récit biographique non documenté aux images.
+- **Composition** : quatre étapes par chemin, des images entières et une phrase de liaison. Texte et image alternent sur ordinateur ; le téléphone garde une lecture verticale. Abstrait 532 occupe toute la largeur sur fond noir en fin de traversée. Les sources restent celles du catalogue et des archives.
+- **Passages** : une entrée dans l’index, trois invitations dans le journal et un lien « Suivre la matière » depuis les grandes peintures de l’accueil (682), du journal (914) et de Matières (532). Ces derniers rejoignent directement l’étape de la peinture concernée.
+- **Lecture** : choix libre entre trois chemins, repère discret de l’étape, liens précédent/suivant et bifurcations finales. Chaque image rejoint son œuvre entière, son archive ou son film d’origine. Le changement de chemin respecte les liens directs et l’historique du navigateur ; le focus rejoint un titre visible si le lien activé disparaît avec l’ancien chemin.
+- **Accès** : les douze étapes sont présentes dans le HTML. JavaScript ne montre que le chemin choisi et ajoute le repère de lecture ; sans lui, les trois chemins restent accessibles. Textes et commandes en FR/EN, défilement natif, déplacement immédiat en mouvement réduit. La galerie validée et la page spéciale des Caves restent hors de cette composition.
+
+## 14 novembre 2026 — Abstrait 682 choisi pour l’accueil
+
+Camilo choisit Abstrait 682 à la place d’Abstrait 675 pour la peinture monumentale de l’accueil. Source existante `IMG_0792 2.webp`, dimensions 1200 × 937. Lien, légende et libellés sont rattachés à 682. Le cadrage mobile est centré à 52 % sur les gestes jaunes, noirs et blancs, et charge l’original 1200 pixels pour conserver la matière dans le grand recadrage. Les autres pages et la galerie restent identiques à la version validée.
+
+## 14 novembre 2026 — Caves à part, peintures monumentales
+
+- **Correction de Camilo** : retirer les fragments de la page spéciale des Caves. La page revient exactement à sa version antérieure à ces ajouts : aucune différence avec HEAD, crédits, photographies, hommage et effets originaux conservés. Ses règles spécifiques ont été retirées des nouvelles feuilles de fragments.
+- **Échelle** : trois peintures supplémentaires deviennent de grands moments du parcours. Abstrait 675 occupe plus d’une hauteur d’écran entre la mémoire et le portrait d’accueil ; Abstrait 532 traverse Matières sur toute la largeur, sans recadrage sur ordinateur ; Abstrait 914 remplit la fin du journal, sous un angle blanc portant le renvoi à la collection. La coupe initiale d’Abstrait 978 est plus serrée pour distinguer la matière de la toile entière voisine.
+- **Mobile** : cadrages verticaux dédiés ; sources 800 pixels pour les grandes matières de l’accueil et du journal, original 1200 pixels pour le panoramique 532 recadré. Cela tient compte de la surface d’image nécessaire au cadrage, pas seulement de la largeur du téléphone.
+- **Navigation** : les trois surfaces sont des liens accessibles vers leur œuvre complète, avec commande visible et légende. Aucun mouvement automatique supplémentaire, aucun changement à la galerie validée ni aux originaux.
+
+## 14 novembre 2026 — Les œuvres entrent dans les autres pages
+
+- **Demande** : galerie validée par Camilo ; utiliser des morceaux de peintures et d’encres ailleurs pour composer un parcours artistique, mobile et ordinateur.
+- **Composition** : quatorze fragments, sept pages. L’encre 723 sort sous le film d’accueil et revient comme geste horizontal dans le journal et les carnets. Abstrait 650 traverse les souvenirs, devient une tranche verticale dans la couverture et une bande peinte dans Matières. Abstrait 996 ponctue le portrait d’atelier ; Abstrait 978 ouvre la matière, prolonge le mur des caves et termine l’accueil. Encre 356 agrandit la figure des carnets. Les encres 954 et 905 accompagnent la photo et l’affiche des Traces. Abstrait 361 dessine un angle autour du portrait des Réserves.
+- **Sources** : images existantes des œuvres retenues, recadrées seulement par `object-fit`, `object-position`, échelle et découpe CSS. Les fichiers sources sont inchangés. Aucun ajout d’image synthétique ni réintroduction des cinq retraits.
+- **Lecture** : les ouvertures concernées laissent les pigments réels prendre la place des champs colorés. Le reste des transitions reste en place. Texte, archives, photographies, crédits et films sont conservés. Sur téléphone, les Caves prennent une hauteur naturelle, avec la photographie puis le titre.
+- **Interaction** : lien normal vers l’œuvre entière, libellé FR/EN, nom révélé au survol ou au clavier. Le focus passe devant les autres couches et retire la découpe pour rendre son contour lisible. La faible dérive au défilement utilise un seul rendu par frame, uniquement pour les éléments visibles, et s’arrête avec le mouvement réduit ou un dialogue ouvert.
+- **Conservation** : galerie, données des œuvres et logique de collection identiques à la version validée avant cette passe ; empreintes SHA-256 contrôlées. Travail local uniquement.
+
 # Décisions du portfolio
+
+## 14 novembre 2026 — Un accrochage fondé sur les œuvres conservées
+
+La sélection validée par Camilo retire Abstrait 200, 667, 706, 265 et 243. Ces œuvres disparaissent de la collection active et de ses liens directs ; les fichiers restent disponibles dans les sources. Abstrait 200 sur l’accueil est remplacé par Abstrait 682. Aucune étoile n’a été choisie.
+
+L’ouverture de la collection donne immédiatement accès aux œuvres, avec un titre descriptif, trois filtres principaux et deux modes de lecture. L’accrochage associe une grande toile et une encre plus légère, réserve la largeur aux panoramiques et présente une œuvre à la fois sur téléphone. La vue d’ensemble sert à comparer rapidement. L’ordre d’ouverture proposé (996, Encre 723, 978, 650) est éditorial : il reprend l’œuvre d’entrée déjà choisie pour l’accueil et met en regard leurs matières, couleurs et formats. Il ne représente pas des favoris déclarés par Camilo.
+
+La visionneuse réutilise les transitions existantes. Les actions secondaires passent dans un menu pour laisser de l’espace à l’image, sur la collection et l’accueil. Le zoom, le partage, les liens directs, le clavier et le retour à la position de lecture restent disponibles. Les sources basse définition et le chargement progressif sont conservés ; seules les voisines immédiates sont préchargées en visionneuse. Les transitions et le film d’entrée de l’accueil sont inchangés.
+
+
+## 14 novembre 2026 — Choisir les œuvres avant la refonte
+
+Camilo demande une amélioration importante des galeries Peintures et Encres sur ordinateur et mobile, en conservant le travail des transitions et en commençant par une page où il pourra choisir les œuvres à retirer. Cette étape crée donc une planche de décision séparée du catalogue public. Le catalogue reste la source des titres, techniques et identifiants ; les dimensions physiques inconnues restent absentes.
+
+La planche propose un aperçu comparatif et une vue plus ample, l’image entière dans une visionneuse, une case Retirer et une étoile En avant. Les décisions s’excluent, restent réversibles et sont relues avant validation. Aucune suppression n’est appliquée par l’outil. La version autonome inclut les images et les polices pour pouvoir fonctionner sans serveur ; sa confirmation exporte les choix à transmettre dans la conversation. Le serveur local optionnel enregistre la sélection dans `.curation/selection.json`.
+
+Pour la prochaine passe, remplacer les tailles déterminées uniquement par la position dans la grille par un accrochage fondé sur la sélection de Camilo et les proportions des œuvres. Accorder une vraie largeur aux panoramiques et rendre les peintures lisibles sur mobile. Les animations de l’accueil ne font pas partie de cette première étape.
+
 
 ## 1er octobre 2026 — Traverser le nom pour entrer dans l’image
 

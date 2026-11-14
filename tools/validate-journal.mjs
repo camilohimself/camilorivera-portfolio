@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
 
 export const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const routes = ['index.html', 'oeuvres/index.html', 'journal/index.html', ...['carnets', 'matieres', 'les-caves', 'traces', 'reserves'].map(chapter => `journal/${chapter}/index.html`)];
+export const routes = ['index.html', 'oeuvres/index.html', 'journal/index.html', 'traversees/index.html', 'carnet/index.html', ...['carnets', 'matieres', 'les-caves', 'traces', 'reserves'].map(chapter => `journal/${chapter}/index.html`)];
 export const read = file => fs.readFileSync(path.join(repo, file), 'utf8');
 
 const decode = value => value.replace(/&(?:amp|quot|apos|lt|gt|nbsp|#\d+|#x[\da-f]+);/gi, entity => {
@@ -42,6 +42,143 @@ const requireFile = (target, message) => {
   assert.ok(fs.statSync(file).size > 0, message + ' : fichier vide');
 };
 
+// Keep source nesting: a browser repairs nested links before a DOM audit can see them.
+function sourceTree(html) {
+  const root = {tag: '#document', attrs: {}, children: [], parent: null};
+  const stack = [root];
+  const nodes = [];
+  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const markup = html.replace(/<!--[\s\S]*?-->/g, '').replace(/(<(?:script|style)\b(?:(?:"[^"]*"|'[^']*'|[^'">])*)>)[\s\S]*?(<\/(?:script|style)>)/gi, '$1$2');
+  for (const match of markup.matchAll(/<\/?([a-z][\w:-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>|([^<]+)/gi)) {
+    if (match[3] !== undefined) {
+      stack.at(-1).children.push({text: decode(match[3])});
+      continue;
+    }
+    const tag = match[1].toLowerCase();
+    if (match[0].startsWith('</')) {
+      const index = stack.findLastIndex(node => node.tag === tag);
+      if (index > 0) stack.length = index;
+      continue;
+    }
+    const node = {...elements(match[0])[0], children: [], parent: stack.at(-1)};
+    node.parent.children.push(node);
+    nodes.push(node);
+    if (!voidTags.has(tag) && !/\/\s*>$/.test(match[0])) stack.push(node);
+  }
+  return nodes;
+}
+
+export function auditArtFragments(html, route, workById) {
+  const nodes = sourceTree(html);
+  const byId = new Map(nodes.filter(node => node.attrs.id).map(node => [node.attrs.id, node]));
+  const descendants = node => node.children.flatMap(child => child.tag ? [child, ...descendants(child)] : []);
+  const textContent = node => {
+    if ('text' in node) return node.text;
+    if (node.attrs['aria-hidden'] === 'true' || 'hidden' in node.attrs) return '';
+    return node.tag === 'img' ? node.attrs.alt || '' : node.children.map(textContent).join(' ');
+  };
+  const fragments = nodes.filter(node => hasClass(node, 'art-fragment') || 'data-source-work' in node.attrs);
+  for (const node of fragments) {
+    const {tag, attrs} = node;
+    const slug = attrs['data-source-work'];
+    const context = `${route} : fragment ${slug || '(sans source)'}`;
+    assert.ok(hasClass(node, 'art-fragment') && slug, context + ' : classe et source d’œuvre requises');
+    assert.equal(tag, 'a', context + ' : le fragment doit être un lien');
+    const work = workById.get(slug);
+    assert.ok(work, context + ' : œuvre inconnue');
+    assert.notEqual(work.published, false, context + ' : œuvre retirée de la sélection');
+    const destination = attrs.href && localURL(attrs.href, route);
+    assert.equal(destination?.target, 'oeuvres/index.html', context + ' : lien vers la collection complète requis');
+    assert.deepEqual(destination.url.searchParams.getAll('collection'), [work.category], context + ' : collection incohérente');
+    assert.equal(decodeURIComponent(destination.url.hash), '#oeuvre/' + slug, context + ' : lien vers une autre œuvre');
+
+    const content = descendants(node);
+    assert.ok(!content.some(child => child.tag === 'a'), context + ' : lien imbriqué dans le fragment');
+    for (let ancestor = node; ancestor; ancestor = ancestor.parent) {
+      assert.ok(ancestor === node || ancestor.tag !== 'a', context + ' : fragment imbriqué dans un lien');
+      assert.ok(ancestor.attrs['aria-hidden'] !== 'true' && !('hidden' in ancestor.attrs), context + ' : lien masqué aux technologies d’assistance');
+    }
+    const labelledBy = attrs['aria-labelledby']?.trim();
+    let name = attrs['aria-label']?.trim() || textContent(node).trim();
+    if (labelledBy) {
+      name = labelledBy.split(/\s+/).map(id => {
+        assert.ok(byId.has(id), context + ' : libellé accessible absent : ' + id);
+        return textContent(byId.get(id));
+      }).join(' ').trim();
+    }
+    assert.ok(name, context + ' : nom accessible absent');
+
+    // works.json identifies originals. The image pipeline generates only -480/-800.
+    const original = `images/${work.category}/${work.file}`;
+    const allowed = new Set([original, ...[480, 800].map(width => original.replace(/\.webp$/, `-${width}.webp`))]);
+    const images = content.filter(child => child.tag === 'img');
+    assert.ok(images.length, context + ' : image source absente');
+    for (const child of content.filter(child => ['img', 'source'].includes(child.tag))) {
+      if (child.tag === 'img') assert.ok(child.attrs.src, context + ' : source d’image absente');
+      const urls = [child.attrs.src, ...(child.attrs.srcset || '').split(',').map(candidate => candidate.trim().split(/\s+/)[0])].filter(Boolean);
+      for (const raw of urls) {
+        const target = localURL(raw, route)?.target;
+        assert.ok(allowed.has(target), context + ' : image étrangère à l’œuvre : ' + raw);
+        requireFile(target, context + ' → ' + raw);
+      }
+    }
+  }
+  return fragments.length;
+}
+
+export function auditTraverses(html, workById) {
+  const route = 'traversees/index.html';
+  const nodes = sourceTree(html);
+  const descendants = node => node.children.flatMap(child => child.tag ? [child, ...descendants(child)] : []);
+  const visibleWithoutScript = (node, message) => {
+    for (let ancestor = node; ancestor; ancestor = ancestor.parent) {
+      assert.ok(!('hidden' in ancestor.attrs) && ancestor.attrs['aria-hidden'] !== 'true', message);
+    }
+  };
+  const expected = ['corps', 'matiere', 'memoire'];
+  const trails = nodes.filter(node => 'data-trail' in node.attrs);
+  assert.deepEqual(trails.map(node => node.attrs['data-trail']).sort(), expected, 'Traversées : les trois parcours nommés doivent être présents une fois');
+  const picker = nodes.filter(node => 'data-trail-picker' in node.attrs);
+  assert.equal(picker.length, 1, 'Traversées : un sélecteur de parcours');
+  const choices = descendants(picker[0]).filter(node => 'data-trail-link' in node.attrs);
+  assert.deepEqual(choices.map(node => node.attrs['data-trail-link']).sort(), expected, 'Traversées : choix de parcours complets');
+  for (const choice of choices) {
+    assert.equal(choice.tag, 'a', 'Traversées : le choix doit rester un lien sans script');
+    const destination = choice.attrs.href && localURL(choice.attrs.href, route);
+    assert.equal(destination?.target, route, 'Traversées : choix hors de la page');
+    assert.equal(destination.url.hash, '#' + choice.attrs['data-trail-link'], 'Traversées : choix pointant sur un autre parcours');
+  }
+  let stopCount = 0;
+  for (const trail of trails) {
+    const name = trail.attrs['data-trail'];
+    const context = `Traversée ${name}`;
+    assert.equal(trail.tag, 'section', context + ' : section de lecture requise');
+    assert.equal(trail.attrs.id, name, context + ' : ancre incohérente');
+    visibleWithoutScript(trail, context + ' : parcours invisible sans script');
+    const content = descendants(trail);
+    const stops = content.filter(node => 'data-trail-stop' in node.attrs);
+    assert.ok(stops.length >= 2, context + ' : plusieurs étapes de lecture requises');
+    stops.forEach((stop, index) => {
+      assert.equal(stop.attrs.id, `${name}-${index + 1}`, context + ' : identifiant d’étape incohérent avec l’ordre de lecture');
+      visibleWithoutScript(stop, context + ' : étape invisible sans script');
+      assert.ok(descendants(stop).some(node => node.tag === 'a' && node.attrs.href), context + ' : étape sans lien vers sa source');
+    });
+    stopCount += stops.length;
+    for (const link of content.filter(node => node.tag === 'a' && node.attrs.href)) {
+      const destination = localURL(link.attrs.href, route);
+      if (!destination) continue;
+      assert.notEqual(destination.target, 'journal/les-caves/index.html', context + ' : les Caves gardent leur parcours distinct');
+      if (!destination.url.hash.startsWith('#oeuvre/')) continue;
+      const slug = decodeURIComponent(destination.url.hash.slice(8));
+      const work = workById.get(slug);
+      assert.ok(work && work.published !== false, context + ' : œuvre inconnue ou retirée : ' + slug);
+      assert.equal(destination.target, 'oeuvres/index.html', context + ' : destination de l’œuvre invalide');
+      assert.equal(destination.url.searchParams.get('collection'), work.category, context + ' : collection incohérente pour ' + slug);
+    }
+  }
+  return stopCount;
+}
+
 export function auditSite() {
   const sources = new Map(routes.map(route => [route, read(route)]));
   const pages = new Map([...sources].map(([route, html]) => [route, elements(html)]));
@@ -55,6 +192,8 @@ export function auditSite() {
   const resources = new Set();
   let localLinks = 0;
   let sourceVariants = 0;
+  let artFragments = 0;
+  let trailStops = 0;
 
   function reference(raw, route, navigation = false) {
     const local = localURL(raw, route);
@@ -88,6 +227,8 @@ export function auditSite() {
   }
 
   for (const [route, tags] of pages) {
+    artFragments += auditArtFragments(sources.get(route), route, workById);
+    if (route === 'traversees/index.html') trailStops = auditTraverses(sources.get(route), workById);
     assert.equal(tags.filter(tag => tag.tag === 'h1').length, 1, route + ' : un titre principal');
     const canonical = tags.find(tag => tag.tag === 'link' && tag.attrs.rel === 'canonical');
     assert.equal(canonical?.attrs.href, 'https://www.camilorivera.ch/' + route.replace(/index\.html$/, ''), route + ' : adresse canonique');
@@ -103,8 +244,24 @@ export function auditSite() {
     const scripts = tags.filter(tag => tag.tag === 'script' && tag.attrs.src).map(tag => localURL(tag.attrs.src, route)?.target);
     for (const sheet of ['journey', 'journey-space', 'journey-site']) assert.ok(styles.includes(`css/${sheet}.css`), `${route} : feuille ${sheet} présente`);
     for (const retired of ['journal', 'intensity', 'accrochages']) assert.ok(!styles.includes(`css/${retired}.css`), `${route} : ancienne feuille ${retired} encore chargée`);
-    for (const script of ['chromatic', 'journey-nav']) assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
-    if (route.startsWith('journal/')) {
+    assert.ok(scripts.includes('js/journey-nav.js'), route + ' : navigation commune chargée');
+    if (tags.some(tag => hasClass(tag, 'chromatic-field'))) {
+      assert.ok(scripts.includes('js/chromatic.js'), route + ' : animation des champs chromatiques chargée');
+    }
+    if (route === 'carnet/index.html') {
+      assert.ok(styles.includes('css/carnet.css'), route + ' : mise en page du carnet du visiteur');
+      for (const script of ['journey-preferences', 'dims.generated', 'motion', 'carnet', 'carnet-page']) {
+        assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
+      }
+      for (const id of ['status', 'retry', 'empty', 'hanging', 'works', 'summary', 'undo', 'actions', 'reverse', 'print']) {
+        assert.ok(ids.get(route).includes('carnet-' + id), `${route} : élément carnet-${id} absent`);
+      }
+      assert.ok(tags.some(tag => tag.tag === 'noscript'), route + ' : aide sans script présente');
+      assert.ok(tags.some(tag => tag.tag === 'a' && localURL(tag.attrs.href || '', route)?.target === 'oeuvres/index.html'), route + ' : accès direct aux œuvres sans script');
+    } else if (route === 'traversees/index.html') {
+      for (const sheet of ['journey-journal', 'traversees']) assert.ok(styles.includes(`css/${sheet}.css`), `${route} : feuille ${sheet} présente`);
+      for (const script of ['journal', 'motion', 'traversees']) assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
+    } else if (route.startsWith('journal/')) {
       assert.ok(styles.includes('css/journey-journal.css'), route + ' : mise en page des chapitres');
       for (const script of ['journal', 'journey-scroll']) assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
     } else {
@@ -123,6 +280,19 @@ export function auditSite() {
         reference(candidate.trim().split(/\s+/)[0], route); sourceVariants++;
       }
       if (tag === 'img') assert.ok('alt' in attrs, route + ' : alternative d’image absente');
+      if ('data-carnet-work' in attrs) {
+        assert.equal(tag, 'button', route + ' : une commande de carnet doit être un bouton');
+        assert.equal(attrs.type, 'button', route + ' : commande de carnet indépendante d’un formulaire');
+        const slug = attrs['data-carnet-work'];
+        if (slug) {
+          const work = workById.get(slug);
+          assert.ok(work && work.published !== false && ['paintings', 'encres'].includes(work.category), `${route} : œuvre non retenable dans le carnet : ${slug}`);
+        } else {
+          assert.equal(attrs.id, 'artwork-save', route + ' : seule la visionneuse peut attendre une œuvre pour son carnet');
+          assert.ok('hidden' in attrs, route + ' : commande sans œuvre masquée au départ');
+        }
+        assert.ok(scripts.includes('js/carnet.js'), route + ' : commandes du carnet sans leur contrôleur');
+      }
       for (const attribute of ['data-photo', 'data-memory', 'data-piece', 'data-work']) {
         if (!(attribute in attrs)) continue;
         const isArchive = ['data-photo', 'data-memory'].includes(attribute);
@@ -154,7 +324,7 @@ export function auditSite() {
   for (const stylesheet of [...resources].filter(file => file.endsWith('.css'))) {
     for (const match of read(stylesheet).matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]+))\s*\)/g)) reference(match[1] ?? match[2] ?? match[3], stylesheet);
   }
-  return {sources, pages, ids, archives, works, usedArchives, localLinks, sourceVariants, resources};
+  return {sources, pages, ids, archives, works, usedArchives, localLinks, sourceVariants, resources, artFragments, trailStops};
 }
 
 export function validateJournal() {
@@ -191,6 +361,8 @@ export function validateJournal() {
   console.log(`OK — 114 archives utilisées, ${imageVariants} images et variantes, descriptions FR et EN, 73 fragments et filtres déclarés.`);
   console.log('OK — crédits des caves, hommage, affiche de 2017, deux films des carnets et vidéos configurées à la demande.');
   console.log('OK — ressources du voyage, références photo/souvenir/œuvre et absence des anciennes feuilles de présentation.');
+  console.log(`OK — ${site.artFragments} fragments liés à leurs œuvres publiées, sources fidèles et liens accessibles sans imbrication.`);
+  console.log(`OK — 3 traversées, ${site.trailStops} étapes accessibles sans script, choix et destinations cohérents.`);
   return site;
 }
 

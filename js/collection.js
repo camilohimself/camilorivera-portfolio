@@ -21,10 +21,21 @@
   const zoom = document.getElementById('artwork-zoom');
   const share = document.getElementById('artwork-share');
   const contact = document.getElementById('artwork-contact');
+  const saveWork = document.getElementById('artwork-save');
   const shareStatus = document.getElementById('artwork-share-status');
   const stage = artwork.querySelector('.artwork-stage');
   const filters = [...collection.querySelectorAll('[data-filter]')];
   const categories = ['all', 'paintings', 'encres', 'shooting', 'memories'];
+  const viewButtons = [...document.querySelectorAll('[data-gallery-view]')];
+  const archiveMenu = collection.querySelector('.collection-archives');
+  const artworkMenu = artwork.querySelector('.artwork-secondary');
+  const openingWorks = (collection.dataset.openingWorks || '').split(',').map(slug => slug.trim()).filter(Boolean);
+  const openingOrder = new Map(openingWorks.map((slug, index) => [slug, index]));
+  const leadingSlugs = new Set((collection.dataset.leadWorks || 'abstrait-996').split(',').map(slug => slug.trim()).filter(Boolean));
+  const systemMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const reducedMotion = () => systemMotion.matches || document.documentElement.classList.contains('motion-reduced');
+  let galleryView = 'exhibition';
+  try { if (localStorage.getItem('cr-gallery-view') === 'overview') galleryView = 'overview'; } catch (_) {}
   const batchSize = 18;
   const stateKey = '__crCollection';
   const session = `${Date.now()}-${Math.random().toString(36).slice(2)}`;
@@ -36,7 +47,8 @@
     fr: {
       all: 'Œuvres', paintings: 'Peintures', encres: 'Encres', shooting: 'Atelier', memories: 'Souvenirs',
       loading: 'Chargement…', more: 'Poursuivre l’exploration ↓', retry: 'Réessayer',
-      unavailable: 'Cette image est introuvable.',
+      unavailable: 'Cette œuvre n’est plus présentée dans la collection.',
+      imageFailed: 'L’image n’a pas pu être chargée. Réessaie ou poursuis la visite.',
       failed: 'Le chargement a échoué. Les images restent accessibles depuis leurs liens directs.',
       zoom: 'Agrandir', unzoom: 'Revenir à l’ensemble', zoomRegion: 'Image agrandie. Utiliser les flèches pour explorer.', share: 'Partager', copied: 'Lien copié.',
       copyFallback: 'Lien à copier : ', contact: 'Parler de cette œuvre ↗',
@@ -46,7 +58,8 @@
     en: {
       all: 'Works', paintings: 'Paintings', encres: 'Inks', shooting: 'Studio', memories: 'Memories',
       loading: 'Loading…', more: 'Keep exploring ↓', retry: 'Try again',
-      unavailable: 'This image could not be found.',
+      unavailable: 'This work is no longer shown in the collection.',
+      imageFailed: 'The image could not load. Try again or continue exploring.',
       failed: 'The collection could not load. Images remain accessible through their direct links.',
       zoom: 'Zoom in', unzoom: 'See the whole image', zoomRegion: 'Enlarged image. Use the arrow keys to explore.', share: 'Share', copied: 'Link copied.',
       copyFallback: 'Link to copy: ', contact: 'Ask about this work ↗',
@@ -66,6 +79,19 @@
   let suppressImageClickUntil = 0;
   let artworkReturn = null;
   let collectionReturn = null;
+  let imageState = 'idle';
+  let requestedImage = '';
+  let adjacentImages = new Map();
+  stage?.classList.add('viewer-stage');
+  const viewerMotion = window.CamiloViewerMotion?.create({
+    dialog: artwork, stage, image: artworkImage, reduced: reducedMotion, onStep: navigate
+  });
+  const imageStatus = document.getElementById('artwork-load-status') || document.createElement('p');
+  imageStatus.id = 'artwork-load-status';
+  imageStatus.className = 'artwork-load-status';
+  imageStatus.setAttribute('role', 'status');
+  imageStatus.hidden = true;
+  if (!imageStatus.isConnected) stage?.append(imageStatus);
 
   const lang = () => document.documentElement.lang.startsWith('en') ? 'en' : 'fr';
   const text = () => words[lang()];
@@ -91,9 +117,13 @@
 
   function itemsFor(selected) {
     if (selected === 'memories') return sources.memories.items;
-    return sources.works.items.filter(item => selected === 'all'
+    const items = sources.works.items.filter(item => selected === 'all'
       ? item.category === 'paintings' || item.category === 'encres'
       : item.category === selected);
+    if (selected === 'all' || selected === 'paintings' || selected === 'encres') {
+      items.sort((a, b) => (openingOrder.get(a.slug) ?? Number.MAX_SAFE_INTEGER) - (openingOrder.get(b.slug) ?? Number.MAX_SAFE_INTEGER));
+    }
+    return items;
   }
 
   function queryCategory() {
@@ -146,12 +176,22 @@
 
   function show(dialog) {
     if (inline && dialog === collection) return;
-    if (!dialog.open) dialog.showModal();
+    const opening = !dialog.open;
+    if (opening) dialog.showModal();
     syncScrollLock();
+    if (opening && dialog === artwork && activeRoute) viewerMotion?.open(artworkReturn?.node);
+  }
+
+  function closeMenu(menu, restoreFocus = true) {
+    if (!menu?.open) return;
+    const focusInside = menu.contains(document.activeElement);
+    menu.open = false;
+    if (restoreFocus && focusInside) menu.querySelector('summary')?.focus({ preventScroll: true });
   }
 
   function hide(dialog) {
     if (inline && dialog === collection) return;
+    if (dialog === artwork) { closeMenu(artworkMenu, false); viewerMotion?.reset(); }
     if (dialog.open) dialog.close();
     syncScrollLock();
   }
@@ -168,16 +208,25 @@
     status.textContent = source.status === 'loading' ? text().loading
       : source.status === 'error' ? text().failed : text().count(shown, list.length);
     grid.setAttribute('aria-busy', String(source.status === 'loading'));
+    grid.dataset.view = galleryView;
+    grid.dataset.category = category;
+    viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryView === galleryView)));
+    document.querySelectorAll('[data-filter-count]').forEach(counter => {
+      const kind = counter.dataset.filterCount;
+      counter.textContent = sourceFor(kind).status === 'ready' ? itemsFor(kind).length : '—';
+    });
     filters.forEach(button => {
       const selected = button.dataset.filter === category;
-      button.textContent = text()[button.dataset.filter];
+      const labelNode = button.querySelector('[data-filter-label]');
+      if (labelNode) labelNode.textContent = text()[button.dataset.filter];
+      else if (!button.querySelector('[data-filter-count]')) button.textContent = text()[button.dataset.filter];
       button.setAttribute('aria-pressed', String(selected));
       button.classList.toggle('is-active', selected);
     });
 
     // Leave static direct links available if the data service cannot respond.
     if (source.status !== 'ready') return;
-    const renderKey = `${lang()}:${category}:${shown}:${list.length}`;
+    const renderKey = `${lang()}:${category}:${galleryView}:${shown}:${list.length}`;
     if (gridRenderKey === renderKey) return;
     gridRenderKey = renderKey;
     const fragment = document.createDocumentFragment();
@@ -186,13 +235,20 @@
       card.className = 'collection-card';
       card.href = imagePath(item);
       card.dataset[isMemory(item) ? 'memory' : 'piece'] = identifier(item);
+      const dimensions = isMemory(item) ? [item.width, item.height]
+        : typeof DIMS !== 'undefined' ? DIMS[`${item.category}/${item.file}`] : null;
+      const ratio = dimensions?.[0] && dimensions?.[1] ? dimensions[0] / dimensions[1] : 1;
+      card.dataset.format = ratio > 1.35 ? 'landscape' : ratio < .86 ? 'portrait' : 'square';
+      card.dataset.emphasis = leadingSlugs.has(identifier(item)) ? 'lead' : 'regular';
       const image = document.createElement('img');
       image.className = 'collection-image';
       image.alt = label(item);
-      image.loading = 'lazy';
+      image.loading = index < 2 ? 'eager' : 'lazy';
       image.decoding = 'async';
       image.sizes = inline
-        ? `(max-width: 600px) calc(50vw - 32px), (max-width: 900px) 43vw, ${index % 9 < 2 ? 43 : 27}vw`
+        ? galleryView === 'overview'
+          ? '(max-width: 600px) 42vw, (max-width: 1000px) 28vw, 22vw'
+          : `(max-width: 700px) 88vw, ${card.dataset.format === 'landscape' ? 90 : card.dataset.emphasis === 'lead' ? 55 : index > 0 && leadingSlugs.has(identifier(list[index - 1])) ? 40 : 42}vw`
         : '(max-width: 600px) calc(50vw - 30px), 28vw';
       if (isMemory(item)) {
         if (item.width && item.height) {
@@ -233,8 +289,11 @@
     grid.replaceChildren(fragment);
   }
 
-  function setZoom(enabled) {
+  function setZoom(enabled, resetMotion = true) {
+    if (viewerMotion?.closing) return;
+    if (resetMotion) viewerMotion?.reset();
     artwork.classList.toggle('is-zoomed', enabled);
+    stage?.classList.toggle('is-zoomed', enabled);
     if (zoom) {
       zoom.setAttribute('aria-pressed', String(enabled));
       zoom.textContent = enabled ? text().unzoom : text().zoom;
@@ -261,19 +320,65 @@
     shareStatus.hidden = true;
   }
 
+  function refreshImageState() {
+    const hasImage = Boolean(requestedImage);
+    artwork.dataset.imageState = imageState;
+    stage?.setAttribute('aria-busy', String(hasImage && imageState === 'loading'));
+    imageStatus.textContent = imageState === 'error' ? text().imageFailed : text().loading;
+    imageStatus.hidden = !hasImage || imageState === 'ready';
+    artworkImage.hidden = !hasImage || imageState !== 'ready';
+    artworkRetry.textContent = text().retry;
+    artworkRetry.hidden = imageState !== 'error' && (!activeRoute || sources[activeRoute.kind].status !== 'error');
+    if (zoom) zoom.disabled = imageState !== 'ready';
+  }
+
+  function loadArtworkImage(item, retry = false) {
+    const path = imagePath(item);
+    if (!retry && requestedImage === path && imageState !== 'idle') { refreshImageState(); return; }
+    requestedImage = path;
+    imageState = 'loading';
+    artworkImage.hidden = true;
+    // Clearing a failed URL forces an actual retry while preserving shared links.
+    if (retry) artworkImage.removeAttribute('src');
+    artworkImage.src = path;
+    if (artworkImage.complete && artworkImage.naturalWidth && artworkImage.currentSrc === path) imageState = 'ready';
+    refreshImageState();
+  }
+
+  function preloadAdjacent(item) {
+    if (navigator.connection?.saveData || activeItems.length < 2) { adjacentImages.clear(); return; }
+    const index = activeItems.indexOf(item);
+    const paths = new Set([-1, 1].map(direction => imagePath(activeItems[(index + direction + activeItems.length) % activeItems.length])));
+    for (const path of adjacentImages.keys()) if (!paths.has(path)) adjacentImages.delete(path);
+    for (const path of paths) {
+      if (path === requestedImage || adjacentImages.has(path)) continue;
+      const image = new Image();
+      image.decoding = 'async';
+      image.src = path;
+      adjacentImages.set(path, image);
+    }
+  }
+
   function renderArtwork() {
     if (!activeRoute) return;
     const source = sources[activeRoute.kind];
     const item = source.items.find(candidate => identifier(candidate) === activeRoute.id);
-    artworkRetry.textContent = text().retry;
-    artworkRetry.hidden = source.status !== 'error';
-    artworkImage.hidden = !item;
     original.hidden = !item;
     if (zoom) zoom.hidden = !item;
     if (share) { share.hidden = !item; share.textContent = text().share; }
     if (contact) contact.hidden = !item || isMemory(item) || item.category === 'shooting';
+    if (saveWork) {
+      const eligible = item && !isMemory(item) && ['paintings', 'encres'].includes(item.category);
+      saveWork.dataset.carnetWork = eligible ? item.slug : '';
+      saveWork.hidden = !eligible || !window.CamiloCarnet;
+      window.CamiloCarnet?.refresh();
+    }
     if (!item) {
       activeItems = [];
+      adjacentImages.clear();
+      shownImage = '';
+      requestedImage = '';
+      imageState = 'idle';
       clearShareStatus();
       artworkImage.removeAttribute('src');
       artworkImage.alt = '';
@@ -283,6 +388,7 @@
       original.removeAttribute('href');
       contact?.removeAttribute('href');
       previous.disabled = next.disabled = true;
+      refreshImageState();
       return;
     }
     const selected = collectionVisible() ? itemsFor(category) : [];
@@ -290,11 +396,11 @@
       : itemsFor(isMemory(item) ? 'memories' : item.category === 'shooting' ? 'shooting' : 'all');
     const imageKey = `${activeRoute.kind}/${activeRoute.id}`;
     if (shownImage !== imageKey) {
+      closeMenu(artworkMenu);
       shownImage = imageKey;
-      setZoom(false);
+      setZoom(false, false);
       clearShareStatus();
     }
-    artworkImage.src = imagePath(item);
     artworkImage.alt = label(item);
     artworkTitle.textContent = label(item);
     artworkDetail.textContent = [
@@ -311,6 +417,8 @@
       contact.href = `mailto:camrivera@protonmail.com?subject=${encodeURIComponent(text().subject(label(item)))}`;
     }
     previous.disabled = next.disabled = activeItems.length < 2;
+    loadArtworkImage(item);
+    preloadAdjacent(item);
   }
 
   function selectCategory(selected) {
@@ -407,6 +515,7 @@
       setHistory({ ...state, category }, url, true);
     }
     syncLocation();
+    closeMenu(archiveMenu);
     if (inline) document.getElementById('gallery')?.scrollIntoView({ behavior: 'instant', block: 'start' });
   }
 
@@ -424,6 +533,18 @@
   }
 
   function closeTop() {
+    if (historyPending || viewerMotion?.closing) return;
+    closeMenu(artworkMenu, false);
+    if (artwork.open && viewerMotion && imageState === 'ready') {
+      const wasZoomed = artwork.classList.contains('is-zoomed');
+      setZoom(false);
+      viewerMotion.close(finishCloseTop, wasZoomed);
+      return;
+    }
+    finishCloseTop();
+  }
+
+  function finishCloseTop() {
     if (historyPending) return;
     setZoom(false);
     const state = overlayState();
@@ -442,15 +563,16 @@
   }
 
   function navigate(direction) {
-    if (!activeRoute || activeItems.length < 2) return;
+    if (!activeRoute || activeItems.length < 2 || viewerMotion?.closing) return;
     const index = activeItems.findIndex(item => identifier(item) === activeRoute.id);
     const item = activeItems[(index + direction + activeItems.length) % activeItems.length];
     const route = { kind: isMemory(item) ? 'memories' : 'works', id: identifier(item) };
     const url = new URL(location.href);
     url.hash = routeHash(route);
     setHistory({ ...(overlayState() || {}), view: 'artwork', category, collection: collectionVisible() }, url, true);
-    activeRoute = route;
-    renderArtwork();
+    const render = () => { activeRoute = route; renderArtwork(); };
+    if (viewerMotion && imageState === 'ready') viewerMotion.step(direction, render);
+    else { viewerMotion?.reset(); render(); }
   }
 
   async function shareArtwork() {
@@ -491,7 +613,7 @@
         : typeof item.slug === 'string' && ['paintings', 'encres', 'shooting'].includes(item.category)
           && typeof item.file === 'string' && !/[\\/]/.test(item.file)));
       if (!valid) throw new Error('Invalid image entries');
-      source.items = data;
+      source.items = memory ? data : data.filter(item => item.published !== false);
       source.status = 'ready';
     } catch (_) {
       source.status = 'error';
@@ -517,20 +639,51 @@
     grid.children[previousCount]?.focus({ preventScroll: true });
   });
   document.getElementById('collection-close')?.addEventListener('click', closeTop);
-  document.getElementById('artwork-close').addEventListener('click', () => { setZoom(false); closeTop(); });
+  document.getElementById('artwork-close').addEventListener('click', closeTop);
   previous.addEventListener('click', () => navigate(-1));
   next.addEventListener('click', () => navigate(1));
   zoom?.addEventListener('click', () => setZoom(!artwork.classList.contains('is-zoomed')));
   artworkImage.addEventListener('click', () => {
-    if (Date.now() < suppressImageClickUntil) return;
+    if (Date.now() < suppressImageClickUntil || imageState !== 'ready') return;
     setZoom(!artwork.classList.contains('is-zoomed'));
   });
   share?.addEventListener('click', shareArtwork);
-  [collectionRetry, artworkRetry].forEach(button => button.addEventListener('click', () => {
-    window.crCollection.ready = loadData(true);
+  collectionRetry.addEventListener('click', () => { window.crCollection.ready = loadData(true); });
+  artworkRetry.addEventListener('click', () => {
+    const source = activeRoute && sources[activeRoute.kind];
+    const item = source?.items.find(candidate => identifier(candidate) === activeRoute.id);
+    if (item && imageState === 'error') loadArtworkImage(item, true);
+    else window.crCollection.ready = loadData(true);
+  });
+  artworkImage.addEventListener('load', () => {
+    if (!requestedImage || artworkImage.currentSrc !== requestedImage || !artworkImage.naturalWidth) return;
+    imageState = 'ready';
+    refreshImageState();
+  });
+  artworkImage.addEventListener('error', () => {
+    if (!requestedImage || artworkImage.src !== requestedImage) return;
+    imageState = 'error';
+    refreshImageState();
+  });
+
+  viewButtons.forEach(button => button.addEventListener('click', () => {
+    const selected = button.dataset.galleryView;
+    if (!['exhibition', 'overview'].includes(selected) || selected === galleryView) return;
+    const visibleCard = [...grid.children].find(card => card.getBoundingClientRect().bottom > 150);
+    const identity = visibleCard?.dataset.piece || visibleCard?.dataset.memory;
+    const previousTop = visibleCard?.getBoundingClientRect().top;
+    const preservePosition = grid.getBoundingClientRect().top < 0;
+    galleryView = selected;
+    try { localStorage.setItem('cr-gallery-view', galleryView); } catch (_) {}
+    renderCollection();
+    if (preservePosition && identity) {
+      const replacement = [...grid.children].find(card => (card.dataset.piece || card.dataset.memory) === identity);
+      if (replacement) window.scrollBy({ top: replacement.getBoundingClientRect().top - previousTop, behavior: 'instant' });
+    }
   }));
 
   document.addEventListener('click', event => {
+    if (archiveMenu?.open && !archiveMenu.contains(event.target)) closeMenu(archiveMenu);
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const opener = event.target.closest('[data-open-collection]');
     if (opener) {
@@ -550,6 +703,7 @@
   for (const dialog of inline ? [artwork] : [collection, artwork]) {
     dialog.addEventListener('cancel', event => {
       event.preventDefault();
+      if (dialog === artwork && artworkMenu?.open) { closeMenu(artworkMenu); return; }
       closeTop();
     });
     dialog.addEventListener('click', event => {
@@ -557,15 +711,19 @@
       const bounds = dialog.getBoundingClientRect();
       if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) closeTop();
     });
-    dialog.addEventListener('close', syncScrollLock);
+    dialog.addEventListener('close', () => {
+      if (dialog === artwork) closeMenu(artworkMenu, false);
+      syncScrollLock();
+    });
   }
 
   stage?.addEventListener('touchstart', event => {
+    if (viewerMotion) return;
     if (event.touches.length !== 1 || artwork.classList.contains('is-zoomed')) { touchStart = null; return; }
     touchStart = { x: event.touches[0].clientX, y: event.touches[0].clientY, time: Date.now() };
   }, { passive: true });
   stage?.addEventListener('touchend', event => {
-    if (!touchStart || !event.changedTouches.length) return;
+    if (viewerMotion || !touchStart || !event.changedTouches.length) return;
     const deltaX = event.changedTouches[0].clientX - touchStart.x;
     const deltaY = event.changedTouches[0].clientY - touchStart.y;
     if (Math.abs(deltaX) > 60 && Math.abs(deltaX) > Math.abs(deltaY) * 1.5 && Date.now() - touchStart.time < 800) {
@@ -577,6 +735,13 @@
   stage?.addEventListener('touchcancel', () => { touchStart = null; }, { passive: true });
 
   document.addEventListener('keydown', event => {
+    const openMenu = artwork.open ? artworkMenu : archiveMenu;
+    if (event.key === 'Escape' && openMenu?.open) {
+      event.preventDefault();
+      event.stopPropagation();
+      closeMenu(openMenu);
+      return;
+    }
     if (!artwork.open || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
     if ((event.key === 'ArrowLeft' || event.key === 'ArrowRight') && !artwork.classList.contains('is-zoomed')) {
       event.preventDefault();
