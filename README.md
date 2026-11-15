@@ -8,7 +8,7 @@ Onze pages composent le voyage : l’accueil, la collection, les traversées, le
 
 ### Planche de sélection des œuvres
 
-`selection/index.html` permet de choisir parmi les 29 peintures et 26 encres : cocher **Retirer**, ou marquer **En avant**. Les deux choix s’excluent. La planche propose des filtres, une recherche, deux tailles d’affichage, un agrandissement au clavier ou par balayage, une annulation et un récapitulatif. Aucune action de cette page ne modifie le catalogue public ni les originaux.
+`selection/index.html` permet de choisir parmi les 29 peintures et 35 encres : cocher **Retirer**, ou marquer **En avant**. Les deux choix s’excluent. La planche propose des filtres, une recherche, deux tailles d’affichage, un agrandissement au clavier ou par balayage, une annulation et un récapitulatif. Aucune action de cette page ne modifie le catalogue public ni les originaux.
 
 Pour enregistrer les choix directement dans ce checkout, lancer `python3 tools/preview-selection.py --port 8011 --open`, ou ouvrir `http://127.0.0.1:8011/selection/`. Les brouillons et la sélection confirmée sont conservés dans `.curation/selection.json`, hors Git. Pour la refonte suivante, lire ce fichier et vérifier `confirmedAt` avant d’appliquer les retraits.
 
@@ -26,7 +26,7 @@ Ouvrir `http://127.0.0.1:8000/`. Un serveur HTTP est nécessaire au chargement d
 
 ## Galeries Peintures et Encres
 
-La sélection confirmée du 14 novembre 2026 conserve 24 peintures et 26 encres. Abstrait 200, 667, 706, 265 et 243 portent `published:false` dans `works.json` et ne sont plus proposés dans les galeries ni les liens directs de la visionneuse. Leurs entrées et images sont conservées. L’outil de sélection continue de montrer les 55 œuvres pour permettre de revenir sur les choix.
+La sélection confirmée du 14 novembre 2026 conserve 24 peintures et 26 encres. Abstrait 200, 667, 706, 265 et 243 portent `published:false` dans `works.json` et ne sont plus proposés dans les galeries ni les liens directs de la visionneuse. Leurs entrées et images sont conservées. L’outil de sélection continue de montrer les 55 œuvres pour permettre de revenir sur les choix. Neuf encres ont été ajoutées le 15 novembre 2026 : les galeries publient désormais 24 peintures et 35 encres, et l’outil de sélection montre 64 œuvres.
 
 `/oeuvres/` propose **Accrochage** (formats entiers, panoramiques pleine largeur, une œuvre par rangée sur téléphone) et **Vue d’ensemble** (planche comparative). Le mode choisi est mémorisé. Les filtres principaux affichent leurs effectifs ; atelier et souvenirs restent accessibles dans un menu. `data-opening-works` et `data-lead-works` sur la section collection déclarent l’ordre d’ouverture et l’emphase, sans changer les identifiants.
 
@@ -64,7 +64,7 @@ La page porte `noindex,follow` pour éviter d’indexer cet espace personnel ; c
 
 ## Contenus conservés
 
-- `works.json` : 115 entrées, dont 29 peintures, 26 encres et 60 photographies d’atelier. Identifiants et métadonnées existants inchangés.
+- `works.json` : 124 entrées, dont 29 peintures, 35 encres et 60 photographies d’atelier. Identifiants et métadonnées existants inchangés.
 - `journal/archives.json` : 129 souvenirs — les 114 d’origine et les quinze feuilles de carnet photographiées le 13 septembre 2026 —, leurs variantes, descriptions françaises et anglaises et crédits connus.
 - `journal/hors-cadre/media.json` : les 84 photographies personnelles de Hors cadre, avec leurs recadrages, descriptions et dimensions d’export. La photographie `hc-75` reste écartée.
 - `journal/reserves/` : 73 fragments, affichés progressivement par lots de seize et filtrables par regard.
