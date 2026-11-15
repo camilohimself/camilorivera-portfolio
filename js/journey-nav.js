@@ -7,6 +7,8 @@
     ['', 'L’entrée', 'The entrance', 'Revenir à la surface', 'Back to the surface'],
     ['oeuvres/', 'Les œuvres', 'The works', 'Peintures, encres, atelier', 'Paintings, ink, studio'],
     ['journal/', 'Le journal', 'The journal', 'Choisir un autre chemin', 'Choose another path'],
+    ['traversees/', 'Les traversées', 'The paths', 'Le corps, la matière, la mémoire', 'Body, paint, memory'],
+    ['carnet/', 'Votre carnet', 'Your notebook', 'Les œuvres que vous retenez', 'The works you keep'],
     ['journal/carnets/', 'Les carnets', 'The notebooks', 'Le trait cherche sa voie', 'The line finds its way'],
     ['journal/matieres/', 'La matière', 'The paint', 'Dans l’épaisseur de la couleur', 'Inside the colour'],
     ['journal/les-caves/', 'Les caves', 'The cellars', 'La lumière au fond du passage', 'Light at the end of the passage'],

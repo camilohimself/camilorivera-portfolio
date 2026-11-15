@@ -5,6 +5,8 @@
   'use strict';
   const root = document.documentElement;
   const DROP_KEY = 'cr-drop';
+  const NOTEBOOK_KEY = 'cr-visitor-notebook-v1';   // écrit par js/carnet.js
+  const VIEW_KEY = 'cr-gallery-view';   // écrit par js/collection.js
   const PAGES_KEY = 'cr-drop-pages';   // écrit par drop.js seulement sans API Navigation (Safari avant 26.2)
 
   /* Stockage : en mode « ne rien garder », les réglages ne vivent que dans l'onglet. */
@@ -39,6 +41,9 @@
   function items() {
     const en = lang() === 'en';
     const language = pref('cr-language'), motion = pref('cr-motion'), notice = read('local', 'cr-notice'), drop = read('session', DROP_KEY), pages = read('session', PAGES_KEY);
+    const view = read('session', VIEW_KEY) || read('local', VIEW_KEY);
+    let works = 0;
+    try { const data = JSON.parse(read('session', NOTEBOOK_KEY) || read('local', NOTEBOOK_KEY) || 'null'); works = Array.isArray(data?.ids) ? data.ids.length : 0; } catch {}
     return [
       { keys: ['cr-language', 'v01-language'], session: false, name: en ? 'Language' : 'Langue',
         why: en ? 'Your choice between French and English.' : 'Votre choix entre français et anglais.',
@@ -49,6 +54,12 @@
       { keys: ['cr-notice'], session: false, name: en ? 'This message' : 'Ce message',
         why: en ? 'So it is not shown again on every visit.' : 'Pour ne pas vous le reposer à chaque visite.',
         value: notice ? (en ? 'read' : 'lu') : null },
+      { keys: [NOTEBOOK_KEY], session: false, name: en ? 'Your notebook' : 'Votre carnet',
+        why: en ? 'The works you keep in your notebook.' : 'Les œuvres que vous retenez dans votre carnet.',
+        value: works ? (en ? (works === 1 ? 'one work' : works + ' works') : (works === 1 ? 'une œuvre' : works + ' œuvres')) : null },
+      { keys: [VIEW_KEY], session: false, name: en ? 'Reading mode' : 'Mode de lecture',
+        why: en ? 'How the works are shown: exhibition or overview.' : 'L’affichage des œuvres : accrochage ou vue d’ensemble.',
+        value: view ? (view === 'overview' ? (en ? 'overview' : 'vue d’ensemble') : (en ? 'exhibition' : 'accrochage')) : null },
       { keys: [DROP_KEY], session: true, name: en ? 'Your last click' : 'Votre dernier clic',
         why: en ? 'So the next page opens where you touched.' : 'Pour ouvrir la page suivante là où vous avez touché.',
         value: drop ? (en ? 'this tab' : 'cet onglet') : null },
@@ -61,8 +72,8 @@
   const erase = item => item.keys.forEach(key => { remove('local', key); remove('session', key); });
   function keepNothing() {
     // Les réglages déjà choisis passent dans l'onglet : la visite en cours ne change pas d'apparence.
-    ['cr-language', 'cr-motion'].forEach(key => { const value = pref(key); if (value) write('session', key, value); });
-    ['cr-language', 'cr-motion', 'v01-language', 'v01-motion'].forEach(key => remove('local', key));
+    ['cr-language', 'cr-motion', VIEW_KEY, NOTEBOOK_KEY].forEach(key => { const value = pref(key); if (value) write('session', key, value); });
+    ['cr-language', 'cr-motion', 'v01-language', 'v01-motion', VIEW_KEY, NOTEBOOK_KEY].forEach(key => remove('local', key));
     write('local', 'cr-notice', 'rien');
   }
   const icons = {

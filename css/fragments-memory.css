@@ -1,0 +1,80 @@
+/* Actual work details enter the photographic chapters at their edges.
+   The photographs, captions and poster always retain their own foreground. */
+.traces-collage,
+.exhibition-page .poster-sheet,
+.reserve-opening-collage {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The blue wash escapes the studio photograph; a separate ink stroke
+   continues the cut-paper rhythm beside the original 2017 poster. */
+.traces-collage .traces-blue-ribbon {
+  z-index: 0;
+  left: 10%;
+  bottom: -20%;
+  width: 78%;
+  height: 32%;
+  transform: rotate(-7deg);
+  clip-path: polygon(0 6%, 98% 0, 100% 88%, 3% 100%);
+}
+.traces-blue-ribbon img { object-position: 73% 48%; }
+.traces-collage > .studio-memory { z-index: 1; }
+.traces-collage > .mirror-memory { z-index: 2; }
+.exhibition-page .poster-sheet > .archive-photo { z-index: 1; }
+.poster-sheet .traces-ink-seam {
+  z-index: 0;
+  left: -17%;
+  top: 18%;
+  width: 38%;
+  height: 68%;
+  transform: rotate(-5deg);
+  clip-path: polygon(9% 0, 100% 3%, 91% 100%, 0 96%);
+}
+.traces-ink-seam img { object-position: 41% 50%; }
+
+/* An incomplete painted corner belongs to the opening only: the dense
+   inventory below keeps its full clarity and its existing rhythm. */
+.reserve-opening-collage .reserve-painted-corner {
+  z-index: 0;
+  left: -4%;
+  top: -4%;
+  width: 52%;
+  height: 43%;
+  transform: rotate(-5deg);
+  clip-path: polygon(0 0, 100% 0, 100% 24%, 31% 24%, 31% 100%, 0 100%);
+}
+.reserve-painted-corner img { object-position: 20% 25%; }
+.reserve-opening-collage > .reserve-portrait { z-index: 1; }
+
+@media (max-width: 700px) {
+  /* Shallow overlaps and generous visible edges keep each link reachable
+     with a thumb, without covering the photos or their captions. */
+  .traces-collage .traces-blue-ribbon {
+    left: 8%;
+    bottom: -23%;
+    width: 77%;
+    height: 38%;
+    transform: rotate(-6deg);
+  }
+  .poster-sheet .traces-ink-seam {
+    left: -18%;
+    top: 22%;
+    width: 39%;
+    height: 64%;
+    transform: rotate(-4deg);
+  }
+  .reserve-opening-collage .reserve-painted-corner {
+    left: -2%;
+    top: -3%;
+    width: 56%;
+    height: 39%;
+    transform: rotate(-4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .traces-blue-ribbon,
+  .traces-ink-seam,
+  .reserve-painted-corner { translate: none; }
+}

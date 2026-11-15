@@ -1,0 +1,30 @@
+/* A pause for the artist's reflection, separate from any particular exhibition. */
+.painting-reflection {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: 36px 9%;
+  padding-block: clamp(90px, 10vw, 165px);
+}
+
+.journey-journal .painting-reflection h2 {
+  font-size: clamp(36px, 4.4vw, 68px);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+}
+
+.painting-reflection-copy {
+  max-width: 46ch;
+  font-size: clamp(15px, 1.25vw, 18px);
+  line-height: 1.85;
+}
+
+.painting-reflection-copy p + p { margin-top: 1.4em; }
+
+@media (max-width: 700px) {
+  .painting-reflection {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 80px;
+  }
+}

@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {assetReferences, fingerprint, versionPattern} from './version-assets.mjs';
 
 export const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-export const routes = ['index.html', 'oeuvres/index.html', 'journal/index.html', ...['carnets', 'matieres', 'les-caves', 'traces', 'reserves', 'hors-cadre'].map(chapter => `journal/${chapter}/index.html`), 'confidentialite/index.html'];
+export const routes = ['index.html', 'oeuvres/index.html', 'journal/index.html', 'traversees/index.html', 'carnet/index.html', ...['carnets', 'matieres', 'les-caves', 'traces', 'reserves', 'hors-cadre'].map(chapter => `journal/${chapter}/index.html`), 'confidentialite/index.html'];
 export const read = file => fs.readFileSync(path.join(repo, file), 'utf8');
 
 const decode = value => value.replace(/&(?:amp|quot|apos|lt|gt|nbsp|#\d+|#x[\da-f]+);/gi, entity => {
@@ -28,17 +28,6 @@ export function elements(html) {
   });
 }
 
-// Dimensions d’un JPEG, lues dans son marqueur SOF : aucune dépendance d’image.
-const jpegSize = file => {
-  const data = fs.readFileSync(path.join(repo, file));
-  assert.ok(data[0] === 0xff && data[1] === 0xd8, file + ' : JPEG attendu');
-  for (let i = 2; i < data.length;) {
-    const marker = data[i + 1], length = data.readUInt16BE(i + 2);
-    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return {width: data.readUInt16BE(i + 7), height: data.readUInt16BE(i + 5), bytes: data.length};
-    i += 2 + length;
-  }
-  throw new Error(file + ' : dimensions introuvables');
-};
 const meta = (tags, name) => tags.find(tag => tag.tag === 'meta' && (tag.attrs.property === name || tag.attrs.name === name))?.attrs.content;
 
 const hasClass = (element, name) => (element.attrs.class || '').split(/\s+/).includes(name);
@@ -56,6 +45,143 @@ const requireFile = (target, message) => {
   assert.ok(fs.statSync(file).size > 0, message + ' : fichier vide');
 };
 
+// Keep source nesting: a browser repairs nested links before a DOM audit can see them.
+function sourceTree(html) {
+  const root = {tag: '#document', attrs: {}, children: [], parent: null};
+  const stack = [root];
+  const nodes = [];
+  const voidTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+  const markup = html.replace(/<!--[\s\S]*?-->/g, '').replace(/(<(?:script|style)\b(?:(?:"[^"]*"|'[^']*'|[^'">])*)>)[\s\S]*?(<\/(?:script|style)>)/gi, '$1$2');
+  for (const match of markup.matchAll(/<\/?([a-z][\w:-]*)\b((?:"[^"]*"|'[^']*'|[^'">])*)>|([^<]+)/gi)) {
+    if (match[3] !== undefined) {
+      stack.at(-1).children.push({text: decode(match[3])});
+      continue;
+    }
+    const tag = match[1].toLowerCase();
+    if (match[0].startsWith('</')) {
+      const index = stack.findLastIndex(node => node.tag === tag);
+      if (index > 0) stack.length = index;
+      continue;
+    }
+    const node = {...elements(match[0])[0], children: [], parent: stack.at(-1)};
+    node.parent.children.push(node);
+    nodes.push(node);
+    if (!voidTags.has(tag) && !/\/\s*>$/.test(match[0])) stack.push(node);
+  }
+  return nodes;
+}
+
+export function auditArtFragments(html, route, workById) {
+  const nodes = sourceTree(html);
+  const byId = new Map(nodes.filter(node => node.attrs.id).map(node => [node.attrs.id, node]));
+  const descendants = node => node.children.flatMap(child => child.tag ? [child, ...descendants(child)] : []);
+  const textContent = node => {
+    if ('text' in node) return node.text;
+    if (node.attrs['aria-hidden'] === 'true' || 'hidden' in node.attrs) return '';
+    return node.tag === 'img' ? node.attrs.alt || '' : node.children.map(textContent).join(' ');
+  };
+  const fragments = nodes.filter(node => hasClass(node, 'art-fragment') || 'data-source-work' in node.attrs);
+  for (const node of fragments) {
+    const {tag, attrs} = node;
+    const slug = attrs['data-source-work'];
+    const context = `${route} : fragment ${slug || '(sans source)'}`;
+    assert.ok(hasClass(node, 'art-fragment') && slug, context + ' : classe et source d’œuvre requises');
+    assert.equal(tag, 'a', context + ' : le fragment doit être un lien');
+    const work = workById.get(slug);
+    assert.ok(work, context + ' : œuvre inconnue');
+    assert.notEqual(work.published, false, context + ' : œuvre retirée de la sélection');
+    const destination = attrs.href && localURL(attrs.href, route);
+    assert.equal(destination?.target, 'oeuvres/index.html', context + ' : lien vers la collection complète requis');
+    assert.deepEqual(destination.url.searchParams.getAll('collection'), [work.category], context + ' : collection incohérente');
+    assert.equal(decodeURIComponent(destination.url.hash), '#oeuvre/' + slug, context + ' : lien vers une autre œuvre');
+
+    const content = descendants(node);
+    assert.ok(!content.some(child => child.tag === 'a'), context + ' : lien imbriqué dans le fragment');
+    for (let ancestor = node; ancestor; ancestor = ancestor.parent) {
+      assert.ok(ancestor === node || ancestor.tag !== 'a', context + ' : fragment imbriqué dans un lien');
+      assert.ok(ancestor.attrs['aria-hidden'] !== 'true' && !('hidden' in ancestor.attrs), context + ' : lien masqué aux technologies d’assistance');
+    }
+    const labelledBy = attrs['aria-labelledby']?.trim();
+    let name = attrs['aria-label']?.trim() || textContent(node).trim();
+    if (labelledBy) {
+      name = labelledBy.split(/\s+/).map(id => {
+        assert.ok(byId.has(id), context + ' : libellé accessible absent : ' + id);
+        return textContent(byId.get(id));
+      }).join(' ').trim();
+    }
+    assert.ok(name, context + ' : nom accessible absent');
+
+    // works.json identifies originals. The image pipeline generates only -480/-800.
+    const original = `images/${work.category}/${work.file}`;
+    const allowed = new Set([original, ...[480, 800].map(width => original.replace(/\.webp$/, `-${width}.webp`))]);
+    const images = content.filter(child => child.tag === 'img');
+    assert.ok(images.length, context + ' : image source absente');
+    for (const child of content.filter(child => ['img', 'source'].includes(child.tag))) {
+      if (child.tag === 'img') assert.ok(child.attrs.src, context + ' : source d’image absente');
+      const urls = [child.attrs.src, ...(child.attrs.srcset || '').split(',').map(candidate => candidate.trim().split(/\s+/)[0])].filter(Boolean);
+      for (const raw of urls) {
+        const target = localURL(raw, route)?.target;
+        assert.ok(allowed.has(target), context + ' : image étrangère à l’œuvre : ' + raw);
+        requireFile(target, context + ' → ' + raw);
+      }
+    }
+  }
+  return fragments.length;
+}
+
+export function auditTraverses(html, workById) {
+  const route = 'traversees/index.html';
+  const nodes = sourceTree(html);
+  const descendants = node => node.children.flatMap(child => child.tag ? [child, ...descendants(child)] : []);
+  const visibleWithoutScript = (node, message) => {
+    for (let ancestor = node; ancestor; ancestor = ancestor.parent) {
+      assert.ok(!('hidden' in ancestor.attrs) && ancestor.attrs['aria-hidden'] !== 'true', message);
+    }
+  };
+  const expected = ['corps', 'matiere', 'memoire'];
+  const trails = nodes.filter(node => 'data-trail' in node.attrs);
+  assert.deepEqual(trails.map(node => node.attrs['data-trail']).sort(), expected, 'Traversées : les trois parcours nommés doivent être présents une fois');
+  const picker = nodes.filter(node => 'data-trail-picker' in node.attrs);
+  assert.equal(picker.length, 1, 'Traversées : un sélecteur de parcours');
+  const choices = descendants(picker[0]).filter(node => 'data-trail-link' in node.attrs);
+  assert.deepEqual(choices.map(node => node.attrs['data-trail-link']).sort(), expected, 'Traversées : choix de parcours complets');
+  for (const choice of choices) {
+    assert.equal(choice.tag, 'a', 'Traversées : le choix doit rester un lien sans script');
+    const destination = choice.attrs.href && localURL(choice.attrs.href, route);
+    assert.equal(destination?.target, route, 'Traversées : choix hors de la page');
+    assert.equal(destination.url.hash, '#' + choice.attrs['data-trail-link'], 'Traversées : choix pointant sur un autre parcours');
+  }
+  let stopCount = 0;
+  for (const trail of trails) {
+    const name = trail.attrs['data-trail'];
+    const context = `Traversée ${name}`;
+    assert.equal(trail.tag, 'section', context + ' : section de lecture requise');
+    assert.equal(trail.attrs.id, name, context + ' : ancre incohérente');
+    visibleWithoutScript(trail, context + ' : parcours invisible sans script');
+    const content = descendants(trail);
+    const stops = content.filter(node => 'data-trail-stop' in node.attrs);
+    assert.ok(stops.length >= 2, context + ' : plusieurs étapes de lecture requises');
+    stops.forEach((stop, index) => {
+      assert.equal(stop.attrs.id, `${name}-${index + 1}`, context + ' : identifiant d’étape incohérent avec l’ordre de lecture');
+      visibleWithoutScript(stop, context + ' : étape invisible sans script');
+      assert.ok(descendants(stop).some(node => node.tag === 'a' && node.attrs.href), context + ' : étape sans lien vers sa source');
+    });
+    stopCount += stops.length;
+    for (const link of content.filter(node => node.tag === 'a' && node.attrs.href)) {
+      const destination = localURL(link.attrs.href, route);
+      if (!destination) continue;
+      assert.notEqual(destination.target, 'journal/les-caves/index.html', context + ' : les Caves gardent leur parcours distinct');
+      if (!destination.url.hash.startsWith('#oeuvre/')) continue;
+      const slug = decodeURIComponent(destination.url.hash.slice(8));
+      const work = workById.get(slug);
+      assert.ok(work && work.published !== false, context + ' : œuvre inconnue ou retirée : ' + slug);
+      assert.equal(destination.target, 'oeuvres/index.html', context + ' : destination de l’œuvre invalide');
+      assert.equal(destination.url.searchParams.get('collection'), work.category, context + ' : collection incohérente pour ' + slug);
+    }
+  }
+  return stopCount;
+}
+
 export function auditSite() {
   const sources = new Map(routes.map(route => [route, read(route)]));
   const pages = new Map([...sources].map(([route, html]) => [route, elements(html)]));
@@ -71,7 +197,9 @@ export function auditSite() {
   const resources = new Set();
   let localLinks = 0;
   let sourceVariants = 0;
-  const sharedCards = new Set();
+  const sharedImages = new Set();
+  let artFragments = 0;
+  let trailStops = 0;
 
   function reference(raw, route, navigation = false) {
     const local = localURL(raw, route);
@@ -105,6 +233,8 @@ export function auditSite() {
   }
 
   for (const [route, tags] of pages) {
+    artFragments += auditArtFragments(sources.get(route), route, workById);
+    if (route === 'traversees/index.html') trailStops = auditTraverses(sources.get(route), workById);
     assert.equal(tags.filter(tag => tag.tag === 'h1').length, 1, route + ' : un titre principal');
     const canonical = tags.find(tag => tag.tag === 'link' && tag.attrs.rel === 'canonical');
     assert.equal(canonical?.attrs.href, 'https://www.camilorivera.ch/' + route.replace(/index\.html$/, ''), route + ' : adresse canonique');
@@ -115,22 +245,18 @@ export function auditSite() {
     assert.ok(documentRoot !== undefined, route + ' : racine du site déclarée');
     assert.equal(localURL(documentRoot + '/', route).target, 'index.html', route + ' : racine du site correcte');
     assert.ok(tags.some(tag => tag.tag === 'header' && hasClass(tag, 'topbar')), route + ' : navigation commune');
-    // Carte de partage : JPEG 1200 × 630, léger, décrit, sous l’adresse publique du site.
+    // Image de partage : l’œuvre ou la photographie de la page, en WebP, décrite, sous l’adresse publique du site
+    // (choix du 15.11.2026, docs/DECISIONS.md). Ses dimensions réelles sont vérifiées dans dist/ par tools/validate-publication.mjs.
     const shareImage = meta(tags, 'og:image') || '';
-    assert.ok(shareImage.startsWith('https://www.camilorivera.ch/images/partage/') && shareImage.endsWith('.jpg'), route + ' : carte de partage JPEG');
-    const card = shareImage.replace('https://www.camilorivera.ch/', '');
-    requireFile(card, route + ' : carte de partage');
-    const size = jpegSize(card);
-    assert.ok(size.width === 1200 && size.height === 630, `${route} : carte de 1200 × 630 (${size.width} × ${size.height})`);
-    assert.ok(size.bytes < 300 * 1024, `${route} : carte de partage sous 300 Ko (${Math.round(size.bytes / 1024)} Ko)`);
-    assert.equal(meta(tags, 'og:image:width'), '1200', route + ' : largeur de la carte déclarée');
-    assert.equal(meta(tags, 'og:image:height'), '630', route + ' : hauteur de la carte déclarée');
-    assert.equal(meta(tags, 'og:image:type'), 'image/jpeg', route + ' : type de la carte déclaré');
-    assert.ok(meta(tags, 'og:image:alt'), route + ' : description de la carte');
+    assert.ok(shareImage.startsWith('https://www.camilorivera.ch/images/') && shareImage.endsWith('.webp'), route + ' : image de partage WebP');
+    requireFile(decodeURIComponent(shareImage.replace('https://www.camilorivera.ch/', '')), route + ' : image de partage');
+    assert.equal(meta(tags, 'og:image:type'), 'image/webp', route + ' : type de l’image de partage déclaré');
+    assert.ok(/^\d+$/.test(meta(tags, 'og:image:width') || '') && /^\d+$/.test(meta(tags, 'og:image:height') || ''), route + ' : dimensions de l’image de partage déclarées');
+    assert.ok(meta(tags, 'og:image:alt'), route + ' : description de l’image de partage');
     assert.equal(meta(tags, 'og:site_name'), 'Camilo Rivera', route + ' : nom du site');
     assert.equal(meta(tags, 'og:url'), canonical?.attrs.href, route + ' : adresse partagée identique à l’adresse canonique');
     assert.ok(meta(tags, 'og:title') && meta(tags, 'og:description'), route + ' : titre et description de partage');
-    sharedCards.add(card);
+    sharedImages.add(route);
     const icons = tags.filter(tag => tag.tag === 'link' && ['icon', 'apple-touch-icon'].includes(tag.attrs.rel)).map(tag => localURL(tag.attrs.href, route)?.target);
     for (const icon of ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png']) assert.ok(icons.includes(icon), `${route} : icône ${icon} déclarée`);
     assert.ok(tags.some(tag => tag.tag === 'button' && 'data-open-map' in tag.attrs), route + ' : accès à l’index');
@@ -138,8 +264,24 @@ export function auditSite() {
     const scripts = tags.filter(tag => tag.tag === 'script' && tag.attrs.src).map(tag => localURL(tag.attrs.src, route)?.target);
     for (const sheet of ['journey', 'journey-space', 'journey-site']) assert.ok(styles.includes(`css/${sheet}.css`), `${route} : feuille ${sheet} présente`);
     for (const retired of ['journal', 'intensity', 'accrochages']) assert.ok(!styles.includes(`css/${retired}.css`), `${route} : ancienne feuille ${retired} encore chargée`);
-    for (const script of ['chromatic', 'journey-nav']) assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
-    if (route.startsWith('journal/')) {
+    assert.ok(scripts.includes('js/journey-nav.js'), route + ' : navigation commune chargée');
+    if (tags.some(tag => hasClass(tag, 'chromatic-field'))) {
+      assert.ok(scripts.includes('js/chromatic.js'), route + ' : animation des champs chromatiques chargée');
+    }
+    if (route === 'carnet/index.html') {
+      assert.ok(styles.includes('css/carnet.css'), route + ' : mise en page du carnet du visiteur');
+      for (const script of ['journey-preferences', 'dims.generated', 'motion', 'carnet', 'carnet-page']) {
+        assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
+      }
+      for (const id of ['status', 'retry', 'empty', 'hanging', 'works', 'summary', 'undo', 'actions', 'reverse', 'print']) {
+        assert.ok(ids.get(route).includes('carnet-' + id), `${route} : élément carnet-${id} absent`);
+      }
+      assert.ok(tags.some(tag => tag.tag === 'noscript'), route + ' : aide sans script présente');
+      assert.ok(tags.some(tag => tag.tag === 'a' && localURL(tag.attrs.href || '', route)?.target === 'oeuvres/index.html'), route + ' : accès direct aux œuvres sans script');
+    } else if (route === 'traversees/index.html') {
+      for (const sheet of ['journey-journal', 'traversees']) assert.ok(styles.includes(`css/${sheet}.css`), `${route} : feuille ${sheet} présente`);
+      for (const script of ['journal', 'motion', 'traversees']) assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
+    } else if (route.startsWith('journal/')) {
       assert.ok(styles.includes('css/journey-journal.css'), route + ' : mise en page des chapitres');
       for (const script of ['journal', 'journey-scroll']) assert.ok(scripts.includes(`js/${script}.js`), `${route} : script ${script} présent`);
     } else if (['index.html', 'oeuvres/index.html'].includes(route)) {
@@ -162,6 +304,19 @@ export function auditSite() {
         reference(candidate.trim().split(/\s+/)[0], route); sourceVariants++;
       }
       if (tag === 'img') assert.ok('alt' in attrs, route + ' : alternative d’image absente');
+      if ('data-carnet-work' in attrs) {
+        assert.equal(tag, 'button', route + ' : une commande de carnet doit être un bouton');
+        assert.equal(attrs.type, 'button', route + ' : commande de carnet indépendante d’un formulaire');
+        const slug = attrs['data-carnet-work'];
+        if (slug) {
+          const work = workById.get(slug);
+          assert.ok(work && work.published !== false && ['paintings', 'encres'].includes(work.category), `${route} : œuvre non retenable dans le carnet : ${slug}`);
+        } else {
+          assert.equal(attrs.id, 'artwork-save', route + ' : seule la visionneuse peut attendre une œuvre pour son carnet');
+          assert.ok('hidden' in attrs, route + ' : commande sans œuvre masquée au départ');
+        }
+        assert.ok(scripts.includes('js/carnet.js'), route + ' : commandes du carnet sans leur contrôleur');
+      }
       for (const attribute of ['data-photo', 'data-memory', 'data-piece', 'data-work']) {
         if (!(attribute in attrs)) continue;
         const isArchive = ['data-photo', 'data-memory'].includes(attribute);
@@ -193,13 +348,14 @@ export function auditSite() {
   for (const stylesheet of [...resources].filter(file => file.endsWith('.css'))) {
     for (const match of read(stylesheet).matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^\s)]+))\s*\)/g)) reference(match[1] ?? match[2] ?? match[3], stylesheet);
   }
-  assert.equal(sharedCards.size, routes.length, 'Une carte de partage par page');
-  return {sources, pages, ids, archives, personal, works, usedArchives, sharedCards, localLinks, sourceVariants, resources};
+  assert.equal(sharedImages.size, routes.length, 'Une image de partage par page');
+  return {sources, pages, ids, archives, personal, works, usedArchives, sharedImages, localLinks, sourceVariants, resources, artFragments, trailStops};
 }
 
 // Fichiers présents dans le dépôt mais chargés par aucune page : ils ne sont pas contrôlés,
 // et le contrôle échoue si l’un d’eux redevient chargé sans avoir été nettoyé.
-export const unloaded = ['js/app.js', 'css/reverie.css', 'css/intensity.css', 'css/accrochages.css', 'css/journal.css'];
+// La planche de sélection (selection/) est un outil local, exclu de dist/ par tools/prepare-public-site.mjs.
+export const unloaded = ['js/app.js', 'css/reverie.css', 'css/intensity.css', 'css/accrochages.css', 'css/journal.css', 'js/selection.js', 'js/selection-catalogue.generated.js', 'css/selection.css'];
 // Flèches, signes techniques, formes géométriques, symboles divers, dingbats, emoji, chiffres romains,
 // signe de multiplication et sélecteur de présentation emoji. Les signes typographiques restent permis.
 const forbiddenSymbol = /[\u2190-\u21FF\u2300-\u23FF\u25A0-\u25FF\u2600-\u27BF\u2B00-\u2BFF\u2160-\u217F\u00D7\uFE0F\u{1F000}-\u{1FAFF}]/u;
@@ -356,12 +512,14 @@ export function validateJournal() {
   console.log('OK — ressources du voyage, références photo/souvenir/œuvre et absence des anciennes feuilles de présentation.');
   const symbols = checkSymbols(site);
   console.log(`OK — aucun symbole ni emoji dans ${symbols.files} fichiers servis ; ${symbols.symbols} icônes SVG définies à l’identique sur les ${routes.length} pages.`);
-  console.log(`OK — ${site.sharedCards.size} cartes de partage JPEG 1200 × 630 sous 300 Ko, décrites ; icônes .ico, .svg et iOS sur chaque page.`);
+  console.log(`OK — ${site.sharedImages.size} images de partage WebP déclarées et décrites ; icônes .ico, .svg et iOS sur chaque page.`);
   console.log(`OK — panneau de confidentialité, lien vers la déclaration et crédit de scénographie sur les ${routes.length} pages.`);
   console.log(`OK — langue enregistrée et goutte de confidentialité posées avant le premier rendu par un script identique sur les ${checkEarlyLanguage(site)} pages.`);
   console.log(`OK — transitions entre pages déclarées en ligne en tête des ${checkViewTransitionOptIn(site)} pages, avant toute feuille et tout script.`);
   const versions = checkAssetVersions(site);
   console.log(`OK — ${versions.count} références à ${versions.files} feuilles et scripts locaux, toutes versionnées par l’empreinte de leur contenu.`);
+  console.log(`OK — ${site.artFragments} fragments liés à leurs œuvres publiées, sources fidèles et liens accessibles sans imbrication.`);
+  console.log(`OK — 3 traversées, ${site.trailStops} étapes accessibles sans script, choix et destinations cohérents.`);
   return site;
 }
 

@@ -146,7 +146,9 @@
     window.addEventListener('pageshow', sync);
     connection?.addEventListener?.('change', preferencesChanged);
     new MutationObserver(preferencesChanged).observe(root, {attributes: true, attributeFilter: ['lang', 'class']});
-    document.querySelectorAll('dialog').forEach(dialog => new MutationObserver(sync).observe(dialog, {attributes: true, attributeFilter: ['open']}));
+    // The shared index is created after this controller on journal pages.
+    // Watching the body also catches those later dialogs opening and closing.
+    new MutationObserver(sync).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['open']});
     updateButton();
   }
 

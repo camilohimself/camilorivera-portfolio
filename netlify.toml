@@ -1,6 +1,6 @@
 [build]
-  publish = "."
-  command = "echo 'Static site ready for deployment'"
+  publish = "dist"
+  command = "node tools/prepare-public-site.mjs"
 
 [build.environment]
-  NODE_VERSION = "18"
+  NODE_VERSION = "24"

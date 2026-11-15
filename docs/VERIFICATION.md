@@ -1,3 +1,87 @@
+## Paroles de Camilo — Vérification des fragments
+
+- Accueil, Matières et Traces parcourus en français et en anglais à 390 et 1440 pixels dans Chromium, avec mouvement réduit : aucune erreur JavaScript, aucun débordement horizontal et aucun texte ajouté hors écran. Le retour au français restaure les textes. Captures de l’ouverture de Matières et de la pause critique inspectées sur les deux formats.
+- Relecture éditoriale : fidélité au témoignage, critique formulée comme un regard personnel, chronologie actualisée et absence d’association avec une exposition nommée. Les deux anciennes formules et l’ancien paragraphe introductif sont retirés des pages actives.
+- `node tools/prepare-public-site.mjs`, `node tools/validate-journal.mjs` et `git diff --check` passent. Dix pages, 1382 références locales, 205 ressources d’en-tête et 758 fichiers dans le paquet ; la nouvelle feuille `artist-words.css` est incluse automatiquement. Les compositions d’œuvres et les données du catalogue restent inchangées.
+- Limite : formats simulés dans Chromium ; aucun déploiement public effectué.
+
+## 15 novembre 2026 — Finition technique et préparation publique
+
+- Source : `node tools/validate-portfolio.mjs`, `node tools/validate-journal.mjs`, `node tools/validate-publication.mjs` et les contrôles de syntaxe de `js/journey-home.js` et `js/films.js` passent. Dix pages, 1381 références locales, 501 sources responsive et neuf URL dans le sitemap. Le contrôle de publication vérifie titres et descriptions FR/EN, canoniques, règles d’indexation, données structurées, dimensions des images de partage dans les fichiers et 204 ressources locales d’en-tête.
+- Chromium, largeur mobile simulée de 390 pixels et mouvement réduit : les dix routes ont été parcourues sans erreur JavaScript, image cassée ni débordement horizontal. Titres, descriptions, langue Open Graph et nom accessible du logo vérifiés en français, en anglais puis après retour au français sur les dix pages.
+- Lecture normale sur mobile : l’accueil charge son fichier vidéo mobile de 1 848 689 octets ; le film du geste hors écran ne se télécharge pas automatiquement. L’index met le film d’accueil en pause et rend le focus à sa commande à la fermeture. Dans les carnets, un film visible en lecture automatique s’arrête à l’ouverture de l’index et reprend à sa fermeture ; une pause choisie par le visiteur reste conservée.
+- Économie de données simulée : aucune requête `.mp4` ni lecture automatique sur l’accueil et les carnets avant une action volontaire. Ces constats portent sur les requêtes et comportements observés ; ils ne constituent pas une mesure de vitesse sur réseau mobile réel.
+- Liens externes : réponses HTTP 200 obtenues pour OSOM et Instagram. Le lien de courrier existant vers `camrivera@protonmail.com` a été vérifié ; aucun message n’a été envoyé.
+- Livrable : les dix routes de `dist/` répondent en HTTP 200 et s’ouvrent dans Chromium mobile sans erreur JavaScript, ressource manquante ni débordement. Les chemins de sélection, outils, documentation, prototype et script de sélection répondent en HTTP 404 dans ce paquet. La construction intègre désormais le validateur de publication sur les fichiers effectivement copiés.
+- Limites : Chromium et formats simulés, sans appareil physique, sans score Lighthouse ni mesure de performance sur réseau réel. Aucun déploiement ; les aperçus sur les plateformes de partage, l’indexation et les en-têtes réellement servis en production ne sont pas encore vérifiés.
+
+## 14 novembre 2026 — Carnet du visiteur
+
+- Contrôles de source exécutés : syntaxe de `js/carnet.js` et `js/carnet-page.js`, validateurs portfolio et journal. Dix pages reliées, 1380 références locales, 501 sources responsive ; les 115 entrées et les 24 peintures et 26 encres publiées restent cohérentes. Les contrôles du journal vérifient notamment les commandes de mémorisation, leurs œuvres admissibles, les scripts du carnet et les accès sans JavaScript.
+- Relecture de l’implémentation : stockage limité aux identifiants ordonnés, message de repli quand le navigateur refuse l’écriture, filtrage des peintures et encres publiées lors de l’affichage, retrait réversible, impression et reprise après erreur de chargement du catalogue. Cette relecture ne remplace pas les essais d’interaction dans le navigateur.
+
+- Parcours navigateur vérifié dans des contextes isolés : retenir depuis la visionneuse et une traversée, retrouver les choix dans le carnet et dans la visionneuse de l’accueil ; ouverture du carnet depuis le menu de l’œuvre. Le premier ajout donne le focus au titre de l’œuvre ; choix d’ouverture, inversion, retrait et annulation conservent l’ordre attendu.
+- Rechargement et synchronisation entre deux onglets vérifiés. Bascule FR/EN appliquée aux commandes et au carnet. Aucun débordement horizontal à 320, 390, 768 et 1440 pixels ; captures de l’état vide, de l’accrochage et de la visionneuse sur téléphone inspectées. Zoom et navigation précédente/suivante vérifiés au clavier et au pointeur ; les œuvres retirées et photographies d’atelier n’affichent pas la commande de carnet.
+- Échec réseau simulé : les choix restent stockés, puis le bouton Réessayer recharge le carnet. Après chargement d’un catalogue valide, les références retirées ou inconnues sont écartées. Stockage refusé simulé : avertissement visible, choix limités à la page courante. Sans JavaScript, les trois images de départ et les liens restent accessibles et les commandes inactives sont masquées.
+- Média d’impression contrôlé : commandes masquées et œuvres protégées des coupures internes ; aucun travail d’impression envoyé. Les vérifications restent limitées à Chromium et aux formats mobiles simulés, sans appareil physique ni nouvelle publication.
+
+## 14 novembre 2026 — Trois traversées
+
+- Contrôles de source exécutés : `node tools/validate-journal.mjs` et `node --check js/traversees.js` passent. Le validateur compte neuf pages reliées sans script, 1329 références locales, 21 liens de compositions vers des œuvres publiées et trois traversées de douze étapes au total.
+- Les contrôles des traversées couvrent les identifiants des chemins et des étapes, leur ordre, les choix de navigation, les destinations, les œuvres conservées et la présence des étapes dans le HTML sans masquage initial. Les liens de retour vers les archives et le film utilisent leurs ancres existantes.
+- Relecture des points d’entrée : Abstrait 682 dans l’accueil rejoint `#matiere-1`, Abstrait 914 à la fin du journal rejoint `#matiere-3`, Abstrait 532 dans Matières rejoint `#matiere-4`. L’index commun et l’invitation du journal donnent accès aux trois chemins.
+
+- Contrôles dans Chromium : trois parcours mesurés à 320, 390, 768 et 1440 pixels, aucun débordement horizontal ni erreur JavaScript. Les douze images ont été chargées et décodées. Captures d’ouverture desktop/mobile, première peinture mobile et peinture panoramique desktop inspectées.
+- Navigation vérifiée : étapes successives, passage au parcours suivant, choix alternatif avec focus sur son titre, retour navigateur à l’étape précédente, liens des trois peintures vers leurs étapes 1, 3 et 4. Une œuvre s’ouvre dans la galerie, une page de carnet dans sa visionneuse, et le lien du film rejoint sa section existante.
+- Bascule FR/EN, index commun et préférence système de mouvement réduit vérifiés. Dans un contexte sans JavaScript, les trois parcours et leurs douze étapes restent visibles, les ancres fonctionnent et la barre interactive reste masquée.
+- Les deux validateurs, la syntaxe JavaScript et `git diff --check` passent. Empreintes inchangées pour les quatre fichiers de la galerie validée et la page des Caves. Limite : écrans simulés dans Chromium, sans essai sur téléphone physique ni publication distante.
+
+## 14 novembre 2026 — Remplacement de la peinture d’accueil par Abstrait 682
+
+Source, lien complet, légende et libellés vérifiés pour Abstrait 682. Captures à 1440 × 1000 et 390 × 844 inspectées ; original 1200 pixels chargé dans les deux cas, aucun débordement horizontal. Les validateurs portfolio et journal et `git diff --check` passent. Empreintes des quatre fichiers de galerie et des pages Journal, Matières, Caves identiques avant/après cette correction.
+
+## 14 novembre 2026 — Grandes peintures et retrait des fragments des Caves
+
+- Caves : page vérifiée identique octet pour octet à HEAD ; aucun lien, script ou style de fragments restant dans cette page. Capture mobile inspectée. Toutes les règles ajoutées propres aux Caves ont été supprimées des feuilles partagées.
+- Inspection visuelle des trois nouvelles compositions à 1440 × 1000 et 390 × 844. Quinze combinaisons mesurées : accueil, fin du journal, Matières, chacune à 320, 390, 768, 1440 et 1920 pixels. Images chargées, largeur entière, aucune erreur JavaScript ni débordement horizontal.
+- Chargement responsive vérifié : variantes 800 pixels sur mobile pour 675 et 914 ; original 1200 pixels pour le panoramique 532. Les trois cadrages montrent la source conservée, sans modification ni génération d’image.
+- Ouverture au clavier des trois œuvres vérifiée dans la collection : Abstrait 675, Abstrait 914, Abstrait 532. Contour de focus visible de 3 pixels. Titre de fin du journal traduit en anglais sans débordement, puis retour au français.
+- Les validateurs portfolio et journal passent, avec 16 compositions rattachées à leurs sources publiées. `git diff --check` passe. Empreintes SHA-256 des quatre fichiers de la galerie validée identiques avant/après cette passe.
+- Limites : vérifications dans Chromium avec dimensions mobiles simulées ; pas de téléphone physique ni de nouvelle publication.
+
+## 14 novembre 2026 — Fragments des œuvres dans le parcours
+
+- Inspection visuelle des sept pages modifiées dans Chromium, à 1440 × 1000 et 390 × 844. Les quatorze fragments ont aussi été chargés et mesurés à 320, 768 et 1440 pixels ; aucun débordement horizontal, aucune image manquante, aucune erreur JavaScript pendant ce parcours. Les liens derrière les photographies restent accessibles depuis leurs parties visibles, y compris le ruban des Traces à 320 pixels après défilement.
+- Ajustements issus des captures : fond opaque sous les titres inversés ; suppression des champs concurrents dans les seules ouvertures concernées ; suppression du défilement horizontal interne du contact ; ouverture des Caves raccourcie sur mobile.
+- Navigation réelle depuis Encre 954 au pointeur et Abstrait 978 au clavier : œuvres correspondantes ouvertes dans la visionneuse, collections Encres et Peintures correctes, compteurs 26 et 24. Focus visible testé sur le fragment du contact : contour de 3 pixels, découpe retirée, fragment au premier plan et aucun déplacement horizontal de la page.
+- Mouvement : dérive observée en mode normal ; aucune translation dans les 42 instances parcourues avec préférence système réduite. Le bouton du site supprime aussi l’offset ; le dialogue de navigation gèle le mouvement. Libellé anglais vérifié, retour au français effectué.
+- Vérifications source : `node --check js/art-fragments.js`, les deux validateurs du portfolio et du journal, et `git diff --check` passent. Les 14 liens sont rattachés à une œuvre publiée, à son original ou à une variante existante fidèle ; noms accessibles et absence d’ancres imbriquées vérifiés. Le nouveau contrôle de sources a également rejeté 11 cas volontairement invalides pendant sa revue.
+- Galerie validée conservée : empreintes identiques avant/après pour `oeuvres/index.html`, `css/journey-catalogue.css`, `js/collection.js` et `works.json`. Aucun média source modifié.
+- Limite : formats mobiles simulés dans Chromium ; pas d’essai sur téléphone physique, Safari ou Firefox. Aucune publication distante.
+
+## 14 novembre 2026 — Sélection appliquée et galeries repensées
+
+Le serveur local démarré par Camilo rend maintenant possible la vérification dans Chromium. Les limites d’aperçu mentionnées dans la première étape ci-dessous sont levées pour cette passe.
+
+- Sélection confirmée lue dans `.curation/selection.json` : retraits de 200, 667, 706, 265, 243 ; aucune étoile. Les cinq entrées portent `published:false`, les 115 entrées et tous les originaux sont conservés. Affichage : 24 peintures et 26 encres.
+- Vérification visuelle des captures desktop 1440×1000 et mobile 390×844, puis des commandes de la visionneuse mobile. Mesures des deux vues à 320, 390, 768, 1024 et 1440 pixels : aucun débordement horizontal. Accrochage mobile sur une colonne ; vue d’ensemble sur deux colonnes.
+- Interactions vérifiées dans le navigateur : filtres, ouverture des 24 peintures, compteurs, absence des cinq retraits, ordre de la visionneuse, langue FR/EN et compteurs conservés, vue mémorisée au rechargement, zoom, flèches, Échap, retour navigateur, retour du focus et déverrouillage du défilement.
+- Lien direct vers Abstrait 200 : message d’indisponibilité, aucune source image chargée. Erreur réseau simulée sur Abstrait 996 : message, bouton Réessayer, image récupérée après rétablissement.
+- Geste tactile simulé par événements pointerdown/pointerup : une seule navigation, pas de zoom accidentel ; aucun changement d’œuvre en mode zoom. Préférence mouvement réduit : zéro animation active et zéro copie de transition.
+- Menu secondaire : reste dans l’écran à 600 pixels ; premier Échap referme le menu, second Échap referme l’image. Menu des archives refermé après sélection. Visionneuse de l’accueil vérifiée sur Abstrait 996 avec transitions partagées et commandes compactes.
+- Contrôles de source : validateurs portfolio et journal, `node --check js/collection.js`, `git diff --check`. Les références statiques des œuvres retirées sont interdites par le validateur. Aucun média original modifié, aucune publication distante.
+- Limite : essais dans Chromium avec tailles et événements tactiles simulés ; aucun essai sur appareil iOS/Android physique.
+
+## 14 novembre 2026 — Planche de sélection des œuvres
+
+- Ajout isolé de `/selection/` : 29 peintures, 26 encres, choix exclusifs Retirer / En avant, filtres, recherche, deux tailles, dialogue d’inspection, annulation, récapitulatif et export JSON.
+- Contrôles exécutés : syntaxe JavaScript (source et fichier autonome), compilation Python, identifiants HTML uniques et correspondance avec les sélecteurs JS, ressources locales existantes, 55 œuvres intégrées, 165 images intégrées sans transformation dans le fichier autonome, absence de ressources externes nécessaires dans ce fichier, validateurs portfolio et journal, `git diff --check`.
+- Serveur : vérifications directes de la validation des choix, slugs permis, conflits et doublons, stockage atomique, contrôle Host/Origin et refus d’accès aux fichiers cachés. Le démarrage réseau a été refusé par le sandbox ; aucune vérification HTTP réelle effectuée.
+- Revue indépendante du code : corrigé la confirmation/export sans serveur, les liens directs vers les index, le retour du focus quand un filtre devient vide, le retour au début après changement de catégorie et la conservation des choix locaux non synchronisés après une requête plus ancienne.
+- Limite : l’ouverture de fichiers locaux est interdite par la politique du navigateur d’aperçu. Aucune capture ni validation visuelle desktop/mobile et aucun test d’interaction dans un navigateur n’ont pu être réalisés. Les adaptations responsive et les commandes doivent encore être examinées dans le navigateur de Camilo.
+- Catalogue, accueil, transitions existantes et originaux inchangés. Aucune publication, suppression ou sélection faite à la place de Camilo.
+- Pour poursuivre : récupérer `camilo-rivera-selection.json` exporté par Camilo, ou lire `.curation/selection.json` s’il a lancé le serveur local. Construire le nouvel accrochage à partir des choix confirmés.
+
 # Vérification de la refonte
 
 ## 2 octobre 2026 — La goutte, la page de confidentialité et le crédit
