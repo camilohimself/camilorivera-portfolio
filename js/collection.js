@@ -11,6 +11,7 @@
   const status = document.getElementById('collection-status');
   const collectionTitle = document.getElementById('collection-title');
   const more = document.getElementById('collection-more');
+  const toolbar = collection.querySelector('.collection-toolbar, .collection-filters');
   const artworkImage = document.getElementById('artwork-image');
   const artworkTitle = document.getElementById('artwork-title');
   const artworkDetail = document.getElementById('artwork-detail');
@@ -207,7 +208,8 @@
     const source = sourceFor(category);
     const list = itemsFor(category);
     const shown = Math.min(visibleCount, list.length);
-    const renderKey = `${lang()}:${category}:${galleryView}:${shown}:${list.length}`;
+    const renderKey = `${lang()}:${category}:${galleryView}:${list.length}`;
+    const sameGrid = renderKey === gridRenderKey;
     // A filter keeps the cards on screen, with their title and count, until the first images of the new
     // ones are decoded (js/motion.js). The pressed button answers at once.
     const motion = window.CamiloMotion;
@@ -226,7 +228,7 @@
     setLabel(more, text().more);
     collectionRetry.textContent = text().retry;
     collectionRetry.hidden = source.status !== 'error';
-    more.hidden = source.status !== 'ready' || shown >= list.length;
+    more.hidden = waiting || source.status !== 'ready' || shown >= list.length;
     grid.setAttribute('aria-busy', String(source.status === 'loading' || waiting));
     grid.dataset.view = galleryView;
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.galleryView === galleryView)));
@@ -244,7 +246,7 @@
     });
 
     // Leave static direct links available if the data service cannot respond.
-    if (source.status !== 'ready' || gridRenderKey === renderKey) {
+    if (source.status !== 'ready' || (sameGrid && grid.childElementCount === shown)) {
       if (pendingKey) { pendingKey = ''; gridToken++; } // The grid on screen is the answer: stop waiting.
       return;
     }
@@ -252,7 +254,9 @@
     pendingKey = waiting ? renderKey : '';
     const token = ++gridToken;
     const fragment = document.createDocumentFragment();
-    for (const [index, item] of list.slice(0, shown).entries()) {
+    const start = sameGrid && shown > grid.childElementCount ? grid.childElementCount : 0;
+    for (let index = start; index < shown; index++) {
+      const item = list[index];
       const card = document.createElement('a');
       card.className = 'collection-card';
       card.href = imagePath(item);
@@ -267,6 +271,9 @@
       image.alt = label(item);
       image.loading = index < 2 ? 'eager' : 'lazy';
       image.decoding = 'async';
+      if (inline && galleryView === 'exhibition' && dimensions?.[0] && dimensions[1]) {
+        image.style.aspectRatio = `auto ${dimensions[0]} / ${dimensions[1]}`;
+      }
       image.sizes = inline
         ? galleryView === 'overview'
           ? '(max-width: 600px) 42vw, (max-width: 1000px) 28vw, 22vw'
@@ -311,10 +318,12 @@
     const shownCategory = category;
     const place = () => {
       if (token !== gridToken) return; // A later filter, batch or language won.
-      grid.replaceChildren(fragment);
+      if (start) grid.append(fragment);
+      else grid.replaceChildren(fragment);
       gridRenderKey = renderKey;
       gridCategory = shownCategory;
       pendingKey = '';
+      more.hidden = shown >= list.length;
       announce();
       grid.setAttribute('aria-busy', 'false');
     };
@@ -481,7 +490,7 @@
 
   function restoreFocus(closedCollection, closedRoute) {
     // Native dialog restoration cannot focus a card that was replaced by a new
-    // batch, translation or filter render. Resolve its identity again instead.
+    // translation or filter render. Resolve its identity again instead.
     requestAnimationFrame(() => {
       if (artwork.open) return;
       const available = element => element?.isConnected && element !== document.body
@@ -697,10 +706,18 @@
 
   filters.forEach(button => button.addEventListener('click', () => openCollection(button.dataset.filter)));
   more.addEventListener('click', () => {
-    const previousCount = Math.min(visibleCount, itemsFor(category).length);
-    visibleCount += batchSize;
+    if (more.hidden) return;
+    const previousCount = grid.childElementCount;
+    visibleCount = previousCount + batchSize;
     renderCollection();
-    grid.children[previousCount]?.focus({ preventScroll: true });
+    const firstNew = grid.children[previousCount];
+    if (!firstNew) return;
+    firstNew.focus({ preventScroll: true });
+    const scrollArea = inline ? window : collection;
+    scrollArea.scrollBy({
+      top: firstNew.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom - 12,
+      behavior: 'instant'
+    });
   });
   document.getElementById('collection-close')?.addEventListener('click', closeTop);
   document.getElementById('artwork-close').addEventListener('click', closeTop);
