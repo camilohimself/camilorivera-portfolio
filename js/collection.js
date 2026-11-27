@@ -74,6 +74,7 @@
   let activeItems = [];
   let scrollLock = null;
   let historyPending = false;
+  let pendingReading = null;
   let gridRenderKey = ''; // The grid on screen.
   let gridCategory = 'all'; // The static cards of the page belong to the full collection.
   let pendingKey = ''; // A grid waiting for its first images.
@@ -248,6 +249,7 @@
     // Leave static direct links available if the data service cannot respond.
     if (source.status !== 'ready' || (sameGrid && grid.childElementCount === shown)) {
       if (pendingKey) { pendingKey = ''; gridToken++; } // The grid on screen is the answer: stop waiting.
+      if (source.status === 'ready') restoreReading();
       return;
     }
     if (pendingKey === renderKey) return;
@@ -326,6 +328,7 @@
       more.hidden = shown >= list.length;
       announce();
       grid.setAttribute('aria-busy', 'false');
+      restoreReading();
     };
     if (!waiting) { place(); return; }
     const images = [...fragment.querySelectorAll('img')];
@@ -488,6 +491,41 @@
     category = selected;
   }
 
+  function rememberReading() {
+    if (!inline || artwork.open || readRoute() || pendingReading || category !== gridCategory
+      || category !== (queryCategory() || 'all') || grid.getAttribute('aria-busy') !== 'false') return;
+    const bar = toolbar.getBoundingClientRect();
+    const card = bar.top <= 0 && [...grid.children].find(item => {
+      const rect = item.getBoundingClientRect();
+      return rect.bottom > bar.bottom && rect.top < innerHeight;
+    });
+    const reading = { category, count: grid.childElementCount, y: window.scrollY };
+    if (card) {
+      reading.id = card.dataset.piece || card.dataset.memory;
+      reading.offset = card.getBoundingClientRect().top - bar.bottom;
+    }
+    history.replaceState({ ...currentState(), [stateKey]: { ...overlayState(), reading } }, '');
+  }
+
+  function restoreReading() {
+    const reading = pendingReading;
+    if (!reading || reading.category !== gridCategory) return;
+    // Native history traversal may still scroll after popstate. Align only once the matching cards are in place.
+    requestAnimationFrame(() => {
+      if (pendingReading !== reading) return;
+      pendingReading = null;
+      const card = reading.id && [...grid.children].find(item => (item.dataset.piece || item.dataset.memory) === reading.id);
+      window.scrollTo({ top: reading.y, behavior: 'instant' });
+      if (card) {
+        window.scrollBy({
+          top: card.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom - reading.offset,
+          behavior: 'instant'
+        });
+        card.focus({ preventScroll: true });
+      }
+    });
+  }
+
   function restoreFocus(closedCollection, closedRoute) {
     // Native dialog restoration cannot focus a card that was replaced by a new
     // translation or filter render. Resolve its identity again instead.
@@ -524,6 +562,7 @@
     const fromQuery = queryCategory();
     if (inline) {
       selectCategory(fromQuery || (route?.kind === 'memories' ? 'memories' : 'all'));
+      if (pendingReading?.category === category) visibleCount = pendingReading.count;
       renderCollection();
     }
     if (route) {
@@ -567,6 +606,8 @@
   }
 
   function openCollection(selected = 'all', opener = null) {
+    rememberReading();
+    pendingReading = null;
     if (!inline && !collection.open) collectionReturn = opener || document.activeElement;
     const normalized = categories.includes(selected) ? selected : 'all';
     if (category !== normalized || !collectionVisible()) visibleCount = batchSize;
@@ -593,6 +634,8 @@
   }
 
   function openArtwork(route, opener = null) {
+    rememberReading();
+    pendingReading = null;
     if (!artwork.open) artworkReturn = { node: opener || document.activeElement, route };
     const state = overlayState();
     const url = new URL(location.href);
@@ -704,7 +747,10 @@
     return Promise.all(pending);
   }
 
-  filters.forEach(button => button.addEventListener('click', () => openCollection(button.dataset.filter)));
+  filters.forEach(button => button.addEventListener('click', () => {
+    if (button.dataset.filter === category) { closeMenu(archiveMenu); return; }
+    openCollection(button.dataset.filter);
+  }));
   more.addEventListener('click', () => {
     if (more.hidden) return;
     const previousCount = grid.childElementCount;
@@ -718,6 +764,7 @@
       top: firstNew.getBoundingClientRect().top - toolbar.getBoundingClientRect().bottom - 12,
       behavior: 'instant'
     });
+    rememberReading();
   });
   document.getElementById('collection-close')?.addEventListener('click', closeTop);
   document.getElementById('artwork-close').addEventListener('click', closeTop);
@@ -834,8 +881,20 @@
   });
   window.addEventListener('popstate', () => {
     historyPending = false;
+    pendingReading = inline && !artwork.open && !readRoute() ? overlayState()?.reading : null;
     dropSync();
   });
+  if (inline) {
+    if ('onscrollend' in window) window.addEventListener('scrollend', rememberReading);
+    else {
+      let scrollTimer;
+      window.addEventListener('scroll', () => {
+        clearTimeout(scrollTimer);
+        scrollTimer = setTimeout(rememberReading, 180);
+      }, { passive: true });
+    }
+    window.addEventListener('pagehide', rememberReading);
+  }
   window.addEventListener('hashchange', () => dropSync());
   const refreshLanguage = () => { renderCollection(); renderArtwork(); };
   window.addEventListener('crlanguage', refreshLanguage);
@@ -847,6 +906,7 @@
   artworkTitle.setAttribute('aria-live', 'polite');
   artworkTitle.setAttribute('aria-atomic', 'true');
   category = queryCategory() || (readRoute()?.kind === 'memories' ? 'memories' : 'all');
+  if (inline && !readRoute()) pendingReading = overlayState()?.reading;
   window.crCollection.ready = loadData();
   syncLocation();
 })();

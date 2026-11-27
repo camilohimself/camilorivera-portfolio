@@ -737,6 +737,14 @@
   .journey-journal .reserve-inventory-heading h2 { font-size: clamp(54px, 13vw, 88px); }
   .reserve-inventory-heading .journal-prose { margin-top: 25px; max-width: 290px; }
   .reserve-toolbar { margin-bottom: 45px; padding-block: 9px 12px; }
+  .journey-journal .reserve-toolbar:has(.reserve-filter-step:not([hidden])) {
+    display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: start; column-gap: 4px;
+  }
+  .reserve-filter-step:not([hidden]) {
+    display: grid; place-items: center; min-height: 44px; border-inline-start: 1px solid var(--dark-line);
+  }
+  .reserve-filter-step.at-end svg { transform: rotate(180deg); }
+  .reserve-toolbar .reserve-status { grid-column: 1 / -1; }
   .journey-journal .reserve-filters { flex-wrap: nowrap; overflow-x: auto; gap: 3px; padding-bottom: 7px; scrollbar-color: var(--dark-line) var(--black); }
   .reserve-filter { flex: 0 0 auto; padding-inline: 12px; gap: 8px; font-size: 10px; }
   .reserve-status { font-size: 9px; margin-top: 6px; }

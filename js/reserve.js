@@ -8,6 +8,33 @@
   const more = document.querySelector('.reserve-more');
   const status = document.querySelector('.reserve-status');
   if (!items.length || !toolbar || !more) return;
+  const row = toolbar.querySelector('.reserve-filters');
+  row.id = 'reserve-filters';
+  const step = document.createElement('button');
+  step.type = 'button';
+  step.className = 'reserve-filter-step';
+  step.setAttribute('aria-controls', row.id);
+  step.hidden = true;
+  step.innerHTML = '<svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-east"/></svg>';
+  row.after(step);
+  function syncFilterStep() {
+    step.hidden = getComputedStyle(row).overflowX !== 'auto' || row.scrollWidth <= toolbar.clientWidth + 1;
+    const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 1;
+    step.classList.toggle('at-end', atEnd);
+    const en = root.lang === 'en';
+    step.setAttribute('aria-label', atEnd
+      ? (en ? 'Show the first filters' : 'Voir les premiers filtres')
+      : (en ? 'Show the next filters' : 'Voir les filtres suivants'));
+  }
+  step.addEventListener('click', event => {
+    const backwards = step.classList.contains('at-end');
+    row.scrollTo({ left: backwards ? 0 : row.scrollWidth, behavior: 'instant' });
+    if (!event.detail) (backwards ? filters[0] : filters[filters.length - 1]).focus({ preventScroll: true });
+    syncFilterStep();
+  });
+  row.addEventListener('scroll', syncFilterStep, { passive: true });
+  new ResizeObserver(syncFilterStep).observe(toolbar);
+  document.fonts.ready.then(syncFilterStep);
   const allowed = new Set(filters.map(button => button.dataset.regard));
   let kind = new URL(location.href).searchParams.get('regard') || 'all';
   if (!allowed.has(kind)) kind = 'all';
@@ -34,6 +61,7 @@
     more.hidden = selected.length <= limit;
     const count = Math.min(limit, selected.length);
     status.textContent = root.lang === 'en' ? `${count} of ${selected.length} fragments` : `${count} fragments sur ${selected.length}`;
+    syncFilterStep();
   }
   filters.forEach(button => button.addEventListener('click', () => {
     if (button.dataset.regard === kind) return;

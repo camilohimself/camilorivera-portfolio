@@ -85,6 +85,25 @@ html.motion-reduced::view-transition-group(privacy-drop), :root[data-drop="fade"
   .privacy-drop-pill { font-size: 13.5px; }
 }
 
+@media (max-width: 380px), (max-height: 600px) {
+  .privacy-drop-body { padding: 16px 16px 6px; }
+  .privacy-drop h2.privacy-drop-title { max-width: none; margin-bottom: 6px; font-size: 24px; }
+  .privacy-drop .privacy-drop-text { max-width: none; line-height: 1.4; }
+  .privacy-drop-more { margin-top: 0; }
+  .privacy-drop-actions { padding-top: 4px; }
+}
+@media (max-height: 600px) {
+  .privacy-drop.is-open { display: flex; flex-direction: column; max-height: calc(100svh - var(--drop-bottom) - 12px); }
+  .privacy-drop.is-open .privacy-drop-body { display: flex; flex-direction: column; min-height: 0; }
+  .privacy-drop.is-open .privacy-drop-body > :not(.privacy-drop-detail),
+  .privacy-drop.is-open .privacy-drop-actions { flex-shrink: 0; }
+  .privacy-drop.is-open .privacy-drop-detail { min-height: 0; }
+  .privacy-drop.is-open .privacy-drop-detail-inner { max-height: none; }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  .privacy-drop { width: min(520px, calc(100% - 40px)); left: auto; }
+}
+
 /* La page de confidentialité : une fiche, comme le cartel d'une œuvre. */
 .privacy-sheet { max-width: 1180px; margin: 0 auto; padding: 168px var(--gutter, 32px) 40px; }
 .privacy-sheet h1 { margin: 0 0 30px; font-family: DM, "DM Sans", Arial, sans-serif; font-weight: 400; font-size: clamp(54px, 10.5vw, 156px); line-height: .86; letter-spacing: -.065em; }
@@ -109,4 +128,7 @@ html.motion-reduced::view-transition-group(privacy-drop), :root[data-drop="fade"
   .privacy-sheet { padding-top: 128px; }
   .privacy-lead { margin-bottom: 52px; }
   .privacy-row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0 24px; }
+}
+@media (max-width: 385px) {
+  .privacy-sheet h1 { font-size: 14vw; }
 }

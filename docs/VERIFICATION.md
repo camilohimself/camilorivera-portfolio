@@ -1,3 +1,12 @@
+## 27 novembre 2026 — Parcours mobile dans les galeries
+
+- Dans « Peintures », afficher les 24 œuvres, puis toucher de nouveau le filtre actif. « Abstrait 925 » reste à 114 px du haut à 320 × 568 et 390 × 844 px. Afficher les 35 encres, puis utiliser Retour et Avancer. Les deux compteurs et les deux positions sont restaurés, en accrochage et en vue d’ensemble. Même contrôle en paysage à 844 × 390 px et au clavier à 1 440 × 900 px.
+- À 390 × 844 px, recharger la page, ouvrir « Abstrait 925 », balayer vers « Abstrait 165 », agrandir et fermer. Le focus revient à « Abstrait 925 » à 114 px, avec et sans réduction des animations. La collection ouverte depuis l’accueil affiche aussi les 35 encres dans sa fenêtre.
+- Sur une première visite à 320 × 568 px, « Vue d’ensemble » reste accessible au-dessus du panneau de confidentialité. À 844 × 390 px, son détail offre 160 px de lecture en français et en anglais, avec les deux choix à l’écran et le lien de confidentialité accessible en fin de liste. Le titre français de la page de confidentialité tient dans 320 px.
+- Dans la réserve à 320 px, afficher les derniers filtres et sélectionner « À côté » donne « 7 fragments sur 7 ». Le dernier filtre est également accessible par tabulation. La commande de défilement disparaît quand tous les filtres tiennent dans la barre.
+
+Essais locaux dans Chromium avec émulation tactile. La recette sur iPhone et Android physiques reste à effectuer.
+
 ## Paroles de Camilo — Vérification des fragments
 
 - Accueil, Matières et Traces parcourus en français et en anglais à 390 et 1440 pixels dans Chromium, avec mouvement réduit : aucune erreur JavaScript, aucun débordement horizontal et aucun texte ajouté hors écran. Le retour au français restaure les textes. Captures de l’ouverture de Matières et de la pause critique inspectées sur les deux formats.
