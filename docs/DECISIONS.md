@@ -1,3 +1,15 @@
+## 28 novembre 2026 — Plume déliée sur le portrait bleu
+
+Camilo a choisi le tracé lié de « Plume déliée » pour le titre de l’accueil, puis a demandé une encre noire. Les pleins sont renforcés, les liaisons gardent leur finesse et le dernier « a » se prolonge. Le dessin est intégré au titre en trois parties pour que le « o » manuscrit ouvre lui-même le passage dans le portrait au défilement. Le lettrage reste fixe en mouvement réduit.
+
+Après avoir vu le fondu entre le portrait et « Ce qui reste », Camilo a choisi une coupe franche soulignée d’un trait horizontal fixe d’un pixel. À l’entrée des séquences sombres « Le geste », « Carnets » et « Traces », un filet se dessine au défilement et reste fixe en mouvement réduit. Une coupe droite ouvre sur « La mémoire ».
+
+## 27 novembre 2026 — Deux films dans le parcours d’accueil
+
+Le profil aux cheveux bleus ouvre le parcours. Le recadrage retire les bandes noires de la capture et laisse au dessin toute la hauteur disponible. Le point de cadrage privilégie le visage à droite, sous la signature de Camilo.
+
+*Espace intérieur* accompagne désormais le passage de la toile au code dans « Derrière les œuvres ». La peinture et la photographie gardent leur place dans le récit avant cette seconde projection. Une vignette fixe ouvre le film à la demande. Deux films enchaînés dans l’entrée auraient retardé l’accès aux peintures et alourdi le chargement sur téléphone.
+
 ## Paroles de Camilo — Intention, recherche et regard
 
 - Répartir la réflexion donnée par Camilo en six fragments éditoriaux : rencontre du cœur et de l’intellect et premier tube d’huile à l’accueil ; vérité, recherche et critique de l’ambiance d’exposition dans Matières ; rencontres avec les peintres dans Traces. Les formulations sont resserrées à partir de son témoignage, avec une traduction anglaise, sans les présenter comme des citations verbatim.

@@ -77,7 +77,7 @@ Les valeurs inconnues du catalogue restent vides. Les œuvres ouvertes sont mont
 
 L’accueil alterne six temps, dans un défilement vertical natif :
 
-1. `#entree` : le film d’espace intérieur remplit l’écran sans voile dégradé. Le nom se compose en noir et blanc au-dessus de l’image ; des ouvertures fines dans les lettres laissent le film les traverser. Au défilement, le « o » de Camilo s’agrandit jusqu’à devenir un passage, puis une coulure blanche ouvre sur les œuvres. Le bouton « Voir les œuvres » conduit directement à la sélection.
+1. `#entree` ouvre sur le portrait aux cheveux bleus. Le lettrage manuscrit est noir. Au défilement, le « o » de Camilo s’agrandit. Un trait horizontal d’un pixel sépare le film des œuvres. Le bouton « Voir les œuvres » conduit directement à la sélection.
 2. `#oeuvres` : cinq œuvres dans une composition plus calme, avec « Abstrait 996 » en premier, puis quatre peintures et encres.
 3. `#geste` : le film original du geste à l’encre et la parole de Camilo relient les œuvres à leur fabrication.
 4. `#memoire` : six fragments de mémoire, accompagnés des liens vers les chapitres correspondants. Les portes du journal sont intégrées à ce passage, sans seconde galerie des mêmes images.
@@ -106,7 +106,7 @@ Les titres et compositions que `main` avait réécrits pour sa version « rêver
 - `journal/` : sept pages reliées, avec leurs textes, images et films.
 - `css/journey.css`, `journey-space.css`, `journey-site.css` : langage visuel commun et accueil.
 - `css/journey-homepage.css` : séquence de l’accueil, scène d’entrée immersive, œuvres posées et souvenirs reliés aux chapitres.
-- `css/hero-immersion.css` : scène du nom, passage au défilement, coulure blanche et présentation adaptée au mouvement réduit.
+- `css/hero-immersion.css` gère le lettrage, le trait de séparation avec les œuvres et la présentation adaptée au mouvement réduit.
 - `css/journey-journal.css`, `journey-catalogue.css` : compositions des chapitres, collection et visionneuses.
 - `css/traversees.css`, `css/traverse-links.css` : compositions des traversées et passages depuis les grandes peintures et le journal.
 - `css/carnet.css`, `css/carnet-controls.css` : carnet du visiteur, impression et commandes de mémorisation partagées.
@@ -145,13 +145,15 @@ Les préférences FR/EN et de mouvement sont mémorisées localement (`cr-langua
 
 Chaque page s’ouvre dans une goutte née au point du clic et se referme vers lui au retour ; l’index, les visionneuses et la collection de l’accueil font de même depuis leur bouton. Pour passer ce point d’une page à l’autre, `js/drop.js` écrit au départ une seule clé de session, `cr-drop` (position relative du geste, heure, sens), et la supprime à l’arrivée ; le point d’ouverture d’une page reste ensuite attaché à son entrée d’historique. Sans API Navigation (Safari 18.2 à 26.1), il est gardé dans une seconde clé de session, `cr-drop-pages` (adresse et point de chaque page, douze pages au plus), et le sens d’un retour ou d’une avance suit l’ordre des chapitres, comme pour un lien. En mouvement réduit, un fondu de 180 ms remplace la goutte. Détails dans `docs/DECISIONS.md`. Les champs liquides se stabilisent au repos et s’arrêtent hors écran, dans un onglet masqué ou derrière une fenêtre. Le défilement reste natif.
 
-L’entrée reste temporairement ancrée à l’écran pendant le passage à travers le nom ; avancer ou remonter dans la page fait évoluer la même composition. Le monogramme `cr.`, les commandes du film et l’accès aux œuvres restent disponibles. Le nom dessiné sur canvas complète un véritable titre `h1`, conservé pour l’accessibilité et comme repli si le rendu n’est pas disponible. Le calque transparent révèle la vidéo existante sans second lecteur ni second décodage. En mouvement réduit, l’entrée occupe un seul écran et la transformation liée au défilement disparaît. Ce travail concerne uniquement l’entrée de l’accueil : ordre des sections, catalogue et photographies de souvenirs restent inchangés.
+Le titre `h1` contient le nom « Camilo Rivera » et son lettrage vectoriel « Plume déliée ». Le dessin apparaît dès le premier affichage, y compris sans JavaScript. Au défilement, le « o » du prénom s’agrandit autour de son ouverture et le papier s’efface sur le portrait. Remonter le parcours ramène le lettrage à sa position initiale. Le film, le nom et l’accès aux œuvres restent disponibles en mouvement réduit, avec un titre fixe.
 
-Les films se lancent sans son lorsqu’ils entrent dans l’écran. Le film d’espace intérieur occupe tout le fond du premier écran et démarre à l’arrivée : un clic sur la vidéo ou sa commande permet de le mettre en pause et de le relancer. Une pause volontaire est conservée pendant la visite, même après un aller-retour dans la page. En mouvement réduit ou économie de données, la lecture attend un geste volontaire.
+Le profil aux cheveux bleus occupe le fond du premier écran. Le film démarre sans son. Un clic sur l’image ou sur sa commande permet de le mettre en pause et de le relancer. Une pause volontaire est conservée pendant la visite. En mouvement réduit ou en économie de données, seule l’affiche s’ouvre à l’arrivée.
 
 L’ouverture de l’index met les films en pause, y compris ceux des carnets ; sa fermeture reprend seulement une lecture qui reste autorisée par la visibilité et les préférences du visiteur. Une pause volontaire reste respectée. L’affiche du film d’accueil est préchargée pour le premier écran ; les fichiers vidéo sont affectés à la demande.
 
-La vidéo d’entrée dispose de deux fichiers adaptés à l’écran : `videos/espace-interieur-desktop.mp4` (740 × 1000 pixels, 3 800 047 octets) et `videos/espace-interieur-mobile.mp4` (540 × 730 pixels, 1 848 689 octets). La source est affectée à la première lecture. Ces versions conservent les 313 images à 24 images par seconde, les 13,041667 secondes et la piste audio du fichier fourni ; le lecteur impose le silence. Les originaux restent inchangés.
+Les deux versions H.264 de la vidéo d’entrée gardent la piste audio et le dessin au format portrait. `videos/profil-bleu-mobile.mp4` pèse 823 209 octets pour 520 × 702 pixels. `videos/profil-bleu-desktop.mp4` pèse 2 287 956 octets pour 960 × 1298 pixels. Le premier lancement choisit un seul fichier selon l’écran et la connexion.
+
+Dans « Derrière les œuvres », la vignette d’*Espace intérieur* ouvre le film de 13 secondes dans un lecteur avec commandes natives. Le MP4 correspondant à l’écran est chargé à la demande. La fermeture rend le focus à la vignette. Sans JavaScript, son lien ouvre directement la version mobile.
 
 Les commandes de contact ouvrent un courrier avec la référence sans l’envoyer. Les liens des images et des chapitres restent utilisables sans JavaScript ; les fonds CSS remplacent WebGL si nécessaire.
 

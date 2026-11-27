@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <style>@view-transition{navigation:auto}</style>
   <script>
-    if ('IntersectionObserver' in window && 'ResizeObserver' in window && 'Path2D' in window) document.documentElement.classList.add('hero-immersion-enabled');
+    if ('IntersectionObserver' in window && 'ResizeObserver' in window) document.documentElement.classList.add('hero-immersion-enabled');
     try { if ((localStorage.getItem('cr-motion') || localStorage.getItem('v01-motion')) === 'reduced') document.documentElement.classList.add('motion-reduced'); } catch {}
   </script>
   <meta name="theme-color" content="#f7f7f2">
@@ -33,18 +33,17 @@
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" as="image" href="images/journal/espace-interieur-poster.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero/profil-bleu-poster.webp" fetchpriority="high">
   <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/cormorant-garamond-300-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="expect" href="#first-frame" blocking="render">
   <script src="js/drop.js?v=464ed7ca2f"></script>
   <script src="js/privacy-drop.js?v=12ebb8c539"></script>
-  <link rel="stylesheet" href="css/journey.css?v=a0485c8af6">
-  <link rel="stylesheet" href="css/journey-space.css?v=193ef75efe">
-  <link rel="stylesheet" href="css/journey-site.css?v=ada9abd395">
+  <link rel="stylesheet" href="css/journey.css?v=d257f0f0d9">
+  <link rel="stylesheet" href="css/journey-space.css?v=12bc731be1">
+  <link rel="stylesheet" href="css/journey-site.css?v=37d04ab072">
   <link rel="stylesheet" href="css/journey-catalogue.css?v=1ce8dbfe71">
-  <link rel="stylesheet" href="css/journey-homepage.css?v=1f559553c6">
-  <link rel="stylesheet" href="css/hero-immersion.css?v=faf170157b">
+  <link rel="stylesheet" href="css/journey-homepage.css?v=3a5a15f3ba">
+  <link rel="stylesheet" href="css/hero-immersion.css?v=e96e36b5fa">
   <link rel="stylesheet" href="css/motion.css?v=55525c3b43">
   <link rel="stylesheet" href="css/viewer-motion.css?v=4e1eeb22b0">
   <script src="js/motion.js?v=4172a312f4" defer></script>
@@ -54,8 +53,8 @@
   <script src="js/viewer-motion.js?v=b2ec31bb6a" defer></script>
   <script src="js/carnet.js?v=c8f11db527" defer></script>
   <script src="js/collection.js?v=78d03db678" defer></script>
-  <script src="js/journey-home.js?v=6f05f46e8f" defer></script>
-  <script src="js/hero-immersion.js?v=487fe6ab6a" defer></script>
+  <script src="js/journey-home.js?v=1f762f92ef" defer></script>
+  <script src="js/hero-immersion.js?v=5ffdb65a57" defer></script>
   <script src="js/chromatic.js?v=15233c716a" defer></script>
   <link rel="stylesheet" href="css/art-fragments.css?v=b76a2a5099">
   <link rel="stylesheet" href="css/fragments-home-cover.css?v=a808f263a6">
@@ -101,20 +100,51 @@
       <span id="mouvement" class="route-anchor" aria-hidden="true"></span>
       <div class="hero-scene">
       <div class="film-portal">
-        <video id="inner-film" playsinline muted loop preload="none" poster="images/journal/espace-interieur-poster.webp" width="740" height="1000" aria-label="Figures dessinées et oiseau violet en mouvement" data-label-en="Drawn figures and a purple bird in motion" data-mobile-src="videos/espace-interieur-mobile.mp4" data-desktop-src="videos/espace-interieur-desktop.mp4"></video>
+        <video id="inner-film" playsinline muted loop preload="none" poster="images/hero/profil-bleu-poster.webp" width="960" height="1298" aria-label="Un profil aux cheveux bleus prend vie sur le papier" data-label-en="A blue-haired profile comes to life on paper" data-mobile-src="videos/profil-bleu-mobile.mp4" data-desktop-src="videos/profil-bleu-desktop.mp4"></video>
         <button id="film-surface-toggle" class="film-surface-toggle" type="button" aria-controls="inner-film" aria-label="Lire le film"></button>
-        <span class="film-mark" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-south-west"/></svg> 00:13</span>
       </div>
-      <canvas id="hero-name-canvas" aria-hidden="true"></canvas>
       <div class="entrance-meta"><span data-en="Painting · Ink · Fragments of life">Peinture · Encre · Fragments de vie</span><span data-en="Bramois, Switzerland">Bramois, Suisse</span></div>
-      <div class="hero-copy hero-film-name"><p class="small-label" data-en="An ongoing self-portrait">Un autoportrait en cours</p><h1 id="name" aria-label="Camilo Rivera"><span class="hero-first-name"><span id="hero-camil">Camil</span><span id="hero-o">o</span></span><em id="hero-rivera">Rivera</em></h1><p class="hero-thought" data-en="Painting. Keeping traces.">Peindre. Garder des traces.</p></div>
-      <svg class="hero-wash" viewBox="0 0 1440 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170C120 170 96 335 218 318C352 298 314 76 472 92C620 109 567 239 717 218C887 194 831 18 992 38C1151 55 1087 260 1253 230C1356 212 1370 82 1440 70V1000H0Z"/></svg>
+      <div class="hero-copy hero-film-name">
+        <p class="small-label" data-en="An ongoing self-portrait">Un autoportrait en cours</p>
+        <h1 id="name">
+          <span class="visually-hidden">Camilo Rivera</span>
+          <svg id="hero-lettering" viewBox="0 0 342 246" aria-hidden="true" focusable="false">
+            <g id="hero-camil">
+              <path d="M93.2 36.1c1.9-2.9 3.6-5.6 4.6-9c.7-2.5 .9-4.9 .8-7.5c-.3-1.6-.7-3-1.3-4.5c-5.7-9.7-18.2-9.1-27.5-5.7c-10.5 4.4-20.6 11.9-28.8 19.8c-3.7 3.9-7.1 8.1-10.4 12.4c-4.8 6-9.5 12-13.3 18.8c-4.1 8-7.1 16.5-9.7 25.1c-2.8 11.1-2.5 23.4 5.6 32.2c1.8 1.6 3.6 2.8 5.7 3.9c3 1.1 5.8 1.6 8.9 1.8c3.9 .4 7.5 0 11.2-.9c11.8-3.2 22-10 31.1-18c5.2-4.7 10-9.6 14.1-15.4L83.8 88.9c-7.8 8.2-15.8 15.9-25.1 22.4c-4.7 3.1-9.4 5.7-14.7 7.7c-8.6 2.9-19.7 3.4-26.8-3.2c-1.2-1.4-2.2-2.8-3.1-4.5c-2-5-1.9-10-1.5-15.3c.5-6.1 1.5-12 3.2-17.9c2.1-5.8 5.1-11.1 8.2-16.5c2.9-5.2 5.8-10.3 9.3-15.1c3.6-4.8 7.7-9 11.9-13.2c4.4-4.4 8.7-8.8 13.7-12.7c4.9-3.4 10-6.1 15.6-8.2c6.9-2.3 15.4-4 20.7 2.3c.8 1.2 1.2 2.3 1.7 3.6c.2 1.6 .3 3.1 .2 4.7c-.7 4.5-2.4 8.8-4.3 12.9Z"/>
+              <path d="M107.2 82.8c-1.1-1.6-.5-.8-1.7-2.2c-1.2-1-2.4-1.7-3.8-2.4c-4.9-1-9.3 1.3-13.3 4.1c-7.1 5.4-12.1 11.8-15.4 20.2c-1.4 4.3-2.5 8.7-.8 13.1c1.2 1.7 .5 .9 2 2.2c5 2.3 9.8-.7 13.7-3.7c2.1-1.8 4.1-3.6 6-5.6c7.6-8.9 12.7-19.5 17.1-30.2c-3.3-1.7-2-1.9-3.8-1.4c-1.2 3.8-2.4 7.5-3.8 11.3c-2.7 6.9-6 13.7-7 21.1c-.1 2.3-.1 1.2 .2 3.4c.7 2.2 .2 1.2 1.6 3.1c0 0 1.5 .9 1.5 .9c4.8 .6 8.2-2.9 11.4-6c2.6-2.9 5.1-5.9 7.5-9c2.9-4 5.4-8.1 7.6-12.6L125.8 88.9c-2.7 4-5.6 8-8.5 11.9c-1.9 2.5-3.8 4.9-5.8 7.3c-1.8 1.9-3.6 3.6-5.7 5.1c-1.1 .7-2.4 1.7-3.6 .7c.1-.8 .6-1.2 .7-2c.7-9.9 4.5-19.5 8.5-28.5c1.3-2.8 2-5 2.6-8.1c0 0-4.5 2.4-4.5 2.4c-1.6 4-3.3 8-5.2 12c-3.7 7.6-8.2 14.6-14.4 20.4c-2.7 2.3-5.3 4.6-8.6 6c-1.5 .3-3 .7-4.1-.6c-1-3.5 .5-7.5 1.7-10.7c3.4-7.6 7-14.8 13.7-20c3.2-2.1 7.1-4.2 11.1-3.8c1.4 .5 2.1 1.1 3.1 2.2Z"/>
+              <path d="M126.2 87.1c1.3-2.6 2.8-6 5.4-7.6c.5 1.1-1.4 .5-1.8 .3c-.8 2.6-1.5 5.1-2.6 7.7c-3.9 8.4-7.1 17.1-11.2 25.4c0 0 2.5 2.6 2.5 2.6c3.8-5.5 7.7-10.9 11.5-16.3c2.4-3.3 4.8-6.5 7.3-9.6c1.7-2.2 3.5-4.2 5.5-6.2c2.6-2.6 5.2-5.4 9.2-5.1c0 1.2-1 .4-1.5 1c-.9 10.4-7.4 19.9-11.9 29c0 0 2.8 3.6 2.8 3.6c7.1-9.8 13.8-19.9 22.1-28.7c2-2 4-3.9 6.5-5.3c1-.4 2.6-1.4 3.1 0c-1.1 .9-.9 1.4-1.2 2.9c-.4 1.7-.9 3.3-1.6 5c-2 4.7-4.5 9.2-6.5 13.9c-1.4 3.7-2.6 7.2-1.5 11.2c0 0 1.3 1.4 1.3 1.4c0 0 1.5 .8 1.5 .8c3.7 0 6.2-2.2 8.7-4.6c6.4-6.6 11.4-14.1 15.4-22.4L188.8 85.9c-2.2 3.4-4.7 6.7-6.9 10.1c-1.7 2.4-3.4 4.8-5.3 7.1c-1.9 2.3-3.9 4.5-6.2 6.4c-1 .6-2.2 1.6-3.4 .9c.1-.7 .5-1 .9-1.6c.4-1.7 .9-3.3 1.4-4.9c2-5.4 4.1-10.7 6.2-16.1c1.3-3.6 2.8-7 2.1-10.8c0 0-1.1-1.5-1.1-1.5c-5-2.2-9.3 1.9-12.8 5.1c-8.7 9.1-15.2 19.9-23.1 29.5c0 0 4 .8 4 .8c2.5-6.6 5.4-13 8.5-19.3c2.1-4.3 4.8-9.2 3.6-14.2c0 0-1.2-1.4-1.2-1.4c-5-1.7-9 1.7-12.5 5c-9.9 10.1-17.6 22-25.5 33.5c0 0 3.4 .8 3.4 .8c1.5-3.1 3.1-6.1 4.8-9.1c2.8-5.4 5.1-10.8 7.1-16.5c1.2-3.5 2.6-7 2.3-10.7c0 0-1.2-1.6-1.2-1.6c0 0-2.1 0-2.1 0c-3.5 2.1-4.7 5.8-6 9.5Z"/>
+              <path d="M195.5 78.8c-1.5 2.1-3.2 3.9-5 5.7c-2.7 5.2-5.4 10.4-7.5 15.9c-1.3 4-2.7 8-.9 12c1.9 1.4 .9 .9 2.9 1.7c3.8 .2 6.5-1.8 9.2-4.1c7-6.7 12.3-14.5 17-22.9L210.8 86.9c-2.5 3.4-5.1 6.7-7.6 10.1c-1.9 2.6-3.8 5.1-5.8 7.5c-1.9 2.1-1 1.1-2.8 3c0 0-1.4 1.3-1.4 1.3c-1.3 1.1-5.1 4.7-6.6 2.3c-.2-.8 0-.6 .5-1.1c.4-1.8 .9-3.6 1.4-5.3c2.1-6.1 4.4-12.1 6.9-17.9c.2-2.6 .5-5.1 1.1-7.6Z"/>
+              <path d="M202.2 61.1c1.6-2.3 2.9-4.4 4-7L205.8 53.9c-2.4 1.8-3.1 4.2-4 7Z"/>
+              <path d="M208.2 94.2c6.6-6.1 11.7-13.2 16.9-20.4c6.8-9.6 13.2-19.4 18.6-29.9c2.2-4.5 4.9-9.4 5.3-14.5c-.2-2.8-1.8-4.6-4.7-4.6c-1.4 .4-2.4 1-3.6 1.8c-4.2 3.8-7.1 8.9-10.1 13.6c-3.5 5.6-7.1 11.1-10 17c-3.6 8.1-6.3 16.6-9.9 24.7c-2.6 6.3-4.8 12.5-6.1 19.2c-.5 3.3-1 6.5-.1 9.8c.9 1.7 .3 .9 1.6 2.3c4.1 2.3 7.8 .5 11.4-1.9c9.2-6.9 16.7-16.4 22.7-26.2L239.8 84.9c-3.5 4.4-7.1 8.8-10.8 13.1c-2.1 2.3-4.3 4.6-6.5 6.8c-1.5 1.4-3 2.8-4.6 4c-1.8 1.4-.9 .8-2.7 1.9c-1.7 .9-.9 .6-2.4 1.2c-1.3 .2-2 0-3.1-.6c-.4-.7-.2-1.6-.2-2.5c-.1-2.2 .4-4.3 .9-6.4c0 0 .5-1.8 .5-1.8c.9-2.6 .5-1.3 1.4-4c1-3 .5-1.5 1.5-4.6c2.1-6.4 4.1-12.8 6.6-19.1c2.1-5.1 4.7-10.1 7.2-15c2-4.4 4-8.7 6.3-13c1.5-2.4 3-4.8 4.6-7.1c1.1-1.4 2.2-2.7 3.3-4.1c1.3-1.4 2.5-2.8 3.9-4.1c.4-.6 .5-1.7 1.2-1.6c1.6 1.6-.1 5.3-.7 7c-2.5 6.4-5.9 12.4-9.4 18.3c-3.2 5.1-6.4 10.2-9.8 15.3c-6 8.7-12.6 16.9-19.2 25.3Z"/>
+            </g>
+            <g id="hero-o">
+              <path d="M262.17 79.83c-1.06-1.32-2.08-2.29-3.44-3.3c-1.89-1.12-.9-.62-2.98-1.51c-2.33-.3-1.15-.24-3.53-.18c-2.49 .42-1.25 .13-3.72 .88c-2.5 1.16-1.26 .51-3.69 1.93c-2.39 1.81-1.21 .86-3.52 2.88c-1.79 1.85-3.4 3.75-4.98 5.79c-2.27 3.23-1.15 1.51-3.31 5.18c-1.36 2.54-2.55 5.01-3.56 7.71c-.64 2.28-1.03 4.36-1.2 6.72c0 0 .15 2 .15 2c.6 2.43 .2 1.27 1.19 3.49c1.37 1.84 .6 1.02 2.31 2.48c1.86 .95 .9 .58 2.86 1.11c1.95 .21 .97 .18 2.93 .09c2.97-.48 5.63-1.57 8.29-2.97c8.97-5.67 15.81-14.93 17.77-25.45c.17-1.69 .17-3.17-.05-4.85c0 0-.83-2.51-.83-2.51c0 0-1.14-1.59-1.14-1.59c0 0-1.56-.72-1.56-.72c0 0-1.75 .39-1.75 .39c0 0-1.64 1.18-1.64 1.18L257.23 79.42c2.08-.83 1.12-.56 2.85-.93c0 0 .84 .19 .84 .19c0 0 .78 1.15 .78 1.15c.72 2.76 .49 1.54 .81 3.64c.03 1.63-.14 3.07-.45 4.67c-2.4 8.64-7.97 16.3-15.23 21.52c-1.69 1.02-3.29 1.81-5.14 2.51c-1.42 .42-2.53 .65-4.01 .6c0 0-1.01-.27-1.01-.27c0 0-.77-.45-.77-.45c0 0-.52-.62-.52-.62c-.44-1-.51-1.93-.58-3.02c.02-2.53 .37-4.88 .93-7.35c.67-2.4 1.45-4.69 2.36-7.02c1.57-3.42 .73-1.84 2.48-4.76c1.78-2.52 .85-1.32 2.78-3.61c2.81-2.94 5.82-5.41 9.64-6.89c1.25-.36 2.48-.55 3.76-.76c0 0 1.32 .07 1.32 .07c0 0 1.3 .4 1.3 .4c1.71 .94 .88 .39 2.46 1.68Z"/>
+              <path d="M260.67 82.34c1.38 1.85 .6 1.02 2.35 2.5c2.02 1.03 .97 .63 3.16 1.19c0 0 1.72 .01 1.72 .01c2.29-.52 1.15-.2 3.41-.97c3.09-1.38 5.72-3.15 8.32-5.31c2.06-2 1.07-.95 2.96-3.14c1.77-2.29 .91-1.13 2.57-3.49L284.84 72.87c-3.7 3.87-7.72 7.51-12.59 9.81c-2.06 .71-1.03 .43-3.09 .87c-1.82 .09-3.47 .05-5.25-.41c-1.74-.79-.88-.31-2.58-1.48Z"/>
+            </g>
+            <g id="hero-rivera">
+              <path d="M81.5 129.9c-1.4 2.6-3.5 4.6-4.7 7.3c-1.7 5.9-3.1 11.8-4.8 17.6c-2 5.9-4.4 11.7-6.4 17.5c-1.9 5.4-3.4 10.8-5.1 16.2c-2 5.9-4.5 11.6-6.6 17.5c-2.6 8-4.4 16.3-7.2 24.2c0 2.9 0 5.8-.3 8.6L47.5 239.2c1.3-2.6 3-4.9 4.6-7.3c1.8-6.5 4.3-12.7 6.6-19.1c2.4-7.5 4.4-15.1 7.1-22.5c2.3-6 4.7-12 6.8-18.1c1.5-5.2 3-10.5 4.6-15.7c2.2-6.2 5.4-12.7 6.2-19.4c-.6-2.3-.8-4.6-.9-7Z"/>
+              <path d="M43.2 163.1c12.6-17 31.4-31.4 52.4-36.1c6.3-1.2 12.4-1.2 18.6 0c2.4 .7 1.3 .3 3.4 1.1c1.8 1 1 .5 2.5 1.5c2.7 2.7 2.7 5.8 1.8 9.3c-5.5 17-21.3 27.7-36.3 35.8c-6.5 3.2-13.2 5.3-20.4 6.3c0 0-1.7 3.6-1.7 3.6c8-1 14.1 6.4 17.9 12.6c2.8 5.2 4.4 10.8 6.8 16.2c2.9 6.4 6.5 12.4 10.6 18.2c3.5 4.6 7.5 9.1 13.3 10.5c2.8 .1 5.3 0 8-.8L120 240.7c-5.2 .4-9.1-2.9-12.7-6.3c-4.3-4.3-7.5-9.2-10.2-14.7c-2.1-5-3.8-10.1-6-15c-3.6-7.3-8-14.4-14.4-19.5c-2.3-1.5-4.4-2.6-7.1-3.3c-1.7-.2-3.4-.3-5.1-.5c0 0 1.1 3.3 1.1 3.3c12-1.5 24.2-6.1 34.3-12.5c4.9-3.4 9.4-7.3 13.8-11.5c7.1-6.4 14.1-13.6 14.7-23.6c-.1-1.7-.4-3.1-.9-4.7c-4.7-9.1-17.6-9.7-26.6-8.6c-15.7 2.5-30.1 10.5-42.3 20.6c-6.3 5.4-11.9 11.1-15.8 18.5Z"/>
+              <path d="M122.5 192.8c-1.3 1.9-2.6 3.5-4.2 5.2c-2.8 5.5-5.1 11.5-7.2 17.3c-1.2 3.8-2.1 7.4-.2 11.2c0 0 1.4 1.2 1.4 1.2c4.3 1 7.5-1.8 10.5-4.6c6.8-7.1 12.3-15.1 16.4-24L138.8 198.9c-4.8 7.5-9.7 15.2-15.7 21.8c-1.7 1.6-4.9 5.4-7.6 4.6c-.2-.8 .4-1.1 .8-1.7c.1-2.2 .5-4.3 .9-6.5c1.5-5.9 4.1-11.4 5.9-17.1c0-2.3 .1-4.5 .4-6.8Z"/>
+              <path d="M131.2 176.1c2.7-2.7 4.3-5.6 6-9L136.8 166.9c-2.7 2.4-4.4 5.7-6 9Z"/>
+              <path d="M141.5 189.9c-.9 2.5-1.9 4.2-3.4 6.2c-2 6.4-3.3 12.9-4.4 19.5c-.5 3.6-1.5 7.5 1.1 10.4c5.3 1.4 9.6-2.7 13.2-6c6.6-6.3 12.1-13.6 17.3-20.9c2.3-3.3 5.5-6.9 6.7-10.7c0 0-3.5 .3-3.5 .3c.3 4.3 1.4 7.5 5.4 9.5c4.3 1 7.6-.7 11.2-3L184.9 194.8c-2.9 1.3-1.5 .8-4.3 1.6c0 0-1.7 .1-1.7 .1c-1.7-.4-.9-.1-2.4-.8c-1.7-1.8-1.4-4.5-1.3-6.8c0 0-3.2-3.3-3.2-3.3c-7 11.4-14.2 22.1-23.6 31.7c-2.2 2.1-4.4 4.1-6.9 5.8c-1.1 .5-3 1.8-3.9 .5c.6-.4 .3-.3 .9-.4c.5-2.9 .9-5.7 1.6-8.6c1.6-5.7 3.2-11.4 3.8-17.3c-.6-2.5-1.1-4.7-1.4-7.2Z"/>
+              <path d="M177.1 212.3c8.1-1.3 14.5-6.3 19.5-12.7c2-3.1 3.3-5.9 .6-9c-1.5-1-.6-.6-2.4-1.1c-4.6-.3-8.2 2.1-11.6 4.8c-6.2 5.6-10.7 12.6-13.8 20.3c-1.3 3.5-2.2 6.6-1.5 10.4c1 2.1 .3 1.1 1.8 2.8c5.8 3.9 12.9 .1 18-3.2c3.3-2.3 6.3-4.8 9.2-7.6c4.3-4.3 7.8-8.9 11.3-13.9L207.8 202.9c-4 4.3-7.9 8.8-12 13c-2.4 2.4-4.9 4.5-7.6 6.5c-3 2-6 3.5-9.5 4.3c-1.7 .2-3.2 .3-4.5-.9c-.3-.8-.2-1.4-.2-2.2c-.2-3.3 .5-6.4 1.6-9.6c2.8-6.6 7.5-11.9 12.7-16.7c2.1-1.8 5-4.7 7.9-5c3.4 1.6-.6 6.3-1.9 7.9c-4.7 5-10.8 9.2-17.4 11.5Z"/>
+              <path d="M204.2 219.1c4.6-7.5 9.1-15 13.6-22.6c1.9-3.3 5.2-7.6 3.4-11.4c0 0-2-1.1-2-1.1c0 0-2.4 .5-2.4 .5c0 0-1.9 2-1.9 2c-1.4 3.8-1.8 6.5-.1 10.2c0 0 1.6 1.5 1.6 1.5c3.8 1.9 7.1 1.3 11-.4c2-.9 5.2-3 7.6-2.3c.3 .9 .4 1.3 .4 2.4L236.6 198.1c0 0 .5-1.6 .5-1.6c0 0-.1-1.6-.1-1.6c-1.7-1.5-2.6-1.3-4.8-1c-3.6 1.2-8.7 5.2-12.4 2.2c-.8-2.1 .1-4.7 .8-6.8c0-.7-.9-2-.3-2.4c-.3 3.8-3 7.5-4.8 10.7c-4.1 7-8.5 13.8-11.7 21.3Z"/>
+              <path d="M259.5 196.9c-.5-2-.2-1.1-1-2.8c-1-1.5-.4-.8-1.7-2.1c-4.8-3.2-10.2-.7-14.7 1.8c-4.1 2.6-7.5 5.6-10.6 9.4c-2.1 3.3-3.9 6.7-5.5 10.3c-1.3 3.8-2.4 7.4-1.2 11.5c1.1 1.8 .4 1 2 2.4c4.5 1.9 9-.3 12.8-2.7c8.4-6.3 14.4-15.3 19.8-24.1c1.7-2.9 3.2-5.9 4.5-9c0 0-3.4-2.6-3.4-2.6c-1.7 6.7-4.4 12.9-7.2 19.2c-2.4 5.3-5 11-3.2 16.8c4.5 7.5 14.5 4.5 21.3 2.4c2.6-.9 1.3-.4 4-1.4c10.7-4.1 20.8-9.5 30.9-14.9c11.2-6 22.2-12 32.8-18.9L338.9 191.8c-19.4 9.7-37.8 20.9-57.6 29.8c-5.1 2.2-10.2 4.2-15.7 5.4c-2.8 .4-5.6 .8-8.2-.6c-2.9-2.3-1.1-7.4-.3-10.4c2.3-8.9 6.6-16.9 9.8-25.4c0 0-4.4 .5-4.4 .5c-1.3 3-2.8 5.9-4.4 8.8c-4.3 7.2-9.1 14-15.1 19.8c-2.6 2.3-5.1 4.2-8.4 5.4c-1.6 .5-3.4 1.2-4.7-.2c-.9-3.8 .7-7.9 2.3-11.2c3.4-6 7.4-11.5 12.6-16c3.3-2.5 9.1-6.5 13-3.1c1 1.4 .5 .6 1.2 2.4Z"/>
+            </g>
+          </svg>
+        </h1>
+        <p class="hero-thought" data-en="Painting. Keeping traces.">Peindre. Garder des traces.</p>
+      </div>
       <div class="hero-film-bottom">
-        <div class="hero-film-controls"><button id="film-toggle" class="underlined-link" type="button" aria-controls="inner-film"><span data-en="Pause the film">Mettre en pause</span><span aria-hidden="true" data-icon="pause"><svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="#icon-pause"/></svg><svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="#icon-play"/></svg></span></button><button id="sound-toggle" type="button" aria-pressed="false" data-en="Sound off">Son coupé</button><p id="film-error" role="status"></p></div>
+        <div class="hero-film-controls">
+          <button id="film-toggle" class="underlined-link" type="button" aria-controls="inner-film"><span data-en="Pause the film">Mettre en pause</span><span aria-hidden="true" data-icon="pause"><svg class="icon icon-pause" aria-hidden="true" focusable="false"><use href="#icon-pause"/></svg><svg class="icon icon-play" aria-hidden="true" focusable="false"><use href="#icon-play"/></svg></span></button>
+          <button id="sound-toggle" type="button" aria-pressed="false" data-en="Sound off">Son coupé</button>
+          <p id="film-error" role="status"></p>
+          <noscript><a class="hero-film-fallback" href="videos/profil-bleu-mobile.mp4">Voir le film</a></noscript>
+        </div>
         <span class="hero-scroll-cue" data-en="Scroll to enter">Défiler pour entrer</span>
         <a class="flow-link" href="#oeuvres"><span data-en="See the works">Voir les œuvres</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-south"/></svg></span></a>
       </div>
-      <noscript><a class="hero-film-fallback" href="videos/espace-interieur.mp4" data-en="Watch the film">Voir le film</a></noscript>
       </div>
     </section>
 
@@ -143,7 +173,6 @@
       <span id="journal" class="route-anchor" aria-hidden="true"></span>
       <span id="hors-cadre" class="route-anchor" aria-hidden="true"></span>
       <div class="chromatic-field memory-field" data-palette="memory" aria-hidden="true"></div>
-      <svg class="wave wave-leave" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1440V95C1150 260 975 10 680 110S240 250 0 80Z"/></svg>
       <div class="memory-heading"><span class="small-label" data-en="03 / Memory">03 / La mémoire</span><h2 id="memory-heading" data-en="Nothing<br><em>really disappears.</em>">Rien ne<br><em>disparaît vraiment.</em></h2><p data-en="Open notebooks, places passed through,<br>pieces of life.">Des carnets ouverts, des lieux traversés,<br>des morceaux de vie.</p></div>
       <div class="memory-map">
         <a class="art-fragment memory-paint-seam" href="oeuvres/?collection=paintings#oeuvre/abstrait-650" data-source-work="abstrait-650" data-fragment-drift="20" aria-label="Voir l’œuvre entière — Abstrait 650" data-label-en="View the full work — Abstract 650"><img src="images/paintings/IMG_5048-800.webp" srcset="images/paintings/IMG_5048-480.webp 480w, images/paintings/IMG_5048-800.webp 800w, images/paintings/IMG_5048.webp 1200w" sizes="(max-width: 700px) 85vw, 60vw" width="1200" height="578" alt="" loading="lazy" decoding="async"><span class="fragment-label" aria-hidden="true">Abstrait 650 <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a>
@@ -167,12 +196,22 @@
   <p class="about-lead" data-en="Born in Chile. Raised in Valais.<br>And always, the need to create.">Né au Chili. Grandi en Valais.<br>Et toujours, ce besoin de créer.</p>
   <p data-en="I received my first tube of oil paint a good fifteen years ago. I leafed through books, discovering painters like Nicolas de Staël. Oil came first: the material, the gesture, abstraction. Then India ink, and with it the figure. A barer, more direct line.">J’ai reçu mon premier tube de peinture à l’huile il y a une bonne quinzaine d’années. Je feuilletais les livres, je découvrais des peintres comme Nicolas de Staël. L’huile d’abord : la matière, le geste, l’abstraction. Puis l’encre de Chine, et avec elle la figure. Un trait plus nu, plus direct.</p>
   <p data-en="That same impulse leads me to imagine websites and applications at OSOM Labs, the agency I founded in Bramois. From canvas to code, starting from nothing and building something that holds together.">Ce même élan me conduit à imaginer des sites et des applications chez OSOM Labs, l’agence que j’ai fondée à Bramois. De la toile au code, partir de rien et construire quelque chose qui tient.</p>
+  <a class="about-film-link" href="videos/espace-interieur-mobile.mp4">
+    <img src="images/hero/espace-interieur-vignette.webp" width="196" height="266" alt="" loading="lazy" decoding="async">
+    <span class="about-film-caption"><em>Espace intérieur</em><span><span data-en="Watch the film">Voir le film</span> · 13 s</span></span>
+    <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-play"/></svg>
+  </a>
   <a class="underlined-link" href="https://www.osom.ch" target="_blank" rel="noopener noreferrer"><span data-en="The other side of the gesture: OSOM Labs">L’autre côté du geste : OSOM Labs</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a>
   <a class="text-path" href="oeuvres/?collection=shooting#gallery"><span data-en="Enter the studio">Entrer dans l’atelier</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></a></div>
 </section>
 
     <section class="exit" id="contact" aria-labelledby="exit-heading"><span id="seuil" class="route-anchor" aria-hidden="true"></span><a class="art-fragment exit-blue-cut" href="oeuvres/?collection=paintings#oeuvre/abstrait-978" data-source-work="abstrait-978" data-fragment-drift="-16" aria-label="Voir l’œuvre entière — Abstrait 978" data-label-en="View the full work — Abstract 978"><img src="images/paintings/berceau%20bleu-800.webp" srcset="images/paintings/berceau%20bleu-480.webp 480w, images/paintings/berceau%20bleu-800.webp 800w, images/paintings/berceau%20bleu.webp 1200w" sizes="(max-width: 700px) 85vw, 60vw" width="1200" height="1500" alt="" loading="lazy" decoding="async"><span class="fragment-label" aria-hidden="true">Abstrait 978 <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a><div class="exit-meta"><span data-en="05 / Keep the door open">05 / Garder la porte ouverte</span><span data-en="Born in Chile. Rooted in Valais.">Né au Chili. Ancré en Valais.</span></div><h2 id="exit-heading" data-en="Still<br><em>becoming.</em>">Toujours<br><em>en devenir.</em></h2><div class="exit-bottom"><a href="mailto:camrivera@protonmail.com" class="underlined-link"><span data-en="Start a conversation">Entrer en conversation</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a><p>Camilo Rivera<br><span data-en="Painter · Bramois, Valais">Artiste peintre · Bramois, Valais</span></p></div><footer><a href="journal/"><span data-en="The entire journal">Le journal entier</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></a><a href="oeuvres/"><span data-en="The collection">La collection</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></a><a href="https://www.instagram.com/camilohimself/" target="_blank" rel="noopener noreferrer">Instagram <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></a><a href="#entree"><span data-en="Back to the surface">Revenir à la surface</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north"/></svg></a><a href="confidentialite/"><span data-en="Privacy">Confidentialité</span></a><a class="osom-credit" href="https://www.osom.ch" target="_blank" rel="noopener noreferrer"><span data-en="Scenography: OSOM Labs">Scénographie : OSOM Labs</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></a><span>© 2026 Camilo Rivera</span></footer></section>
   </main>
+  <dialog id="about-film-dialog" aria-labelledby="about-film-title">
+    <header><h2 id="about-film-title">Espace intérieur</h2><form method="dialog"><button class="close-button" aria-label="Fermer le film" data-label-en="Close the film" autofocus><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button></form></header>
+    <video controls playsinline muted preload="none" width="740" height="1000" aria-label="Figures dessinées et oiseau violet en mouvement" data-label-en="Drawn figures and a purple bird in motion" data-mobile-src="videos/espace-interieur-mobile.mp4" data-desktop-src="videos/espace-interieur-desktop.mp4"></video>
+    <a class="about-film-fallback" href="videos/espace-interieur-mobile.mp4" data-en="Open the video file" hidden>Ouvrir le fichier vidéo</a>
+  </dialog>
   <div class="depth" aria-hidden="true"><i></i></div>
   <nav class="wayfinder" aria-label="Se repérer" data-label-en="Find your way" hidden><a href="#entree" aria-label="Revenir à la surface" data-label-en="Back to the surface"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north"/></svg></a><a href="oeuvres/" data-en="Works">Œuvres</a><a href="#memoire" data-en="Memory">Mémoire</a><button data-open-map><span data-en="Index">Index</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></button></nav>
 

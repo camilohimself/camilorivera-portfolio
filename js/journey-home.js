@@ -123,16 +123,16 @@
     return filmVisible && !document.hidden && !hasOpenDialog() &&
       !filmUserPaused && !filmBlocked && (filmUserStarted || (!reduced && !economy));
   }
+  function selectFilmSource(player) {
+    if (player.hasAttribute('src')) return;
+    const compact = matchMedia('(max-width: 700px), (pointer: coarse) and (max-width: 1024px)').matches ||
+      navigator.connection?.saveData || /^(slow-2g|2g|3g)$/.test(navigator.connection?.effectiveType || '');
+    player.src = compact ? player.dataset.mobileSrc : player.dataset.desktopSrc;
+  }
   function updatePlayback() {
     if (!video) return;
     if (!shouldPlayFilm()) { video.pause(); syncFilm(); return; }
-    // Pick one file when playback first becomes possible; resizing keeps it.
-    if (!video.getAttribute('src')) {
-      const compact = innerWidth <= 700 || navigator.connection?.saveData ||
-        /^(slow-)?2g$/.test(navigator.connection?.effectiveType || '') || navigator.connection?.effectiveType === '3g';
-      const source = compact ? video.dataset.mobileSrc : video.dataset.desktopSrc;
-      if (source) video.src = source;
-    }
+    selectFilmSource(video);
     if (filmPending || !video.paused) return;
     filmPending = true;
     Promise.resolve(video.play()).then(() => { if (filmError) filmError.textContent = ''; }).catch(error => {
@@ -166,6 +166,35 @@
   filmSurfaceToggle?.addEventListener('click', toggleFilm);
   soundToggle?.addEventListener('click', () => { if (video) video.muted = !video.muted; syncFilm(); });
   video?.addEventListener('play', syncFilm); video?.addEventListener('pause', syncFilm);
+  const filmLink = document.querySelector('.about-film-link');
+  const filmDialog = document.querySelector('#about-film-dialog');
+  if (filmLink && filmDialog?.showModal) {
+    const player = filmDialog.querySelector('video');
+    const fallback = filmDialog.querySelector('.about-film-fallback');
+    filmLink.setAttribute('aria-haspopup', 'dialog');
+    filmLink.setAttribute('aria-controls', filmDialog.id);
+    filmLink.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      filmDialog.showModal();
+      selectFilmSource(player);
+      if (player.error) player.load();
+      player.play().catch(() => { /* Les commandes natives restent accessibles. */ });
+    });
+    player.addEventListener('error', () => { fallback.hidden = false; });
+    player.addEventListener('playing', () => { fallback.hidden = true; });
+    filmDialog.addEventListener('close', () => {
+      player.pause();
+      filmLink.focus({preventScroll: true});
+    });
+    filmDialog.addEventListener('click', event => {
+      if (event.target !== filmDialog) return;
+      const bounds = filmDialog.getBoundingClientRect();
+      if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) filmDialog.close();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) player.pause(); });
+    window.addEventListener('pagehide', () => { if (filmDialog.open) filmDialog.close(); });
+  }
   if (video && filmSection) {
     new IntersectionObserver(entries => {
       filmVisible = entries[0].isIntersecting && entries[0].intersectionRatio >= .2;

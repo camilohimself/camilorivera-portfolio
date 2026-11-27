@@ -54,7 +54,6 @@
 .entrance-bottom p { color: var(--black); }
 .flow-link { background: var(--white); padding: 0 16px; border-radius: 32px; }
 .river { margin-top: 260px; }
-.wave-enter { height: 280px; }
 .river-stage { isolation: isolate; position: relative; }
 .river-field {
   background:
@@ -210,7 +209,6 @@
   .flow-link { padding: 0 10px; font-size: 9px; gap: 10px; }
   .entrance-bottom p { max-width: 48%; }
   .river { margin-top: 165px; }
-  .wave-enter { height: 180px; }
   .river .section-line { align-items: end; }
   .river .section-line h2 { font-size: 41px; }
   .river.is-flowing .river-stage { padding-top: 30px; }
