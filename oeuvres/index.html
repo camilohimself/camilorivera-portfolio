@@ -33,22 +33,22 @@
   <link rel="preload" href="../fonts/cormorant-garamond-300-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="expect" href="#first-frame" blocking="render">
   <script src="../js/drop.js?v=464ed7ca2f"></script>
-  <script src="../js/privacy-drop.js?v=12ebb8c539"></script>
+  <script src="../js/privacy-drop.js?v=135c2af064"></script>
   <link rel="stylesheet" href="../css/journey.css?v=d257f0f0d9">
   <link rel="stylesheet" href="../css/journey-space.css?v=12bc731be1">
   <link rel="stylesheet" href="../css/journey-site.css?v=37d04ab072">
-  <link rel="stylesheet" href="../css/journey-catalogue.css?v=1ce8dbfe71">
+  <link rel="stylesheet" href="../css/journey-catalogue.css?v=219d5287ee">
   <link rel="stylesheet" href="../css/motion.css?v=55525c3b43">
   <link rel="stylesheet" href="../css/viewer-motion.css?v=4e1eeb22b0">
   <script src="../js/motion.js?v=4172a312f4" defer></script>
   <script src="../js/journey-preferences.js?v=093d59845e" defer></script>
   <script src="../js/dims.generated.js?v=c5ea99ca1c" defer></script>
   <script src="../js/viewer-motion.js?v=b2ec31bb6a" defer></script>
-  <script src="../js/carnet.js?v=c8f11db527" defer></script>
-  <script src="../js/collection.js?v=78d03db678" defer></script>
+  <script src="../js/carnet.js?v=6100cd177e" defer></script>
+  <script src="../js/collection.js?v=956745a5a8" defer></script>
   <script src="../js/journey-nav.js?v=0b54962b6e" defer></script>
-  <link rel="stylesheet" href="../css/carnet-controls.css?v=4f5c3ffb2c">
-  <link rel="stylesheet" href="../css/privacy-drop.css?v=c5a0e14ad5">
+  <link rel="stylesheet" href="../css/carnet-controls.css?v=3e0c8f5818">
+  <link rel="stylesheet" href="../css/privacy-drop.css?v=a60e1eff9b">
 </head>
 <body class="catalogue-page">
   <a class="skip" href="#gallery" data-en="Skip to the collection">Aller à la collection</a><svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -73,7 +73,7 @@
     <a class="signature" href="../" aria-label="Camilo Rivera, accueil" data-label-en="Camilo Rivera, home">cr<span class="signature-dot">.</span></a>
     <span class="edition">Camilo Rivera</span>
     <nav aria-label="Navigation principale" data-label-en="Main navigation">
-      <a href="../journal/" data-en="Journey">Voyage</a>
+      <a href="../journal/" data-en="Journal">Journal</a>
       <a href="./" aria-current="page" data-en="Works">Œuvres</a>
       <button type="button" data-open-map><span data-en="Index">Index</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></button>
     </nav>
@@ -113,14 +113,16 @@
       <button id="collection-more" class="underlined-link" type="button" hidden><span data-en="Keep exploring">Poursuivre l’exploration</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-south"/></svg></button>
       <noscript><p class="no-script">Ces images s’ouvrent directement en grand format. Activez JavaScript pour parcourir la collection complète, filtrer les œuvres et ouvrir la visionneuse. Les <a href="../journal/">chapitres du journal</a> restent accessibles.</p></noscript>
     </section>
-    <section class="catalogue-after" aria-labelledby="after-heading"><div><p data-en="Behind the works">Derrière les œuvres</p><h2 id="after-heading" data-en="The studio continues.">L’atelier continue.</h2></div><a class="underlined-link" href="../journal/"><span data-en="Open the notebooks">Ouvrir les carnets</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a></section>
+    <section class="catalogue-after" aria-labelledby="after-heading"><div><p data-en="Behind the works">Derrière les œuvres</p><h2 id="after-heading" data-en="The studio continues.">L’atelier continue.</h2></div><a class="underlined-link" data-after-collection="journal" href="../journal/"><span data-en="Open the journal">Ouvrir le journal</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a>
+      <a class="underlined-link" data-after-collection="paintings" hidden href="../traversees/#matiere"><span data-en="Follow the paint">Suivre la matière</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a>
+      <a class="underlined-link" data-after-collection="encres" hidden href="../journal/carnets/"><span data-en="View the sketchbook drawings">Voir les dessins de carnet</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></span></a></section>
   </main>
   <footer class="catalogue-footer"><a href="../"><span data-en="Back to the surface">Revenir à la surface</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north"/></svg></a><nav aria-label="Les chemins" data-label-en="The paths"><a href="../journal/carnets/" data-en="Notebooks">Carnets</a><a href="../journal/matieres/" data-en="Matter">Matières</a><a href="../journal/les-caves/" data-en="The cellars">Les caves</a><a href="../journal/traces/" data-en="Traces">Traces</a><a href="../journal/reserves/" data-en="Archive">Réserves</a></nav><a href="../carnet/" data-en="Your notebook">Votre carnet</a><a href="../#contact" data-en="Contact">Contact</a><a href="../confidentialite/"><span data-en="Privacy">Confidentialité</span></a><a class="osom-credit" href="https://www.osom.ch" target="_blank" rel="noopener noreferrer"><span data-en="Scenography: OSOM Labs">Scénographie : OSOM Labs</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></a><span>Camilo Rivera · Bramois</span></footer>
   <dialog id="artwork" class="artwork-dialog" aria-labelledby="artwork-title">
     <div class="artwork-top"><span>Camilo Rivera</span><span id="artwork-counter"></span><button id="artwork-close" class="close-button" type="button" aria-label="Fermer l’image" data-label-en="Close the image"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button></div>
     <div class="artwork-stage viewer-stage"><img id="artwork-image" alt=""><p id="artwork-load-status" class="artwork-load-status" role="status" hidden></p></div>
     <div class="artwork-bottom">
-      <div class="artwork-caption"><h2 id="artwork-title"></h2><p id="artwork-detail"></p><p id="artwork-carnet-feedback" class="visually-hidden" role="status" aria-live="polite"></p></div>
+      <div class="artwork-caption"><h2 id="artwork-title"></h2><p id="artwork-detail"></p><p id="artwork-carnet-feedback" class="visually-hidden" role="status" aria-live="polite"></p><a id="artwork-open-notebook" href="../carnet/" data-en="View my notebook" hidden>Voir mon carnet</a><a id="artwork-resume-trail" hidden></a></div>
       <div class="artwork-actions">
         <button id="artwork-save" type="button" data-carnet-work="" aria-pressed="false" hidden></button>
         <button id="artwork-zoom" type="button" aria-pressed="false">Agrandir</button>

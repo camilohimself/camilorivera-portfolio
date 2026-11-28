@@ -11,6 +11,15 @@
 .traverses-carnet-entry { display: flex; justify-content: flex-end; margin: -35px var(--gutter) 25px; }
 #artwork-save { gap: 0; white-space: nowrap; }
 #artwork-carnet-feedback { margin: 0; }
+.artwork-caption > a:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: 14px;
+  font-size: .8125rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 [data-carnet-warning=true] { position: fixed; width: auto; height: auto; clip-path: none; white-space: normal; overflow: visible; bottom: max(90px, env(safe-area-inset-bottom)); left: var(--gutter); right: var(--gutter); max-width: 520px; margin-inline: auto; padding: 16px 20px; border: 1px solid var(--line); background: var(--white); color: var(--black); z-index: 30; font-size: 12px; line-height: 1.6; }
 #artwork-carnet-feedback[data-carnet-warning=true] { position: static; max-width: 420px; margin-top: 8px; padding: 8px 12px; font-size: 11px; }
 .artwork-secondary .carnet-access { justify-content: space-between; }

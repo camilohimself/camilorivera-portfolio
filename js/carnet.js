@@ -90,6 +90,8 @@
       const label = button.querySelector('[data-carnet-label]') || button;
       label.textContent = saved ? text('Dans votre carnet', 'In your notebook') : text('Retenir l’œuvre', 'Keep this work');
     });
+    const openSaved = document.getElementById('artwork-open-notebook');
+    if (openSaved) openSaved.hidden = !persistent || !nextWork || !chosen.includes(nextWork);
     document.querySelectorAll('[data-carnet-count]').forEach(node => { node.textContent = String(chosen.length); });
     document.querySelectorAll('[data-carnet-storage-note]').forEach(node => { node.textContent = storageNote(); });
     if (persistent) document.querySelectorAll('[data-carnet-warning]').forEach(node => { delete node.dataset.carnetWarning; });

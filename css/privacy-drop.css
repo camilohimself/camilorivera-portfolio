@@ -104,6 +104,81 @@ html.motion-reduced::view-transition-group(privacy-drop), :root[data-drop="fade"
   .privacy-drop { width: min(520px, calc(100% - 40px)); left: auto; }
 }
 
+/* Dans l’entrée, la notice a sa propre rangée, après les commandes du film. */
+.journey-home .hero-scene:has(> .privacy-drop) {
+  height: auto;
+  min-height: 100svh;
+  grid-template-rows: auto 1fr auto auto;
+}
+.hero-scene > .privacy-drop {
+  position: relative;
+  inset: auto;
+  grid-row: 4;
+  justify-self: end;
+  width: min(100%, 420px);
+  margin-top: 16px;
+  z-index: 5;
+}
+.hero-scene .privacy-drop-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 6px 18px;
+}
+.hero-scene .privacy-drop-title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.hero-scene .privacy-drop-text { grid-column: 1; grid-row: 1; }
+.hero-scene .privacy-drop-more { grid-column: 2; grid-row: 1; margin: 0; }
+.hero-scene .privacy-drop-detail { position: relative; background: var(--drop-ink); border-radius: 14px; }
+.hero-scene .privacy-drop.is-open .privacy-drop-detail { margin-top: 8px; }
+.hero-scene .privacy-drop.is-open .privacy-drop-body { display: grid; }
+.hero-scene .privacy-drop.is-open .privacy-drop-detail-inner {
+  max-height: clamp(96px, 20svh, 180px);
+  padding-inline: 16px;
+}
+.hero-scene .privacy-drop-policy { display: inline-block; padding-bottom: 12px; }
+.hero-scene .privacy-drop-actions { padding-top: 4px; }
+.hero-scene .privacy-drop-pill { min-height: 44px; }
+.journey-home .home-film:has(.privacy-drop.is-open) { height: auto; }
+.journey-home .hero-scene:has(> .privacy-drop.is-open) { position: relative; }
+@media (max-height: 600px) {
+  .hero-scene > .privacy-drop.is-open { display: block; max-height: none; }
+}
+@media (max-width: 600px) and (max-height: 680px) {
+  .journey-home .hero-scene:has(> .privacy-drop) { padding-block: 78px 12px; }
+  .hero-scene:has(> .privacy-drop) .hero-film-name { margin-block: 4px; }
+  .hero-scene:has(> .privacy-drop) .hero-film-name h1 { width: min(75vw, 32svh); margin-block: 4px; }
+  .hero-scene > .privacy-drop { margin-top: 8px; }
+  .hero-scene:has(> .privacy-drop.is-open) .hero-film-name h1 { width: min(40vw, 20svh); }
+  .hero-scene:has(> .privacy-drop.is-open) .hero-film-name :is(.small-label, .hero-thought) { display: none; }
+}
+@media (min-width: 1100px) {
+  .journey-home .hero-scene:has(> .privacy-drop.is-open) {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 420px);
+    grid-template-rows: auto 1fr auto;
+    gap: 12px 24px;
+  }
+  .hero-scene:has(> .privacy-drop.is-open) :is(.entrance-meta, .hero-film-bottom) { grid-column: 1 / -1; }
+  .hero-scene:has(> .privacy-drop.is-open) .hero-film-name { grid-column: 1; }
+  .hero-scene > .privacy-drop.is-open { grid-area: 2 / 2; align-self: end; margin: 0; }
+}
+@media (min-width: 620px) and (max-height: 600px) and (orientation: landscape) {
+  .journey-home .hero-scene:has(> .privacy-drop) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr auto;
+    gap: 10px 20px;
+  }
+  .hero-scene:has(> .privacy-drop) :is(.entrance-meta, .hero-film-bottom) { grid-column: 1 / -1; }
+  .hero-scene:has(> .privacy-drop) .hero-film-name { grid-column: 1; }
+  .hero-scene > .privacy-drop { grid-area: 2 / 2; align-self: end; margin-top: 0; }
+}
+
 /* La page de confidentialité : une fiche, comme le cartel d'une œuvre. */
 .privacy-sheet { max-width: 1180px; margin: 0 auto; padding: 168px var(--gutter, 32px) 40px; }
 .privacy-sheet h1 { margin: 0 0 30px; font-family: DM, "DM Sans", Arial, sans-serif; font-weight: 400; font-size: clamp(54px, 10.5vw, 156px); line-height: .86; letter-spacing: -.065em; }

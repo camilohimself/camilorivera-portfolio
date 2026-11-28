@@ -77,7 +77,7 @@ Les valeurs inconnues du catalogue restent vides. Les œuvres ouvertes sont mont
 
 L’accueil alterne six temps, dans un défilement vertical natif :
 
-1. `#entree` ouvre sur le portrait aux cheveux bleus. Le lettrage manuscrit est noir. Au défilement, le « o » de Camilo s’agrandit. Un trait horizontal d’un pixel sépare le film des œuvres. Le bouton « Voir les œuvres » conduit directement à la sélection.
+1. `#entree` ouvre sur le portrait aux cheveux bleus. Le lettrage manuscrit est noir. Au défilement, le « o » de Camilo s’agrandit. Un trait horizontal d’un pixel sépare le film des œuvres. Le bouton « Découvrir la sélection » conduit directement à la sélection. À la première visite, la notice de confidentialité dispose de son propre emplacement à côté des commandes ou sous celles-ci selon le format.
 2. `#oeuvres` : cinq œuvres dans une composition plus calme, avec « Abstrait 996 » en premier, puis quatre peintures et encres.
 3. `#geste` : le film original du geste à l’encre et la parole de Camilo relient les œuvres à leur fabrication.
 4. `#memoire` : six fragments de mémoire, accompagnés des liens vers les chapitres correspondants. Les portes du journal sont intégrées à ce passage, sans seconde galerie des mêmes images.

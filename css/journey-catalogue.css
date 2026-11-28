@@ -56,6 +56,7 @@
 .catalogue-after p { font-size: 12px; color: var(--dark-muted); margin-bottom: 28px; }
 .catalogue-after h2 { font-size: clamp(46px, 6vw, 100px); line-height: 1; }
 .catalogue-after .underlined-link { flex-shrink: 0; min-width: 210px; }
+.catalogue-after [data-after-collection][hidden] { display: none; }
 .catalogue-footer { padding: 25px var(--gutter); display: flex; align-items: center; flex-wrap: wrap; gap: 12px 35px; font-size: 11px; }
 .catalogue-footer nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
 .catalogue-footer a { min-height: 44px; display: inline-flex; align-items: center; }
@@ -126,14 +127,14 @@
   .catalogue-intro p { font-size: 11px; }
   .catalogue-page .collection-filters { gap: 25px; }
   .catalogue-page .collection-filters button { font-size: 13px; min-height: 50px; padding-block: 12px; }
-  .collection-views { gap: 2px; }
-  .collection-views button { font-size: 10px; gap: 6px; min-height: 44px; padding-inline: 7px; }
+  .collection-views { gap: 2px; flex-wrap: wrap; max-width: 100%; }
+  .collection-views button { font-size: .8125rem; gap: 6px; min-height: 44px; padding-inline: 7px; }
   .collection-views svg { width: 13px; height: 13px; }
-  .collection-archives { font-size: 10px; }
+  .collection-archives { font-size: .8125rem; }
   .collection-archives summary { gap: 5px; }
   .collection-toolbar { gap: 0 5px; }
-  .collection-reading { padding: 14px 0 26px; font-size: 9px; gap: 14px; }
-  .catalogue-page #collection-status { font-size: 10px; flex-shrink: 0; }
+  .collection-reading { padding: 14px 0 26px; font-size: .75rem; gap: 14px; }
+  .catalogue-page #collection-status { font-size: .8125rem; }
   .collection-reading > p:last-child { text-align: right; max-width: 170px; }
   .catalogue-page #collection-grid { grid-template-columns: 1fr; }
   .catalogue-page #collection-grid .collection-card,
@@ -173,7 +174,6 @@
   .catalogue-page { --gutter: 18px; }
   .collection-views svg { display: none; }
   .collection-views button { padding-inline: 5px; }
-  .collection-archives { font-size: 9px; }
   .artwork-actions { gap: 10px; }
   .artwork-secondary > div { width: 230px; }
 }

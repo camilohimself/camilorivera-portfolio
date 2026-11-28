@@ -37,11 +37,11 @@
   <link rel="preload" href="fonts/dm-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="expect" href="#first-frame" blocking="render">
   <script src="js/drop.js?v=464ed7ca2f"></script>
-  <script src="js/privacy-drop.js?v=12ebb8c539"></script>
+  <script src="js/privacy-drop.js?v=135c2af064"></script>
   <link rel="stylesheet" href="css/journey.css?v=d257f0f0d9">
   <link rel="stylesheet" href="css/journey-space.css?v=12bc731be1">
   <link rel="stylesheet" href="css/journey-site.css?v=37d04ab072">
-  <link rel="stylesheet" href="css/journey-catalogue.css?v=1ce8dbfe71">
+  <link rel="stylesheet" href="css/journey-catalogue.css?v=219d5287ee">
   <link rel="stylesheet" href="css/journey-homepage.css?v=3a5a15f3ba">
   <link rel="stylesheet" href="css/hero-immersion.css?v=e96e36b5fa">
   <link rel="stylesheet" href="css/motion.css?v=55525c3b43">
@@ -51,8 +51,8 @@
   <script src="js/films.js?v=97c2305662" defer></script>
   <script src="js/dims.generated.js?v=c5ea99ca1c" defer></script>
   <script src="js/viewer-motion.js?v=b2ec31bb6a" defer></script>
-  <script src="js/carnet.js?v=c8f11db527" defer></script>
-  <script src="js/collection.js?v=78d03db678" defer></script>
+  <script src="js/carnet.js?v=6100cd177e" defer></script>
+  <script src="js/collection.js?v=956745a5a8" defer></script>
   <script src="js/journey-home.js?v=1f762f92ef" defer></script>
   <script src="js/hero-immersion.js?v=5ffdb65a57" defer></script>
   <script src="js/chromatic.js?v=15233c716a" defer></script>
@@ -60,8 +60,8 @@
   <link rel="stylesheet" href="css/fragments-home-cover.css?v=a808f263a6">
   <script src="js/art-fragments.js?v=6b407305b6" defer></script>
   <link rel="stylesheet" href="css/traverse-links.css?v=02defd989f">
-  <link rel="stylesheet" href="css/carnet-controls.css?v=4f5c3ffb2c">
-  <link rel="stylesheet" href="css/privacy-drop.css?v=c5a0e14ad5">
+  <link rel="stylesheet" href="css/carnet-controls.css?v=3e0c8f5818">
+  <link rel="stylesheet" href="css/privacy-drop.css?v=a60e1eff9b">
 </head>
 <body class="journey-home">
   <a class="skip" href="#parcours" data-en="Skip to content">Aller au contenu</a><svg class="svg-defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -86,7 +86,7 @@
     <a class="signature" href="#entree" aria-label="Camilo Rivera, accueil" data-label-en="Camilo Rivera, home">cr<span class="signature-dot">.</span></a>
     <span class="edition" data-en="Inner space / 01">Espace intérieur / 01</span>
     <nav aria-label="Navigation principale" data-label-en="Main navigation">
-      <a href="journal/" data-en="Journey">Voyage</a>
+      <a href="journal/" data-en="Journal">Journal</a>
       <a href="oeuvres/" data-en="Works">Œuvres</a>
       <button type="button" data-open-map><span data-en="Index">Index</span> <svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-north-east"/></svg></button>
     </nav>
@@ -143,7 +143,7 @@
           <noscript><a class="hero-film-fallback" href="videos/profil-bleu-mobile.mp4">Voir le film</a></noscript>
         </div>
         <span class="hero-scroll-cue" data-en="Scroll to enter">Défiler pour entrer</span>
-        <a class="flow-link" href="#oeuvres"><span data-en="See the works">Voir les œuvres</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-south"/></svg></span></a>
+        <a class="flow-link" href="#oeuvres"><span data-en="Explore the selection">Découvrir la sélection</span><span aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-south"/></svg></span></a>
       </div>
       </div>
     </section>
@@ -220,7 +220,7 @@
     <div class="artwork-top"><span>Camilo Rivera</span><span id="artwork-counter"></span><button id="artwork-close" class="close-button" type="button" aria-label="Fermer l’image" data-label-en="Close the image"><svg class="icon" aria-hidden="true" focusable="false"><use href="#icon-close"/></svg></button></div>
     <div class="artwork-stage viewer-stage"><img id="artwork-image" alt=""><p id="artwork-load-status" class="artwork-load-status" role="status" hidden></p></div>
     <div class="artwork-bottom">
-      <div class="artwork-caption"><h2 id="artwork-title"></h2><p id="artwork-detail"></p><p id="artwork-carnet-feedback" class="visually-hidden" role="status" aria-live="polite"></p></div>
+      <div class="artwork-caption"><h2 id="artwork-title"></h2><p id="artwork-detail"></p><p id="artwork-carnet-feedback" class="visually-hidden" role="status" aria-live="polite"></p><a id="artwork-open-notebook" href="carnet/" data-en="View my notebook" hidden>Voir mon carnet</a></div>
       <div class="artwork-actions">
         <button id="artwork-save" type="button" data-carnet-work="" aria-pressed="false" hidden></button>
         <button id="artwork-zoom" type="button" aria-pressed="false">Agrandir</button>

@@ -123,7 +123,13 @@
     navigationFrame = requestAnimationFrame(() => {
       navigationFrame = 0;
       if (restoreY !== null) window.scrollTo({top: restoreY, behavior: 'instant'});
-      else if (destination) scrollToTarget(destination.target);
+      else if (destination) {
+        if (initial && destination.target.hasAttribute('data-trail-stop')) {
+          destination.target.tabIndex = -1;
+          destination.target.focus({preventScroll: true});
+        }
+        scrollToTarget(destination.target);
+      }
       else if (!initial && !location.hash) window.scrollTo({top: 0, behavior: 'instant'});
       schedule();
     });

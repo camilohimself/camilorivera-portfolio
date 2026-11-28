@@ -23,6 +23,8 @@
   const share = document.getElementById('artwork-share');
   const contact = document.getElementById('artwork-contact');
   const saveWork = document.getElementById('artwork-save');
+  const resumeTrail = document.getElementById('artwork-resume-trail');
+  const nextPaths = document.querySelectorAll('[data-after-collection]');
   const shareStatus = document.getElementById('artwork-share-status');
   const stage = artwork.querySelector('.artwork-stage');
   const filters = [...collection.querySelectorAll('[data-filter]')];
@@ -106,6 +108,20 @@
   const text = () => words[lang()];
   const currentState = () => history.state && typeof history.state === 'object' ? history.state : {};
   const overlayState = () => currentState()[stateKey];
+  // Keep the originating stop in this history entry, outside the public address of the work.
+  const entryURL = new URL(location.href);
+  const trailNames = {corps: ['Le corps', 'The body'], matiere: ['La matière', 'The paint'], memoire: ['La mémoire', 'The memory']};
+  const trailStopPattern = /^(corps|matiere|memoire)-([1-4])$/;
+  if (inline && entryURL.searchParams.has('etape')) {
+    const stop = entryURL.searchParams.get('etape');
+    const state = {...currentState()};
+    const from = document.referrer && new URL(document.referrer);
+    const trails = new URL('traversees/', site);
+    if (from && from.origin === trails.origin && from.pathname.replace(/index\.html$/, '') === trails.pathname
+        && readRoute()?.kind === 'works' && trailStopPattern.test(stop)) state.crTrailStop = stop;
+    entryURL.searchParams.delete('etape');
+    history.replaceState(state, '', entryURL);
+  }
   const collectionVisible = () => inline || collection.open;
   const sourceFor = selected => sources[selected === 'memories' ? 'memories' : 'works'];
   const isMemory = item => typeof item.id === 'string';
@@ -224,6 +240,8 @@
       collectionTitle.textContent = heading;
       status.textContent = count;
       grid.dataset.category = renderedCategory;
+      const path = ['paintings', 'encres'].includes(renderedCategory) ? renderedCategory : 'journal';
+      nextPaths.forEach(link => { link.hidden = link.dataset.afterCollection !== path; });
     };
     if (!waiting) announce();
     setLabel(more, text().more);
@@ -428,6 +446,16 @@
     if (!activeRoute) return;
     const source = sources[activeRoute.kind];
     const item = source.items.find(candidate => identifier(candidate) === activeRoute.id);
+    if (resumeTrail) {
+      const stop = currentState().crTrailStop;
+      const match = typeof stop === 'string' && stop.match(trailStopPattern);
+      resumeTrail.hidden = !item || !match;
+      if (item && match) {
+        const [fr, en] = trailNames[match[1]];
+        resumeTrail.href = new URL('traversees/#' + stop, site).href;
+        resumeTrail.textContent = lang() === 'en' ? `Resume ${en} · stop ${match[2]}` : `Reprendre « ${fr} » · étape ${match[2]}`;
+      }
+    }
     original.hidden = !item;
     if (zoom) zoom.hidden = !item;
     if (share) { share.hidden = !item; share.textContent = text().share; }
@@ -671,6 +699,7 @@
     }
     const nextState = { ...currentState() };
     delete nextState[stateKey];
+    delete nextState.crTrailStop;
     const url = new URL(location.href);
     if (readRoute()) url.hash = inline ? 'gallery' : '';
     else { url.searchParams.delete('collection'); if (url.hash === '#gallery') url.hash = ''; }

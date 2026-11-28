@@ -19,6 +19,7 @@
   const copy = {
     fr: {
       region: 'Confidentialité', title: 'Ici, seules les œuvres gardent des traces.',
+      shortLead: 'Aucune mesure d’audience. À vous de choisir si vos réglages sont conservés.', details: 'Détails',
       lead: 'Aucun cookie, aucune mesure d’audience. Seuls vos réglages restent sur votre appareil, si vous en choisissez.',
       cont: 'Continuer la visite', none: 'Ne rien garder', more: 'Voir ce qui est gardé', less: 'Refermer le détail',
       nothing: 'Rien n’est gardé. Vos réglages ne dureront que le temps de cet onglet.',
@@ -28,6 +29,7 @@
     },
     en: {
       region: 'Privacy', title: 'Here, only the works keep traces.',
+      shortLead: 'No audience tracking. You choose whether to keep your settings.', details: 'Details',
       lead: 'No cookies, no audience tracking. Only your settings stay on your device, if you choose any.',
       cont: 'Continue the visit', none: 'Keep nothing', more: 'See what is kept', less: 'Close the details',
       nothing: 'Nothing is kept. Your settings will last only as long as this tab.',
@@ -99,6 +101,7 @@
 
   function start() {
     const siteRoot = new URL((root.dataset.siteRoot || '.') + '/', document.baseURI);
+    const entrance = document.querySelector('.hero-scene');
     const box = document.createElement('section');
     box.className = 'privacy-drop' + (calm ? ' is-calm' : '');
     box.setAttribute('aria-labelledby', 'privacy-drop-title');
@@ -115,10 +118,12 @@
         <button type="button" class="privacy-drop-pill" data-act="cont"></button>
         <button type="button" class="privacy-drop-pill" data-act="none"></button>
       </div>`;
-    document.body.append(box);
+    (entrance || document.body).append(box);
     const $ = s => box.querySelector(s);
     const ink = $('.privacy-drop-ink'), body = $('.privacy-drop-body'), inner = $('.privacy-drop-detail-inner'), more = $('.privacy-drop-more');
     const pills = [...box.querySelectorAll('.privacy-drop-pill')];
+    // The disclosure grows underneath both choices in the entrance.
+    if (entrance) box.append($('.privacy-drop-detail'));
     $('.privacy-drop-policy').href = new URL('confidentialite/', siteRoot).href;
 
     function list() {
@@ -145,8 +150,8 @@
       const words = t(), open = box.classList.contains('is-open');
       box.setAttribute('aria-label', words.region);
       $('.privacy-drop-title').textContent = words.title;
-      $('.privacy-drop-text').textContent = box.classList.contains('is-void') ? words.nothing : words.lead;
-      more.querySelector('span').textContent = open ? words.less : words.more;
+      $('.privacy-drop-text').textContent = box.classList.contains('is-void') ? words.nothing : entrance ? words.shortLead : words.lead;
+      more.querySelector('span').textContent = entrance ? words.details : open ? words.less : words.more;
       more.querySelector('i').innerHTML = open ? icons.minus : icons.plus;
       pills[0].textContent = words.cont; pills[1].textContent = words.none;
       $('.privacy-drop-host').textContent = words.host; $('.privacy-drop-policy').textContent = words.policy;
@@ -172,7 +177,7 @@
       return { core: rel(body.getBoundingClientRect()), pills: pills.map(p => rel(p.getBoundingClientRect())), box: b };
     }
     const make = cls => { const d = document.createElement('div'); d.className = cls; ink.append(d); return d; };
-    const still = calm || internal;
+    const still = calm || internal || Boolean(entrance);
     const core = make('privacy-drop-core');
     const coreS = new Spring(still ? 1 : .04, 140, .52);
     let origin = { x: 0, y: 0 }, mode = 'rest', gatherAt = null;
@@ -236,6 +241,11 @@
       requestAnimationFrame(frame);
     }
     addEventListener('resize', () => { seat(); kick(); });
+    const entranceSize = entrance && new ResizeObserver(() => kick());
+    if (entranceSize) {
+      entranceSize.observe(body);
+      pills.forEach(pill => entranceSize.observe(pill));
+    }
 
     // La goutte du bouton s'étire comme une coulure sur le point de tomber.
     shapes.forEach((s, i) => {
@@ -251,7 +261,11 @@
     });
 
     function vanish() {
-      if (box.contains(document.activeElement)) document.activeElement.blur();
+      entranceSize?.disconnect();
+      if (box.contains(document.activeElement)) {
+        if (entrance) entrance.querySelector('.flow-link')?.focus({preventScroll: true});
+        else document.activeElement.blur();
+      }
       box.remove(); document.querySelector('.privacy-drop-fall')?.remove();
     }
     function fall(x, fromY, toY, done) {
@@ -330,7 +344,7 @@
       targets(g0);
       [...bumps, ...splashes].forEach(b => { b.x.x = b.x.to; b.y.x = b.y.to; });
       render(g0);
-      if (internal) {
+      if (internal || entrance) {
         box.classList.add('is-placed', 'is-inked', 'is-ready');
         // Mouvement réduit : la tache déjà mesurée ne refait pas son fondu d'entrée à chaque page.
         if (calm) { box.style.transition = 'none'; getComputedStyle(box).opacity; box.style.transition = ''; }
@@ -362,7 +376,7 @@
     if (read('local', 'cr-notice')) return;
     calm = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('motion-reduced') || pref('cr-motion') === 'reduced';
     // Première page de la visite : laisser l'arrivée se faire avant la goutte.
-    if (internal) start();
+    if (internal || document.querySelector('.hero-scene')) start();
     else setTimeout(start, 1500);
   };
 })();

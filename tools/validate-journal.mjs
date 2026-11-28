@@ -164,7 +164,14 @@ export function auditTraverses(html, workById) {
     stops.forEach((stop, index) => {
       assert.equal(stop.attrs.id, `${name}-${index + 1}`, context + ' : identifiant d’étape incohérent avec l’ordre de lecture');
       visibleWithoutScript(stop, context + ' : étape invisible sans script');
-      assert.ok(descendants(stop).some(node => node.tag === 'a' && node.attrs.href), context + ' : étape sans lien vers sa source');
+      const links = descendants(stop).filter(node => node.tag === 'a' && node.attrs.href);
+      assert.ok(links.length, context + ' : étape sans lien vers sa source');
+      for (const link of links) {
+        const destination = localURL(link.attrs.href, route);
+        if (destination?.url.hash.startsWith('#oeuvre/')) {
+          assert.equal(destination.url.searchParams.get('etape'), stop.attrs.id, context + ' : la reprise doit retrouver cette étape');
+        }
+      }
     });
     stopCount += stops.length;
     for (const link of content.filter(node => node.tag === 'a' && node.attrs.href)) {
