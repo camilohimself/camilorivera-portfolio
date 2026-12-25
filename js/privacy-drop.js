@@ -23,7 +23,7 @@
       lead: 'Aucun cookie, aucune mesure d’audience. Seuls vos réglages restent sur votre appareil, si vous en choisissez.',
       cont: 'Continuer la visite', none: 'Ne rien garder', more: 'Voir ce qui est gardé', less: 'Refermer le détail',
       nothing: 'Rien n’est gardé. Vos réglages ne dureront que le temps de cet onglet.',
-      host: 'Le site est hébergé par Netlify : comme tout serveur web, il reçoit l’adresse IP et la page demandée.',
+      host: 'Le site est hébergé en Suisse, chez Infomaniak : comme tout serveur web, il reçoit l’adresse IP et la page demandée.',
       policy: 'Déclaration de confidentialité', erase: 'Effacer', empty: 'rien pour l’instant',
       device: 'Sur cet appareil, jusqu’à effacement', tab: 'Le temps d’ouvrir la page suivante, puis effacé'
     },
@@ -33,7 +33,7 @@
       lead: 'No cookies, no audience tracking. Only your settings stay on your device, if you choose any.',
       cont: 'Continue the visit', none: 'Keep nothing', more: 'See what is kept', less: 'Close the details',
       nothing: 'Nothing is kept. Your settings will last only as long as this tab.',
-      host: 'The site is hosted by Netlify: like any web server, it receives the IP address and the requested page.',
+      host: 'The site is hosted in Switzerland, with Infomaniak: like any web server, it receives the IP address and the requested page.',
       policy: 'Privacy statement', erase: 'Erase', empty: 'nothing yet',
       device: 'On this device, until erased', tab: 'Only while the next page opens, then erased'
     }

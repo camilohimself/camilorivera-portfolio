@@ -1,3 +1,10 @@
+## 25 décembre 2026 — Hébergement en Suisse, déclaration mise à jour
+
+- **Contexte** : le site est passé le 25 décembre 2026 de Netlify à un serveur loué à Infomaniak et géré par OSOM Labs. La déclaration et le message de confidentialité nommaient encore Netlify et les États-Unis.
+- **Décision** : dire le lieu, l’hébergeur et qui gère le serveur, en français et en anglais. Nommer aussi le journal technique.
+- **Vérifié** : l’adresse du serveur est attribuée à Infomaniak Network SA, en Suisse (registre RIPE). Le serveur web n’a pas de journal des visites, mais il note l’adresse IP quand un chargement est interrompu (six lignes relevées en une heure).
+- **Limites** : aucune durée n’est fixée pour ce journal technique ; texte non relu par un juriste. Netlify garde une copie du site le temps de la transition, sans recevoir le domaine.
+
 ## 28 novembre 2026 — Plume déliée sur le portrait bleu
 
 Camilo a choisi le tracé lié de « Plume déliée » pour le titre de l’accueil, puis a demandé une encre noire. Les pleins sont renforcés, les liaisons gardent leur finesse et le dernier « a » se prolonge. Le dessin est intégré au titre en trois parties pour que le « o » manuscrit ouvre lui-même le passage dans le portrait au défilement. Le lettrage reste fixe en mouvement réduit.
